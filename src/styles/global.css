@@ -908,6 +908,12 @@ textarea.field__control {
   min-height: 46px;
   font-size: 15px;
 }
+/* Fine print under the input + button row (footer newsletter). */
+.form--inline .form__fineprint {
+  order: 3;
+  flex-basis: 100%;
+  margin: 0;
+}
 .form-success {
   padding: 28px;
 }

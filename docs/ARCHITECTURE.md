@@ -40,3 +40,9 @@ supabase/          Phase 2 drafts (migrations, functions) — not deployed
 - One `<h1>` per page. Every image has alt text. All interactive elements keyboard accessible; color contrast WCAG AA.
 - No secrets in the repo. No third-party scripts other than Google Fonts (Inter) in Phase 1.
 - Copy must not invent facts: unverified items are marked `TODO(verify)` in content files.
+
+## Tooling notes (added during build)
+- **Lint:** ESLint 10 flat config (`eslint.config.js`) with type-aware typescript-eslint, react-hooks and jsx-a11y. typescript-eslint does not yet support TypeScript 7, so ESLint alone loads `@typescript/typescript6` via a resolver hook in `eslint.config.js`; `tsc` 7 remains the type checker. Remove the hook and the `overrides` in package.json once typescript-eslint supports TS 7.
+- **CSP:** no inline styles or scripts. Never use `style={{}}`; JSON-LD data blocks are allowed.
+- **Trailing slashes:** `scripts/prerender.mjs` writes `dist/_redirects` with 200 rewrites so `/vision` and `/vision/` both serve without a redirect.
+- **Release gate:** `npm run check` (typecheck → lint → build → Vitest → Playwright smoke `scripts/smoke.mjs`).

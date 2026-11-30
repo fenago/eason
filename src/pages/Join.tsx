@@ -15,16 +15,16 @@ export const meta: PageMeta = {
 
 export default function JoinPage() {
   return (
-    <div className="pg-join">
+    <div className="pg-join hero-split">
       <Hero eyebrow={joinHero.eyebrow} title={joinHero.title} lede={joinHero.lede} center={false} />
-      <div className="pg-join__form">
+      <div className="pg-join__form hero-split__form">
         <NetlifyForm
           name="join-village"
           label={joinForm.label}
           submitLabel={joinForm.submitLabel}
           successTitle={joinForm.successTitle}
           successMessage={joinForm.successMessage}
-          className="pg-join__panel"
+          className="pg-join__panel hero-split__panel"
         >
           {joinFields.map((f) => (
             <TextField key={f.name} {...f} />
@@ -32,7 +32,7 @@ export default function JoinPage() {
           <TextArea {...joinBackground} />
           <Checkbox {...joinConsent} />
         </NetlifyForm>
-        <p className="small pg-join__privacy">
+        <p className="small pg-join__privacy hero-split__privacy">
           {joinPrivacy.before}
           <Link to="/privacy">{joinPrivacy.linkLabel}</Link>
           {joinPrivacy.after}

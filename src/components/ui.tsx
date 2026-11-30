@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 export function Section({ children, className, id, narrow }: { children: ReactNode; className?: string; id?: string; narrow?: boolean }) {
@@ -13,7 +13,7 @@ export function Section({ children, className, id, narrow }: { children: ReactNo
 export function Hero({ eyebrow, title, lede, children, center = true }: { eyebrow?: string; title: ReactNode; lede?: ReactNode; children?: ReactNode; center?: boolean }) {
   return (
     <section className={`hero ${center ? 'hero--center' : ''}`}>
-      {eyebrow ? <p className="eyebrow eyebrow--muted">{eyebrow}</p> : null}
+      {eyebrow ? <p className="eyebrow">{eyebrow}</p> : null}
       <h1 className="hero__title">{title}</h1>
       {lede ? <p className="hero__lede">{lede}</p> : null}
       {children}
@@ -31,9 +31,10 @@ export function SectionHeading({ eyebrow, title, lede, center }: { eyebrow?: str
   );
 }
 
-export function Glass({ children, className, as: Tag = 'div', style }: { children: ReactNode; className?: string; as?: 'div' | 'article' | 'aside' | 'li'; style?: CSSProperties }) {
+/** Frosted-glass surface. No `style` prop: the CSP forbids inline styles — use classes. */
+export function Glass({ children, className, as: Tag = 'div' }: { children: ReactNode; className?: string; as?: 'div' | 'article' | 'aside' | 'li' }) {
   return (
-    <Tag className={`glass ${className ?? ''}`.trim()} style={style}>
+    <Tag className={`glass ${className ?? ''}`.trim()}>
       {children}
     </Tag>
   );

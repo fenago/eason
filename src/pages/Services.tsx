@@ -26,7 +26,7 @@ export default function ServicesPage() {
         }
       />
 
-      <Section className="pg-services__list">
+      <Section className="pg-services__list section--flush-top">
         <ol role="list" className="grid pg-services__grid">
           {services.map((s) => (
             <Glass key={s.id} as="li" className="card pg-services__card">

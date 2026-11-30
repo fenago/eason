@@ -30,7 +30,7 @@ export default function CompaniesPage() {
     <div className="pg-companies">
       <Hero eyebrow={companiesHero.eyebrow} title={companiesHero.title} center={false} />
 
-      <Section className="pg-companies__list">
+      <Section className="pg-companies__list section--flush-top">
         <ol role="list" className="grid pg-companies__grid">
           {companies.map((c) => (
             <Glass key={c.id} as="li" className="card pg-companies__card">
@@ -48,7 +48,7 @@ export default function CompaniesPage() {
         </ol>
       </Section>
 
-      <Section className="pg-companies__partners">
+      <Section className="pg-companies__partners section--loose-top section--end">
         <SectionHeading eyebrow={partnersHeading.eyebrow} title={partnersHeading.title} />
         <ul role="list" className="grid grid--4">
           {partners.map((p) => (

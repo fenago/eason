@@ -75,7 +75,7 @@ export const homeGemach = {
   eyebrow: 'The Gemach Cooperative',
   title: 'Interest-free lending, built on trust.',
   body: 'Adopted from Jewish tradition, the Gemach performs acts of lovingkindness: interest-free small business and personal loans based on trust and accountability, subject to availability and eligibility — promoting dignity, self-sufficiency and reciprocity.',
-  cta: { label: 'See all companies', to: '/companies' } satisfies CtaLink,
+  cta: { label: 'Learn about the Gemach', to: '/gemach' } satisfies CtaLink,
 };
 
 export const homeCta = {
