@@ -1149,6 +1149,8 @@ textarea.field__control {
   border-radius: var(--r-xl);
 }
 .media-band__caption {
+  /* Bands sit over bright, busy photos (white shirts, laptops): near-opaque dark glass keeps >= 4.5:1. */
+  background: var(--c-glass-dark-fallback);
   position: absolute;
   left: 32px;
   bottom: 32px;

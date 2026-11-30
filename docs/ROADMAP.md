@@ -48,8 +48,10 @@ Owners in brackets. Items marked 🔒 need Lloyd's or counsel's written decision
 - [ ] License the home-page "Father and Son Learning" clip directly from its source stock agency (Wix-library media can't be reused off Wix) [Dr. Lee]
 - [ ] License the chosen entrepreneur/community photos (farmer, mechanic, shopkeeper, basket weaver, hands in circle, collaboration) [Dr. Lee]
 - [ ] Record license/consent for every asset in `docs/legacy-assets.md` [brand-community-strategist]
-- [ ] Build `<HeroVideo>` (poster, pause button, reduced-motion still, ≤3 MB) and `<Media>` components [react-expert + apple-glass-ui-designer]
-- [ ] Host Lloyd's founder talk on YouTube; cut a 60–90 s highlight; add click-to-play on Vision (CSP `frame-src` update) [Dr. Lee + security-engineer]
+- [x] Build `<HeroVideo>` (poster, pause button, reduced-motion still, ≤3 MB) and `<Media>` components [react-expert + apple-glass-ui-designer] — `src/components/Media.tsx` (`Picture`, `HeroVideo`, `VideoFacade`), manifest `src/content/media.ts`, pipeline `scripts/process-media.py`
+- [x] Cut a 60–90 s highlight of Lloyd's founder talk and add a click-to-play facade on Vision (self-hosted 1:05 cut, no CSP change) [apple-glass-ui-designer]
+- [ ] Captions (WebVTT) + transcript for the founder message — WCAG 1.2.2, launch blocker [brand-community-strategist]
+- [ ] Lloyd approves the 1:05 cut (0:00–1:04.9 of the Introduction); optionally move it to YouTube later (needs CSP `frame-src https://www.youtube-nocookie.com`) [Lloyd + security-engineer]
 - [ ] Group selfie: consent from everyone pictured before any use [Lloyd]
 - [ ] Confirm rights to the Statue of Liberty mark (appears AI-generated) before brand use [Lloyd]
 - [ ] Plan a half-day photo/video shoot with Lloyd, consenting advisors and real village entrepreneurs [Lloyd]

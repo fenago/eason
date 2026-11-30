@@ -2,7 +2,7 @@
 
 Inventory of every image and video used on the 18 pages of the original Wix site, taken on 2026-11-30 from the live pages' server-rendered HTML and Wix data (`data-image-info`, `data-video-info`, `qualities`, `poster`).
 
-**Status: NOT approved for use.** Downloaded copies live outside the repo (session scratchpad `legacy-assets/`, with `contact-sheet.html` and `contact-sheet.png`). Nothing here has been added to `public/` or `src/`.
+**Status (2026-11-30): integrated per the owner-approved plan — see "Now on the site" below.** Wix-library assets are on the site with licence **pending**; they must be licensed from their source agency (or replaced) before the production domain launches. Original downloads stay outside the repo (session scratchpad `legacy-assets/`).
 
 ## Summary
 
@@ -89,7 +89,7 @@ Column key:
 
 ---
 
-## Integration proposal (not yet implemented — awaiting owner approval)
+## Integration proposal (implemented 2026-11-30 — see "Now on the site")
 
 **Status:** artifacts confirmed retrievable; all 43 files downloaded to a local scratch folder (not in the repo). Nothing on the site has changed.
 
@@ -118,3 +118,25 @@ Not proposed: the satellite/robot/earth/skyline/robot-delivery loops (generic te
 - A small `<Media>` / `<HeroVideo>` component pair (react-expert) styled by the apple-glass-ui-designer; ux-accessibility-designer verifies contrast over imagery, pause control and reduced-motion.
 - Security: self-hosted media needs no CSP change; the YouTube facade adds `frame-src https://www.youtube-nocookie.com` only.
 - Every asset gets a row here with license/consent before it is committed.
+
+---
+
+## Now on the site
+
+Processed by `python3 -I scripts/process-media.py <legacy-assets dir>` into `public/media/<page>/` (WebP + JPEG at 640/1280/1920, never upscaled, metadata stripped, sRGB). Manifest with alt text and source: `src/content/media.ts`. `node scripts/check-dist.mjs` prints a **LICENSE PENDING** warning listing every `wix-library-pending` asset. Total committed media ≈ 13.8 MB.
+
+| Asset (legacy file) | Wix media id | Page / placement | Files | License status |
+|---|---|---|---|---|
+| `index_bg-video_father-son-learning.mp4` (+ poster from frame 0) | `11062b_53a199d7840b4947904db7d83d61e710` | `/` — 16:9 framed loop under the hero CTAs (the site's only moving image) | `home/father-son-learning-720.mp4` (1280×720, no audio, 2.5 MB), `home/father-son-learning-poster-*` | **Pending** — Wix library; license from source agency |
+| `home-1-1_img_owner-photo-b-edited.png` | `98cfa5_b9afbf59ab084416aa34fe076647289c` | `/leadership` — founder portrait (4:5) | `leadership/lloyd-eason-{640,933}` | Owner upload — confirm photographer rights; colour original wanted |
+| `about-us-1_img_farmer-greens.jpg` | `11062b_724be282cbf74904b513a8d8e09b6a74` | `/about` — bento (large) | `about/farmer-greens-*` | **Pending** |
+| `about-us-1_img_mechanic-tablet.jpg` | `11062b_288c994c9bfb4b0c95a1747645e972ba` | `/about` — bento | `about/mechanic-tablet-*` | **Pending** |
+| `services_img_chocolate-shopkeeper.jpg` | `11062b_b08a7d33999d4162a501e8e971170972` | `/about` — bento | `about/chocolate-shopkeeper-*` | **Pending** |
+| `about-us-1_img_basket-weaving.jpg` | `11062b_e9f4f15da89a49d19bdb73e284070ee8` | `/about` — bento | `about/basket-weaving-*` | **Pending** |
+| `services-1-1-1-1_img_diverse-hands-unity.jpeg` | `11062b_91523c1f1c1e4f8ca3a40e66dd82ee65` | `/gemach` — split beside "A tradition of lovingkindness" | `gemach/hands-unity-*` | **Pending** |
+| `services-1-1_bg-video_team-collaboration_poster.jpg` (still only) | `11062b_843555c5252143efb297cf066550ec71` | `/join` — photo under the hero copy, beside the form | `join/team-collaboration-*` | **Pending** |
+| `services-1-1-1-3_img_office-collaboration.jpg` | `11062b_ca2a94e6c4e9401faf66c5645cf292db` | `/services` — photo band before the CTA | `services/office-collaboration-*` | **Pending** |
+| `services_img_colleagues-working.jpeg` | `11062b_0fec5882a7a34b26b489badf2f8a159f` | `/companies` — photo band before the partners | `companies/colleagues-working-*` | **Pending** |
+| `portfolio_video_my-movie-owner.mp4` (0:00.0–1:04.9 of "Introduction") | `98cfa5_fa96e6631c6c48d88c51a4c7ef23e575` | `/vision` — click-to-play facade in the letter | `vision/founder-message-720.mp4` (864×720 H.264 + AAC 96k, 6.6 MB), `vision/founder-message-poster-*` | Owner upload — confirm speaker/approval; **captions + transcript required (WCAG 1.2.2)** |
+
+Not used: the family/group selfie (no consent), the Statue of Liberty mark, all other background loops and stock photos.
