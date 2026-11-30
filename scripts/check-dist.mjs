@@ -5,7 +5,7 @@ import { join, relative } from 'node:path';
 
 const dist = process.argv[2] ?? 'dist';
 const files = [];
-(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); } })(dist);
+(function walk(d) { for (const f of readdirSync(d)) { const p = join(d, f); if (statSync(p).isDirectory()) walk(p); else if (p.endsWith('.html')) files.push(p); } })(dist);
 
 let toml = existsSync('netlify.toml') ? readFileSync('netlify.toml', 'utf8') : '';
 const redirectFroms = new Set([...toml.matchAll(/from\s*=\s*"([^"]+)"/g)].map(m => m[1]));
@@ -50,7 +50,7 @@ for (const f of files) {
   if (/supabase/i.test(html)) err(f, 'mentions supabase (Phase 1 must not)');
 }
 for (const [t, fs] of titles) if (fs.length > 1) errors.push(`duplicate title "${t}": ${fs.join(', ')}`);
-for (const [d, fs] of descs) if (fs.length > 1) errors.push(`duplicate description: ${fs.join(', ')}`);
+for (const [, fs] of descs) if (fs.length > 1) errors.push(`duplicate description: ${fs.join(', ')}`);
 if (!existsSync(join(dist, '404.html'))) errors.push('dist/404.html missing');
 if (!existsSync(join(dist, 'sitemap.xml'))) errors.push('dist/sitemap.xml missing');
 else {

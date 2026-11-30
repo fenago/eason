@@ -16,15 +16,6 @@
   padding: 0;
   max-width: none;
 }
-.pg-donate .hero .eyebrow--muted {
-  font-size: 17px;
-  color: var(--c-accent-text);
-  margin-bottom: 12px;
-}
-.pg-donate .hero__title {
-  font-size: clamp(40px, 5.5vw, 64px);
-  line-height: 1.05;
-}
 .pg-donate__copy {
   margin-top: 28px;
   display: flex;

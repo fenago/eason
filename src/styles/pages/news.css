@@ -79,6 +79,8 @@
   margin-top: 0;
 }
 .news__top {
+  display: inline-block;
+  padding: 4px 0;
   font-size: 15px;
   text-decoration: none;
 }

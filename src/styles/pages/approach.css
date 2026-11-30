@@ -1,35 +1,7 @@
 /* Approach — design/pages/Approach.dc.html. Scoped to .page-approach so page CSS files never collide. */
 .page-approach .hero {
-  padding-top: 112px;
-  padding-bottom: 48px;
-}
-.page-approach .hero .eyebrow--muted {
-  font-size: 17px;
-  color: var(--c-accent-text);
-  margin-bottom: 12px;
-}
-.page-approach .hero__title {
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
-}
-.page-approach .section--flush-top {
-  padding-top: 0;
-}
-.page-approach .section--loose-top {
-  padding-top: 112px;
-  padding-bottom: 0;
-}
-.page-approach .section--end {
-  padding-bottom: 120px;
-}
-.page-approach .hero {
+  /* 880px content column from the design + gutters. */
   max-width: 928px;
-}
-.page-approach .hero__lede {
-  max-width: 720px;
-  font-size: 19px;
-  line-height: 1.5;
-  font-weight: 400;
 }
 .approach-pillar {
   min-height: 200px;
@@ -42,8 +14,8 @@
   width: 52px;
   height: 52px;
   border-radius: 16px;
-  background: linear-gradient(135deg, var(--c-accent), var(--c-violet));
-  color: #fff;
+  background: var(--grad-badge);
+  color: var(--c-on-dark);
   display: flex;
   align-items: center;
   justify-content: center;

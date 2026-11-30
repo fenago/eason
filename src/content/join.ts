@@ -1,5 +1,5 @@
 /** Join the Village page copy — from design/pages/Join.dc.html. */
-import type { PrivacyNote, TextAreaDef, TextFieldDef } from './contact';
+import type { PrivacyNote, TextAreaDef, TextFieldDef } from './types';
 
 export const joinHero = {
   eyebrow: 'Join the Village',

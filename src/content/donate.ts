@@ -4,7 +4,7 @@
  * TODO(verify): the recipient entity, its tax status and charitable-solicitation registrations must be
  * confirmed before accepting gifts (docs/research.md §11.4).
  */
-import type { PrivacyNote, SelectDef, TextAreaDef, TextFieldDef } from './contact';
+import type { PrivacyNote, SelectDef, TextAreaDef, TextFieldDef } from './types';
 
 export const donateHero = {
   eyebrow: 'Local Dreams, Global Realities',

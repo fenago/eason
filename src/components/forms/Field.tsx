@@ -1,15 +1,7 @@
 import { useId, type ReactNode } from 'react';
+import type { FieldBase, SelectDef, TextAreaDef, TextFieldDef } from '../../content/types';
 
-interface BaseProps {
-  label: string;
-  name: string;
-  required?: boolean;
-  hint?: string;
-  /** Span both columns in the two-column form grid */
-  wide?: boolean;
-}
-
-function Wrap({ id, label, required, hint, wide, children }: BaseProps & { id: string; children: ReactNode }) {
+function Wrap({ id, label, required, hint, wide, children }: FieldBase & { id: string; children: ReactNode }) {
   return (
     <div className={`field ${wide ? 'field--wide' : ''}`.trim()}>
       <label htmlFor={id} className="field__label">
@@ -31,9 +23,7 @@ function Wrap({ id, label, required, hint, wide, children }: BaseProps & { id: s
   );
 }
 
-export function TextField(
-  props: BaseProps & { type?: 'text' | 'email' | 'tel' | 'url' | 'number' | 'date'; autoComplete?: string; placeholder?: string; min?: string; max?: string },
-) {
+export function TextField(props: TextFieldDef) {
   const id = useId();
   const { name, required, type = 'text', autoComplete, placeholder, hint, min, max } = props;
   return (
@@ -54,7 +44,7 @@ export function TextField(
   );
 }
 
-export function TextArea(props: BaseProps & { rows?: number; maxLength?: number }) {
+export function TextArea(props: TextAreaDef) {
   const id = useId();
   const { name, required, rows = 5, hint, maxLength = 4000 } = props;
   return (
@@ -72,7 +62,7 @@ export function TextArea(props: BaseProps & { rows?: number; maxLength?: number 
   );
 }
 
-export function Select(props: BaseProps & { options: readonly string[]; placeholder?: string }) {
+export function Select(props: SelectDef) {
   const id = useId();
   const { name, required, options, placeholder = 'Choose one', hint } = props;
   return (

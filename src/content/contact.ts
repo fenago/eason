@@ -1,18 +1,6 @@
 /** Contact (service inquiry) page copy — from design/pages/Contact.dc.html. */
-import type { ComponentProps } from 'react';
-import type { Select, TextArea, TextField } from '../components/forms/Field';
 import { serviceTitles } from './services';
-
-export type TextFieldDef = ComponentProps<typeof TextField>;
-export type TextAreaDef = ComponentProps<typeof TextArea>;
-export type SelectDef = ComponentProps<typeof Select>;
-
-/** Short privacy note rendered under every form: `{before}<Link to="/privacy">{linkLabel}</Link>{after}` */
-export interface PrivacyNote {
-  before: string;
-  linkLabel: string;
-  after: string;
-}
+import type { PrivacyNote, SelectDef, TextAreaDef, TextFieldDef } from './types';
 
 export const contactHero = {
   eyebrow: 'Service Inquiry',

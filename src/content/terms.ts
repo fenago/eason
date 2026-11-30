@@ -4,7 +4,7 @@
  *   banking (§11.1) — not a bank, no deposits, proposed name; donations (§11.4) — no deductibility claim.
  * TODO(verify): operating legal entity, governing law and venue, donation refund policy, payment processor.
  */
-import type { LegalDoc } from './privacy';
+import type { LegalDoc } from './types';
 
 export const terms: LegalDoc = {
   eyebrow: 'Terms of Use',

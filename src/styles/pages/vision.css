@@ -1,30 +1,6 @@
-/* Vision — design/pages/Vision.dc.html
-   Inner-page hero/section spacing is scoped to .page-vision so page CSS files never collide. */
-.page-vision .hero {
-  padding-top: 112px;
-  padding-bottom: 48px;
-}
-.page-vision .hero .eyebrow--muted {
-  font-size: 17px;
-  color: var(--c-accent-text);
-  margin-bottom: 12px;
-}
-.page-vision .hero__title {
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
-}
+/* Vision — design/pages/Vision.dc.html. Inner-page hero and section spacing come from global.css. */
 .page-vision .hero:not(.hero--center) .hero__title {
   max-width: 900px;
-}
-.page-vision .section--flush-top {
-  padding-top: 0;
-}
-.page-vision .section--loose-top {
-  padding-top: 112px;
-  padding-bottom: 0;
-}
-.page-vision .section--end {
-  padding-bottom: 120px;
 }
 
 .vision-letter {
@@ -78,8 +54,8 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--c-accent), var(--c-violet));
-  color: #fff;
+  background: var(--grad-badge);
+  color: var(--c-on-dark);
   font-size: 14px;
   font-weight: 700;
   display: flex;

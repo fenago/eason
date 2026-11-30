@@ -1,16 +1,6 @@
 /* /services — page-specific layout from design/pages/Services.dc.html */
-.pg-services .hero {
-  padding-bottom: 48px;
-}
-.pg-services .hero .eyebrow--muted {
-  font-size: 17px;
-  color: var(--c-accent-text);
-  margin-bottom: 12px;
-}
 .pg-services .hero__title {
   max-width: 880px;
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
 }
 .pg-services__list {
   padding-top: 0;

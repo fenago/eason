@@ -7,25 +7,7 @@
  *   "financial institution" for GLBA purposes once programs launch.
  * COMPLIANCE: CalOPPA requires a posted policy; CCPA/CPRA thresholds may or may not apply — rights are offered regardless.
  */
-
-export interface LegalSection {
-  id: string;
-  heading: string;
-  paragraphs?: string[];
-  list?: { term?: string; text: string }[];
-  after?: string[];
-  link?: { label: string; to: string };
-}
-
-export interface LegalDoc {
-  eyebrow: string;
-  title: string;
-  lede: string;
-  lastUpdated: string;
-  lastUpdatedIso: string;
-  reviewNote: string;
-  sections: LegalSection[];
-}
+import type { LegalDoc } from './types';
 
 export const privacy: LegalDoc = {
   eyebrow: 'Privacy Policy',

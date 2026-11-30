@@ -12,6 +12,11 @@ function makeForm(fields: Record<string, string>): HTMLFormElement {
 }
 
 describe('forms lib', () => {
+  // Restores the real fetch even when an assertion fails mid-test.
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
   it('encodes form-name first and urlencodes values', () => {
     const body = encodeForm('service-inquiry', { email: 'a@b.co', message: 'Hi & bye' });
     expect(body.startsWith('form-name=service-inquiry')).toBe(true);
@@ -26,13 +31,11 @@ describe('forms lib', () => {
   });
 
   it('reports failure on non-2xx and network errors', async () => {
-    const orig = globalThis.fetch;
-    globalThis.fetch = vi.fn().mockResolvedValue({ ok: false, status: 500 }) as unknown as typeof fetch;
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: false, status: 500 }));
     expect((await netlifySubmitter.submit('newsletter', { email: 'a@b.c' })).ok).toBe(false);
-    globalThis.fetch = vi.fn().mockRejectedValue(new Error('down')) as unknown as typeof fetch;
+    vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('down')));
     expect((await netlifySubmitter.submit('newsletter', { email: 'a@b.c' })).ok).toBe(false);
-    globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, status: 200 }) as unknown as typeof fetch;
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ ok: true, status: 200 }));
     expect((await netlifySubmitter.submit('newsletter', { email: 'a@b.c' })).ok).toBe(true);
-    globalThis.fetch = orig;
   });
 });

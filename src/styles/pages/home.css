@@ -1,9 +1,29 @@
 /* Home — design/pages/Main.dc.html */
 .page-home .hero {
+  padding-top: 120px;
   padding-bottom: 80px;
+}
+/* Home is the only page whose hero eyebrow is the 19px grey label (Main.dc.html). On the orb the
+   colour resolves to --c-text-3-on-orb (deliberate: #6e6e73 is ~3.3:1 there). */
+.page-home .hero .eyebrow {
+  font-size: 19px;
+  color: var(--c-text-3);
+  margin-bottom: 16px;
 }
 .page-home .hero__title {
   font-size: clamp(44px, 7vw, 84px);
+  line-height: 1.04;
+}
+.page-home .hero__lede {
+  max-width: 680px;
+  font-size: clamp(19px, 2.2vw, 26px);
+  line-height: 1.35;
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .page-home .hero {
+    padding-top: 72px;
+  }
 }
 .page-home .stats {
   margin-top: 80px;
@@ -39,9 +59,6 @@
 .home-gemach__title {
   font-size: clamp(30px, 4vw, 46px);
   line-height: 1.1;
-}
-.gradient-panel .eyebrow {
-  color: rgba(255, 255, 255, 0.85);
 }
 .home-gemach__cta {
   margin-top: 20px;

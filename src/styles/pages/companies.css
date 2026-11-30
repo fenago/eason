@@ -1,16 +1,6 @@
 /* /companies — page-specific layout from design/pages/Companies.dc.html */
-.pg-companies .hero {
-  padding-bottom: 48px;
-}
-.pg-companies .hero .eyebrow--muted {
-  font-size: 17px;
-  color: var(--c-accent-text);
-  margin-bottom: 12px;
-}
 .pg-companies .hero__title {
   max-width: 880px;
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
 }
 .pg-companies__list {
   padding-top: 0;

@@ -1,27 +1,4 @@
 /* Leadership — design/pages/Leadership.dc.html. Scoped to .page-leadership so page CSS files never collide. */
-.page-leadership .hero {
-  padding-top: 112px;
-  padding-bottom: 48px;
-}
-.page-leadership .hero .eyebrow--muted {
-  font-size: 17px;
-  color: var(--c-accent-text);
-  margin-bottom: 12px;
-}
-.page-leadership .hero__title {
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.05;
-}
-.page-leadership .section--flush-top {
-  padding-top: 0;
-}
-.page-leadership .section--loose-top {
-  padding-top: 112px;
-  padding-bottom: 0;
-}
-.page-leadership .section--end {
-  padding-bottom: 120px;
-}
 .leader-intro {
   max-width: var(--max);
   margin: 0 auto;
@@ -42,14 +19,15 @@
 .page-leadership .hero__lede {
   margin-top: 12px;
   font-size: 21px;
+  font-weight: 500;
 }
 .leader-intro__photo {
   flex: none;
   width: 200px;
   height: 240px;
   border-radius: var(--r-xl);
-  background: linear-gradient(135deg, var(--c-accent), var(--c-violet));
-  color: #fff;
+  background: var(--grad-badge);
+  color: var(--c-on-dark);
   display: flex;
   align-items: center;
   justify-content: center;
