@@ -1,7 +1,7 @@
 /**
  * Form submission seam.
  * Phase 1: Netlify Forms (static HTML detection + urlencoded POST to "/").
- * Phase 2: swap in a SupabaseSubmitter implementing the same interface (see docs/supabase-plan.md).
+ * Phase 2: swap in a database-backed submitter implementing the same interface (see docs/supabase-plan.md).
  */
 export type FormName =
   | 'join-village'

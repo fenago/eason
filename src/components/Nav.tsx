@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { primaryNav, site } from '../content/site';
 
@@ -8,6 +8,19 @@ export function Nav() {
   // render instead of a setState-in-effect (which costs an extra render pass).
   const [openOn, setOpenOn] = useState<string | null>(null);
   const open = openOn === pathname;
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  // Escape closes the open mobile menu and returns focus to the toggle.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setOpenOn(null);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [open]);
 
   return (
     <header className="nav">
@@ -19,6 +32,7 @@ export function Nav() {
           {site.shortName}
         </Link>
         <button
+          ref={toggleRef}
           type="button"
           className="nav__toggle"
           aria-expanded={open}

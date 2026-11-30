@@ -57,3 +57,13 @@ describe('routes', () => {
     expect(screen.getByRole('button', { name: /open menu/i })).toHaveAttribute('aria-expanded', 'false');
   });
 });
+
+describe('mobile menu keyboard', () => {
+  it('closes on Escape', async () => {
+    at('/');
+    const toggle = screen.getByRole('button', { name: /open menu/i });
+    await userEvent.click(toggle);
+    await userEvent.keyboard('{Escape}');
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+});
