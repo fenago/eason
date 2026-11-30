@@ -19,6 +19,7 @@ import type { PageMeta } from '../lib/seo';
 import '../styles/pages/donate.css';
 
 export const meta: PageMeta = {
+  ogImage: '/og/donate.png',
   path: '/donate',
   title: 'Donate to the Virtual Village | Liberté Globale',
   description:

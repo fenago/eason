@@ -27,7 +27,7 @@ export const organizationJsonLd: Record<string, unknown> = {
   name: SITE_NAME,
   alternateName: 'Liberté Globale',
   url: SITE_URL,
-  logo: absoluteUrl('/favicon.svg'),
+  logo: absoluteUrl('/apple-touch-icon.png'),
   slogan: 'Turning local dreams into global realities.',
   founder: { '@type': 'Person', name: 'Lloyd Dwayne Eason', jobTitle: 'Founder & CEO' },
 };

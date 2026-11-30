@@ -1,9 +1,11 @@
+import { Link } from 'react-router';
 import { ButtonLink, Glass, Hero, Section } from '../components/ui';
 import { services, servicesCta, servicesHero } from '../content/services';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/services.css';
 
 export const meta: PageMeta = {
+  ogImage: '/og/services.png',
   path: '/services',
   title: 'Services: M&A Advisory & Capital Raising | Liberté Globale',
   description:
@@ -13,7 +15,16 @@ export const meta: PageMeta = {
 export default function ServicesPage() {
   return (
     <div className="pg-services">
-      <Hero eyebrow={servicesHero.eyebrow} title={servicesHero.title} center={false} />
+      <Hero
+        eyebrow={servicesHero.eyebrow}
+        title={servicesHero.title}
+        center={false}
+        lede={
+          <>
+            Seven ways we help businesses grow. Looking for our family of companies? <Link to="/companies">See Companies ›</Link>
+          </>
+        }
+      />
 
       <Section className="pg-services__list">
         <ol role="list" className="grid pg-services__grid">

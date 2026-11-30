@@ -114,9 +114,9 @@
 # - script-src 'self': the only executable script is Vite's external module bundle in /assets/.
 #   JSON-LD <script type="application/ld+json"> blocks are data blocks, not executed, so CSP does
 #   not block them (verified in Chromium with this exact policy — see docs/DEPLOY.md).
-# - style-src allows Google Fonts' stylesheet. style-src-attr 'unsafe-inline' only permits
-#   style="" attributes (e.g. from React style props in prerendered HTML); <style> elements and
-#   inline scripts remain blocked.
+# - style-src allows Google Fonts' stylesheet only. The prerendered HTML must contain no inline
+#   <style> or style="" attributes (React style props render as style="" during SSR and would be
+#   blocked). If one appears, move it to CSS rather than loosening the CSP.
 # - connect-src/form-action 'self': Netlify Forms are POSTed (fetch, urlencoded) to "/".
 # - Phase 2 (Supabase): add https://<project-ref>.supabase.co to connect-src.
 [[headers]]
@@ -128,7 +128,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
     Cross-Origin-Opener-Policy = "same-origin"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; style-src-attr 'unsafe-inline'; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; manifest-src 'self'; upgrade-insecure-requests"
 
 # Vite emits content-hashed filenames in /assets/, so they can be cached forever.
 [[headers]]

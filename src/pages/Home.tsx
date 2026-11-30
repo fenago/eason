@@ -5,6 +5,7 @@ import type { PageMeta } from '../lib/seo';
 import '../styles/pages/home.css';
 
 export const meta: PageMeta = {
+  ogImage: '/og/home.png',
   path: '/',
   title: 'Liberté Globale — Compassionate Capitalism',
   description:

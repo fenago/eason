@@ -4,6 +4,7 @@ import type { PageMeta } from '../lib/seo';
 import '../styles/pages/vision.css';
 
 export const meta: PageMeta = {
+  ogImage: '/og/vision.png',
   path: '/vision',
   title: 'Our Vision — Compassionate Capitalism | Liberté Globale',
   description:

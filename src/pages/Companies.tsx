@@ -17,6 +17,7 @@ const companiesJsonLd: Record<string, unknown> = {
 };
 
 export const meta: PageMeta = {
+  ogImage: '/og/companies.png',
   path: '/companies',
   title: 'Companies & Affiliates | Liberté Globale',
   description:
