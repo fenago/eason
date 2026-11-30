@@ -7,7 +7,6 @@ export default defineConfig({
   define: { __BUILD_YEAR__: JSON.stringify(new Date().getFullYear()) },
   build: { sourcemap: false },
   test: {
-    // vitest doesn't apply define to globals in all modes; keep explicit.
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./tests/setup.ts'],
