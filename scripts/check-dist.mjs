@@ -46,7 +46,7 @@ for (const f of files) {
     if (!/netlify-honeypot="/.test(m[0])) warn.push(`${f}: form ${name} without honeypot`);
   }
   if (/\sstyle="/.test(html)) warn.push(`${f}: inline style attribute(s)`);
-  if (/>[^<]*TODO[^<]*</.test(html)) err(f, 'visible TODO text');
+  for (const m of html.matchAll(/>([^<]*\b(?:TODO|FIXME|lorem ipsum|placeholder|to be built)\b[^<]*)</gi)) err(f, `visible unfinished/placeholder text: "${m[1].trim().slice(0, 80)}"`);
   if (/supabase/i.test(html)) err(f, 'mentions supabase (Phase 1 must not)');
 }
 for (const [t, fs] of titles) if (fs.length > 1) errors.push(`duplicate title "${t}": ${fs.join(', ')}`);

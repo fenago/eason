@@ -40,7 +40,9 @@
   --orb-peach: #ffc9a3;
   --nav-h: 64px;
   --c-border: rgba(0, 0, 0, 0.08);
-  --c-glass: rgba(255, 255, 255, 0.6);
+  /* Design: 0.6. Raised to 0.7 so #6e6e73 kickers on glass stay >= 4.5:1 over the violet orb
+     (measured 4.2:1 at 0.6 on /companies at 375px). */
+  --c-glass: rgba(255, 255, 255, 0.7);
   --c-glass-border: rgba(255, 255, 255, 0.8);
   --c-success: #1a7a40;
   --c-danger: #b3261e;
@@ -166,7 +168,9 @@ ol[role='list'] {
 /* ---------- Page shell ---------- */
 .page {
   position: relative;
+  /* Clip the orbs without creating a scroll container: overflow:hidden here broke the sticky nav. */
   overflow: hidden;
+  overflow: clip;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -229,7 +233,9 @@ ol[role='list'] {
   margin-bottom: 12px;
   font-size: 17px;
   font-weight: 600;
-  color: var(--c-accent-text);
+  /* Eyebrows sit on the page canvas where the orbs can pass underneath (e.g. /events at 375px measured
+     4.2:1 with #0066cc), so they use the orb-safe accent. */
+  color: var(--c-accent-on-orb);
 }
 /* .eyebrow--muted is applied by <Hero>; inner-page heroes use the plain 17px accent eyebrow from the
    design, so the modifier is intentionally a no-op here. Home restyles its eyebrow in pages/home.css. */
@@ -238,7 +244,8 @@ ol[role='list'] {
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--c-text-3);
+  /* 12px label on glass over orbs: #6e6e73 measured 4.4:1, so use the orb-safe grey. */
+  color: var(--c-text-3-on-orb);
 }
 .h2 {
   font-size: clamp(32px, 4.5vw, 52px);
@@ -321,6 +328,7 @@ ol[role='list'] {
   padding: 112px var(--gutter) 48px;
   /* Text in the hero sits directly on the colour orbs: use the orb-safe text colours. */
   --c-accent-text: var(--c-accent-on-orb);
+  --c-link: var(--c-accent-on-orb);
   --c-text-3: var(--c-text-3-on-orb);
 }
 .hero--center {
@@ -1070,7 +1078,8 @@ table.table {
 .pg-contact__privacy {
   margin-top: 16px;
   padding: 0 8px;
-  color: var(--c-text-3);
+  /* Sits on the orbs below the panel. */
+  color: var(--c-text-3-on-orb);
 }
 @media (max-width: 640px) {
   .hero-split,
@@ -1079,4 +1088,9 @@ table.table {
     padding-top: 72px;
     padding-bottom: 64px;
   }
+}
+
+.form__fineprint {
+  flex-basis: 100%;
+  margin-top: 2px;
 }

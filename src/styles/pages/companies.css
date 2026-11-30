@@ -21,7 +21,7 @@
 .pg-companies__num {
   font-size: 13px;
   font-weight: 600;
-  color: var(--c-text-3);
+  color: var(--c-text-3-on-orb);
 }
 .pg-companies__status {
   align-self: flex-start;
