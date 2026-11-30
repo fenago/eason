@@ -43,7 +43,7 @@ create type public.submission_status as enum ('new', 'in_review', 'contacted', '
 create type public.submission_source as enum ('web', 'netlify_import', 'admin');
 create type public.staff_role as enum ('admin', 'staff', 'viewer');
 create type public.pledge_frequency as enum ('one_time', 'monthly', 'quarterly', 'annual');
-create type public.gemach_purpose as enum ('personal', 'business');
+create type public.gemach_loan_type as enum ('personal', 'business');
 create type public.gemach_status as enum ('received', 'screening', 'interview', 'approved', 'declined', 'withdrawn');
 create type public.newsletter_status as enum ('pending', 'confirmed', 'unsubscribed');
 create type public.publish_status as enum ('draft', 'published', 'archived');
@@ -134,6 +134,7 @@ create table public.contacts (
   email       text not null check (email = lower(email) and char_length(email) between 3 and 254 and email ~ '^[^@\s]+@[^@\s]+\.[^@\s]+$'),
   first_name  text check (char_length(first_name) <= 100),
   last_name   text check (char_length(last_name) <= 100),
+  full_name   text check (char_length(full_name) <= 200),   -- forms that ask for one "name" field (donation pledge)
   phone       text check (char_length(phone) <= 40),
   country     text check (char_length(country) <= 80),
   created_at  timestamptz not null default now(),
@@ -153,7 +154,8 @@ create table public.form_submissions (
   contact_id          uuid references public.contacts (id) on delete set null,
   status              public.submission_status not null default 'new',
   source              public.submission_source not null default 'web',
-  consent             boolean not null default false,
+  consent             boolean not null default false,     -- the form's required acknowledgement
+  marketing_opt_in    boolean not null default false,     -- optional "send me village updates" box (triggers newsletter double opt-in)
   page_path           text check (char_length(page_path) <= 200),
   ip_hash             text check (char_length(ip_hash) = 64),          -- salted SHA-256, never the raw IP
   legacy_netlify_id   text unique,                                     -- idempotent CSV import
@@ -174,6 +176,7 @@ create trigger form_submissions_touch before update on public.form_submissions
 -- join-village: "Join the Village" membership interest
 create table public.join_village_applications (
   submission_id           uuid primary key references public.form_submissions (id) on delete cascade,
+  street_address          text check (char_length(street_address) <= 200),  -- TODO(verify): owner may drop this field (data minimisation)
   city                    text check (char_length(city) <= 100),
   region                  text check (char_length(region) <= 100),        -- state / province
   postal_code             text check (char_length(postal_code) <= 20),
@@ -181,7 +184,7 @@ create table public.join_village_applications (
   professional_background text check (char_length(professional_background) <= 4000),
   interests               text check (char_length(interests) <= 500)       -- comma-joined checkbox values
 );
-comment on table public.join_village_applications is 'P2 (location + background). Street address intentionally NOT collected (data minimisation).';
+comment on table public.join_village_applications is 'P2 (home address + background).';
 
 -- service-inquiry: contact / services inquiry
 create table public.service_inquiries (
@@ -195,7 +198,8 @@ comment on table public.service_inquiries is 'P1/P2 (free text).';
 -- donation-pledge: a PLEDGE only. No card / bank data is ever collected here.
 create table public.donation_pledges (
   submission_id   uuid primary key references public.form_submissions (id) on delete cascade,
-  amount_cents    integer not null check (amount_cents between 100 and 1000000000),  -- $1 .. $10M
+  amount_cents    integer check (amount_cents between 100 and 1000000000),  -- $1 .. $10M; null when "Other (tell us below)"
+  amount_label    text not null check (char_length(amount_label) between 1 and 60),  -- option as shown, e.g. '$250'
   currency        char(3) not null default 'USD' check (currency ~ '^[A-Z]{3}$'),
   frequency       public.pledge_frequency not null default 'one_time',
   designation     text check (char_length(designation) <= 160),
@@ -207,12 +211,13 @@ comment on table public.donation_pledges is 'P1 + financial intent. Never store 
 -- gemach-application: interest-free loan application (most sensitive form)
 create table public.gemach_applications (
   submission_id          uuid primary key references public.form_submissions (id) on delete cascade,
-  purpose                public.gemach_purpose not null,
-  amount_requested_cents integer not null check (amount_requested_cents between 10000 and 10000000), -- $100 .. $100k TODO(verify limits)
+  loan_type              public.gemach_loan_type not null,                                -- 'Business loan' | 'Personal loan'
+  business_stage         text check (char_length(business_stage) <= 80),               -- option label (src/content/gemach.ts)
+  amount_range           text not null check (char_length(amount_range) between 1 and 80), -- range label; no exact amounts yet
+  repayment_timeline     text check (char_length(repayment_timeline) <= 80),           -- range label
   business_name          text check (char_length(business_name) <= 160),
-  use_of_funds           text not null check (char_length(use_of_funds) between 1 and 4000),
-  repayment_months       smallint check (repayment_months between 1 and 120),
-  has_guarantor          boolean,
+  need_description       text not null check (char_length(need_description) between 1 and 4000), -- what the money is for
+  repayment_plan         text check (char_length(repayment_plan) <= 4000),             -- how they plan to repay
   city                   text check (char_length(city) <= 100),
   region                 text check (char_length(region) <= 100),
   postal_code            text check (char_length(postal_code) <= 20),
@@ -225,7 +230,8 @@ comment on table public.gemach_applications is 'P2. Financial need. NO SSN/ITIN,
 -- bank-waitlist: Bank & Payments "coming soon" waitlist
 create table public.bank_waitlist (
   submission_id  uuid primary key references public.form_submissions (id) on delete cascade,
-  interest       text check (interest in ('personal', 'business', 'both')),
+  role           text check (role in ('consumer', 'business_owner', 'both')),
+  interests      text check (char_length(interests) <= 1000),  -- comma-joined checkbox labels
   business_name  text check (char_length(business_name) <= 160),
   postal_code    text check (char_length(postal_code) <= 20),
   notes          text check (char_length(notes) <= 1000)
@@ -262,10 +268,11 @@ create trigger events_touch before update on public.events
 create table public.event_rsvps (
   submission_id  uuid primary key references public.form_submissions (id) on delete cascade,
   event_id       uuid references public.events (id) on delete set null,
-  event_slug     text not null check (char_length(event_slug) <= 80),  -- kept for imports/static events
+  event_choice   text not null check (char_length(event_choice) between 1 and 120), -- option label, e.g. 'Village town halls'
+  event_slug     text check (char_length(event_slug) <= 80),   -- set when a published events row is targeted
   guests         smallint not null default 0 check (guests between 0 and 10),
   accessibility  text check (char_length(accessibility) <= 500),      -- P2 (may reveal health info)
-  notes          text check (char_length(notes) <= 1000)
+  questions      text check (char_length(questions) <= 2000)
 );
 comment on table public.event_rsvps is 'P1/P2.';
 create index event_rsvps_event_idx on public.event_rsvps (event_id);
@@ -368,9 +375,9 @@ grant execute on function public.rate_limit_hit(text, integer, integer) to servi
 -- -----------------------------------------------------------------------------
 create or replace function public.submit_form(
   p_form     public.form_name,
-  p_contact  jsonb,     -- {email, first_name, last_name, phone, country}
+  p_contact  jsonb,     -- {email, first_name, last_name, full_name, phone, country}
   p_detail   jsonb,     -- per-form fields (see docs/supabase-plan.md §3)
-  p_meta     jsonb      -- {consent, page_path, ip_hash, source, legacy_netlify_id, created_at}
+  p_meta     jsonb      -- {consent, marketing_opt_in, page_path, ip_hash, source, legacy_netlify_id, created_at}
 )
 returns uuid
 language plpgsql
@@ -388,26 +395,29 @@ begin
   end if;
 
   -- Upsert contact by email; never blank-out existing values with nulls.
-  insert into public.contacts as c (email, first_name, last_name, phone, country)
+  insert into public.contacts as c (email, first_name, last_name, full_name, phone, country)
   values (
     v_email,
     nullif(p_contact ->> 'first_name', ''),
     nullif(p_contact ->> 'last_name', ''),
+    nullif(p_contact ->> 'full_name', ''),
     nullif(p_contact ->> 'phone', ''),
     nullif(p_contact ->> 'country', '')
   )
   on conflict (email) do update set
     first_name = coalesce(excluded.first_name, c.first_name),
     last_name  = coalesce(excluded.last_name,  c.last_name),
+    full_name  = coalesce(excluded.full_name,  c.full_name),
     phone      = coalesce(excluded.phone,      c.phone),
     country    = coalesce(excluded.country,    c.country)
   returning id into v_contact_id;
 
-  insert into public.form_submissions (form, contact_id, consent, page_path, ip_hash, source, legacy_netlify_id, created_at)
+  insert into public.form_submissions (form, contact_id, consent, marketing_opt_in, page_path, ip_hash, source, legacy_netlify_id, created_at)
   values (
     p_form,
     v_contact_id,
     coalesce((p_meta ->> 'consent')::boolean, false),
+    coalesce((p_meta ->> 'marketing_opt_in')::boolean, false),
     p_meta ->> 'page_path',
     p_meta ->> 'ip_hash',
     coalesce((p_meta ->> 'source')::public.submission_source, 'web'),
@@ -418,8 +428,8 @@ begin
 
   case p_form
     when 'join-village' then
-      insert into public.join_village_applications (submission_id, city, region, postal_code, country, professional_background, interests)
-      values (v_submission_id, p_detail ->> 'city', p_detail ->> 'region', p_detail ->> 'postal_code',
+      insert into public.join_village_applications (submission_id, street_address, city, region, postal_code, country, professional_background, interests)
+      values (v_submission_id, p_detail ->> 'street_address', p_detail ->> 'city', p_detail ->> 'region', p_detail ->> 'postal_code',
               p_detail ->> 'country', p_detail ->> 'professional_background', p_detail ->> 'interests');
 
     when 'service-inquiry' then
@@ -427,29 +437,29 @@ begin
       values (v_submission_id, p_detail ->> 'service', p_detail ->> 'organization', p_detail ->> 'message');
 
     when 'donation-pledge' then
-      insert into public.donation_pledges (submission_id, amount_cents, currency, frequency, designation, is_anonymous, message)
-      values (v_submission_id, (p_detail ->> 'amount_cents')::integer, coalesce(p_detail ->> 'currency', 'USD'),
+      insert into public.donation_pledges (submission_id, amount_cents, amount_label, currency, frequency, designation, is_anonymous, message)
+      values (v_submission_id, (p_detail ->> 'amount_cents')::integer, p_detail ->> 'amount_label', coalesce(p_detail ->> 'currency', 'USD'),
               coalesce((p_detail ->> 'frequency')::public.pledge_frequency, 'one_time'),
               p_detail ->> 'designation', coalesce((p_detail ->> 'is_anonymous')::boolean, false), p_detail ->> 'message');
 
     when 'gemach-application' then
-      insert into public.gemach_applications (submission_id, purpose, amount_requested_cents, business_name, use_of_funds,
-                                              repayment_months, has_guarantor, city, region, postal_code, country)
-      values (v_submission_id, (p_detail ->> 'purpose')::public.gemach_purpose, (p_detail ->> 'amount_requested_cents')::integer,
-              p_detail ->> 'business_name', p_detail ->> 'use_of_funds', (p_detail ->> 'repayment_months')::smallint,
-              (p_detail ->> 'has_guarantor')::boolean, p_detail ->> 'city', p_detail ->> 'region',
+      insert into public.gemach_applications (submission_id, loan_type, business_stage, amount_range, repayment_timeline,
+                                              business_name, need_description, repayment_plan, city, region, postal_code, country)
+      values (v_submission_id, (p_detail ->> 'loan_type')::public.gemach_loan_type, p_detail ->> 'business_stage',
+              p_detail ->> 'amount_range', p_detail ->> 'repayment_timeline', p_detail ->> 'business_name',
+              p_detail ->> 'need_description', p_detail ->> 'repayment_plan', p_detail ->> 'city', p_detail ->> 'region',
               p_detail ->> 'postal_code', p_detail ->> 'country');
 
     when 'bank-waitlist' then
-      insert into public.bank_waitlist (submission_id, interest, business_name, postal_code, notes)
-      values (v_submission_id, p_detail ->> 'interest', p_detail ->> 'business_name', p_detail ->> 'postal_code', p_detail ->> 'notes');
+      insert into public.bank_waitlist (submission_id, role, interests, business_name, postal_code, notes)
+      values (v_submission_id, p_detail ->> 'role', p_detail ->> 'interests', p_detail ->> 'business_name', p_detail ->> 'postal_code', p_detail ->> 'notes');
 
     when 'event-rsvp' then
       select e.id into v_event_id from public.events e
       where e.slug = p_detail ->> 'event_slug' and e.status = 'published' and e.rsvp_open;
-      insert into public.event_rsvps (submission_id, event_id, event_slug, guests, accessibility, notes)
-      values (v_submission_id, v_event_id, p_detail ->> 'event_slug', coalesce((p_detail ->> 'guests')::smallint, 0),
-              p_detail ->> 'accessibility', p_detail ->> 'notes');
+      insert into public.event_rsvps (submission_id, event_id, event_choice, event_slug, guests, accessibility, questions)
+      values (v_submission_id, v_event_id, p_detail ->> 'event_choice', p_detail ->> 'event_slug',
+              coalesce((p_detail ->> 'guests')::smallint, 0), p_detail ->> 'accessibility', p_detail ->> 'questions');
   end case;
 
   return v_submission_id;

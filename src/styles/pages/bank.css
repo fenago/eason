@@ -1,0 +1,73 @@
+/* Bank & Payments page (/bank) */
+.bank__notice-wrap {
+  padding-top: 0;
+  padding-bottom: 16px;
+}
+.bank__notice {
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+}
+.bank__notice-title {
+  font-weight: 700;
+  color: var(--c-text);
+}
+.bank__features .card {
+  height: 100%;
+}
+.bank__why .h2 {
+  max-width: 760px;
+}
+.bank__why .lede {
+  max-width: 760px;
+}
+.bank__path {
+  margin-top: 48px;
+  display: grid;
+  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.bank__path-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.22);
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+.bank__path-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.bank__path-body {
+  margin-top: 6px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.92);
+}
+.bank__waitlist {
+  scroll-margin-top: 64px;
+}
+.bank__waitlist .section-heading {
+  margin-bottom: 24px;
+}
+.bank__interests {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+.bank__interests .form__legend {
+  padding: 0;
+  margin-bottom: 12px;
+  font-size: 17px;
+}
+.bank__interests .field--wide {
+  grid-column: auto;
+}

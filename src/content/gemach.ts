@@ -4,6 +4,10 @@
  * - The program is NOT lending today (no evidence it operates) → "application of interest", never "apply for a loan offer".
  * - Never say "guaranteed" (reads as guaranteed approval; regulatory risk per research §11.2).
  * - Do not collect SSNs, bank/card numbers or protected-class data (ECOA/Reg B) in this form.
+ * COMPLIANCE: CF-3 "interest-free" is used on the assumption of no interest AND no fees — confirm with the owner.
+ * COMPLIANCE: CF-3 state lender licensing may apply even to 0% loans (e.g. Cal. Fin. Code § 22066) — counsel to review before lending.
+ * COMPLIANCE: CF-4 eligibility and form fields stay neutral (no religion, race, marital status, age beyond 18+ etc.).
+ * COMPLIANCE: CF-5 no "guaranteed", "no credit check" or "instant" language.
  * TODO(verify): lending entity, licensing, states served, loan sizes and eligibility (research §13 Q4).
  * TODO(verify): confirm with the owner how to describe the relationship to the Jewish tradition
  *   (e.g. whether to state that the program is open to people of every faith and is not run by a Jewish communal body).
@@ -71,7 +75,7 @@ export const gemachForm = {
   submitLabel: 'Submit application of interest',
   successTitle: 'Thank you — we received your application.',
   successMessage:
-    'A member of our team will reach out as the Gemach Cooperative takes shape. Please remember this is an application of interest, not a loan approval or commitment.',
+    'We review every request personally and will reach out as the Gemach Cooperative takes shape. Please remember this is an application of interest, not a loan approval or commitment.',
   sensitiveNote:
     'Please do not include Social Security numbers, bank or card account numbers, or other sensitive financial details. We will never ask for them through this website.',
   privacyNote: 'We use your answers only to review your application of interest and to contact you about the program.',
@@ -89,11 +93,20 @@ export const gemachForm = {
   consentLabel:
     'I understand that this is an application of interest, not a loan offer or commitment to lend, and that any future loan depends on available funds, eligibility and review. I agree that Liberté Globale may store this information and contact me about the program as described in the',
   updatesLabel: 'Also send me occasional village updates by email. (Optional — unsubscribe anytime.)',
+  hints: {
+    state: 'Helps us understand where the program is needed.',
+    amount: 'Loan sizes have not been set. This helps us plan and is not a promise of any amount.',
+    purpose: 'For example: equipment, inventory, a certification, an emergency repair or a rent gap.',
+    repayment: 'Where would repayment come from — business revenue, wages or another source — and roughly how much per month feels manageable?',
+    // COMPLIANCE: CF-4 keep this prompt neutral; do not invite religious, family or other protected-characteristic details.
+    references: 'People or groups who know you — a mentor, civic or community organization, customer or fellow business owner. Names and how they know you are enough.',
+  },
+  heardOptions: ['A friend or family member', 'A community organization', 'An event', 'Social media', 'Search engine', 'Other'],
 } as const;
 
 export const gemachCta = {
   title: 'Want to help the fund grow?',
   body: 'Every repaid dollar can be lent again. Support the village, or ask us how your organization can partner with the Gemach.',
   primary: { label: 'Support the village', to: '/donate' },
-  secondary: { label: 'Read the FAQ', to: '/faq#gemach' },
+  secondary: { label: 'Read the FAQ', to: '/faq' },
 };

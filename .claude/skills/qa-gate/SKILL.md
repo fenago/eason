@@ -12,10 +12,12 @@ Full checklist with IDs: [checklist.md](checklist.md). Report format: [report-te
 ```bash
 npm ci
 npm run typecheck
-npm run lint
-npm run test -- --run        # vitest, non-watch
+npm run lint                 # if no lint script exists yet: record QA-03 FAIL "script missing" → typescript-expert
+npm test                     # currently `vitest run`
 ```
-If a script is missing from package.json, record FAIL "script missing" and tell the orchestrator which owner adds it.
+Read `package.json` scripts first — they are the source of truth (e.g. `build` already runs typecheck,
+client build, SSR build and `scripts/prerender.mjs`; `test:e2e` currently runs `scripts/smoke.mjs`;
+`check` runs build + test + e2e).
 
 ## 2. Build
 ```bash
@@ -25,12 +27,14 @@ Expect one HTML per route (see ARCHITECTURE.md routes), `404.html`, `sitemap.xml
 
 ## 3. Static HTML inspection (no browser needed)
 Use the script in [check-dist.mjs](check-dist.mjs) (copy to `scripts/check-dist.mjs` if not present;
-you own that file) — `node scripts/check-dist.mjs`. It checks per HTML file: `<title>` present/unique,
+you own that file, and `scripts/smoke.mjs`) — `node scripts/check-dist.mjs`. It checks per HTML file: `<title>` present/unique,
 meta description present/unique, canonical, exactly one `<h1>`, `<img>` without `alt`, internal
 `href`s resolve to a file in dist (or a known redirect), forms with `data-netlify="true"` + hidden
 `form-name`, `lang` attribute, no inline `style=`, no `TODO` text visible, and that no file mentions `supabase`.
 
-## 4. Browser smoke (Playwright on built dist)
+## 4. Browser smoke (on built dist)
+Run `npm run test:e2e` (existing `scripts/smoke.mjs`) first. Where it doesn't cover the items below,
+add Playwright (`@playwright/test`, ADR-free as a devDependency you own):
 - `playwright.config.ts` `webServer: { command: 'npx vite preview --port 4173 --strictPort', url: 'http://localhost:4173' }`.
 - `tests/e2e/smoke.spec.ts`, for every route: status 200, h1 visible, no console errors (incl. hydration
   and CSP), nav links work, footer present.

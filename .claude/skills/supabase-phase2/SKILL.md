@@ -14,7 +14,7 @@ orchestrator/architect — it needs an ADR and owner approval.
 ## Deliverables
 1. `docs/supabase-plan.md` — goals, architecture diagram (browser → Edge Function → Postgres), schema,
    RLS, functions, migration plan, cut-over plan, rollback, privacy/retention, cost notes, open questions.
-2. `supabase/migrations/0001_init.sql` draft — see [schema.md](schema.md).
+2. `supabase/migrations/*.sql` drafts (check what already exists before adding) — see [schema.md](schema.md).
 3. `supabase/functions/submit-form/index.ts` draft — validates, rate-limits, inserts with service role.
 4. `src/lib/forms.supabase.draft.ts` is **not** allowed in Phase 1 (it would be type-checked/bundled);
    put the SupabaseSubmitter draft in the plan doc or `supabase/client-draft/` outside `src/`.
@@ -36,18 +36,21 @@ orchestrator/architect — it needs an ADR and owner approval.
 // Phase 2 only — implements the unchanged FormSubmitter interface from src/lib/forms.ts
 export class SupabaseSubmitter implements FormSubmitter {
   constructor(private readonly endpoint: string) {}            // public functions URL, not a secret
-  async submit(form: FormName, fields: Record<string, string>): Promise<SubmitResult> {
-    if (fields['bot-field']) return { ok: true };              // silent drop
+  async submit(form: FormName, data: FormPayload): Promise<SubmitResult> {
+    // honeypot already handled by readForm(); the Edge Function re-validates everything server-side
     const res = await fetch(this.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ form, fields }) });
+      body: JSON.stringify({ form, data }) });
     return res.ok ? { ok: true } : { ok: false, error: `HTTP ${res.status}` };
   }
 }
 ```
-Cut-over = change `getSubmitter()` + add the functions origin to CSP `connect-src` + remove
+Cut-over = change the single `export const submitter = …` line in `src/lib/forms.ts` + add the functions origin to CSP `connect-src` + remove
 `data-netlify` (or keep both during a dual-write window). Pages don't change.
 
 ## Migration of Netlify form data
+Table ↔ form mapping: `service-inquiry`→inquiries, `join-village`→members, `gemach-application`→
+loan_applications, `bank-waitlist`→waitlist, `newsletter`→newsletter, `donation-pledge`→donation_pledges,
+`event-rsvp`→event_rsvps.
 Export each form's submissions (Netlify UI CSV or Forms API with a personal access token held by the
 owner, never committed) → map columns to tables (mapping table in the plan) → load via a one-off script
 run locally with the service key from env → verify counts → delete exports from disk → owner decides

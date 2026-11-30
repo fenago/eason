@@ -18,7 +18,9 @@ export default function GemachPage() {
     <>
       <Hero eyebrow={gemachHero.eyebrow} title={gemachHero.title} lede={gemachHero.lede}>
         <div className="btn-row btn-row--center">
-          <ButtonLink to={`#${gemachForm.id}`}>Submit an application of interest</ButtonLink>
+          <a className="btn btn--primary" href={`#${gemachForm.id}`}>
+            Submit an application of interest
+          </a>
         </div>
       </Hero>
 
@@ -86,19 +88,20 @@ export default function GemachPage() {
           <TextField label="Email" name="email" type="email" autoComplete="email" required />
           <TextField label="Phone (optional)" name="phone" type="tel" autoComplete="tel" />
           <TextField label="City" name="city" autoComplete="address-level2" required />
-          <TextField label="State" name="state" autoComplete="address-level1" required hint="Helps us understand where the program is needed." />
+          <TextField label="State" name="state" autoComplete="address-level1" required hint={gemachForm.hints.state} />
 
           <h3 className="form__legend">Your request</h3>
           <Select label="Type of loan" name="loanType" options={gemachForm.loanTypes} required />
-          <Select label="Amount you would request" name="amountRange" options={gemachForm.amounts} required hint="Loan sizes have not been set. This helps us plan and is not a promise of any amount." />
+          <Select label="Amount you would request" name="amountRange" options={gemachForm.amounts} required hint={gemachForm.hints.amount} />
           <TextField label="Business name (if any)" name="businessName" autoComplete="organization" />
           <Select label="Business stage" name="businessStage" options={gemachForm.businessStages} required />
-          <TextArea label="What would the loan be used for?" name="purpose" required rows={4} maxLength={2000} hint="For example: equipment, inventory, a certification, an emergency repair or a rent gap." />
+          <TextArea label="What would the loan be used for?" name="purpose" required rows={4} maxLength={2000} hint={gemachForm.hints.purpose} />
 
           <h3 className="form__legend">Repayment &amp; community</h3>
           <Select label="Repayment timeline you have in mind" name="repaymentTimeline" options={gemachForm.timelines} required />
-          <TextArea label="How would you repay?" name="repaymentPlan" required rows={4} maxLength={2000} hint="Tell us where repayment would come from — business revenue, wages or another source — and roughly how much per month feels manageable." />
-          <TextArea label="References & community ties (optional)" name="references" rows={4} maxLength={2000} hint="People or groups who know you — a mentor, congregation, civic group, customer or fellow business owner. Names and how they know you are enough." />
+          <TextArea label="How would you repay?" name="repaymentPlan" required rows={4} maxLength={2000} hint={gemachForm.hints.repayment} />
+          <TextArea label="References & community ties (optional)" name="references" rows={4} maxLength={2000} hint={gemachForm.hints.references} />
+          <Select label="How did you hear about us? (optional)" name="heardAbout" options={gemachForm.heardOptions} wide />
 
           <h3 className="form__legend">Consent</h3>
           <p className="field--wide small gemach__sensitive">{gemachForm.sensitiveNote}</p>

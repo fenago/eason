@@ -68,6 +68,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'Is my gift tax-deductible?',
         answer: [
           // TODO(verify): update only if and when an affiliate receives IRS tax-exempt recognition (research.md §11.4).
+          // COMPLIANCE: NP-1 no deductibility claim until 501(c)(3) status, legal name and EIN are verified.
           'Please do not plan on a tax deduction for your gift. We have not confirmed tax-exempt status for Liberté Globale Holdings or any of its affiliates, and gifts to an organization that is not a qualified charity are generally not deductible.',
           'If that changes, we will say so plainly on the Donate page, name the organization that receives your gift and provide written acknowledgments. For advice about your own taxes, please speak with a qualified tax professional.',
         ],
@@ -85,6 +86,7 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           'A gemach — short for gemilut chasadim, “acts of lovingkindness” — is a community fund rooted in Jewish tradition that lends money without interest. Borrowers repay over time, and each repayment is lent again to the next neighbor in need. Trust and accountability keep the circle turning.',
           // TODO(verify): program status, lending entity and licensing (research.md §11.2, §13 Q4).
+          // COMPLIANCE: CF-3 "interest-free" assumes no interest AND no fees — confirm with the owner. CF-5 never "guaranteed".
           'The Gemach Cooperative is being built on that model for small business owners and individuals. It is not making loans yet. Today you can submit an application of interest, which helps us understand needs and shape the program. Submitting is not a loan offer, and any future loan will depend on available funds, eligibility and review.',
         ],
         link: { label: 'Learn about the Gemach', to: '/gemach' },
@@ -95,9 +97,10 @@ export const faqGroups: FaqGroup[] = [
         answer: [
           'The program is meant for small business owners at any stage — from first idea to established company — and for individuals facing a genuine need, especially people who have been overlooked by traditional lenders.',
           // TODO(verify): eligibility rules, loan sizes, repayment terms and states served.
+          // COMPLIANCE: CF-4 eligibility must stay neutral (stage, purpose, location) — no protected-characteristic criteria.
           'Eligibility rules, loan sizes, repayment terms and the states we can serve will be published before any lending begins. Anyone 18 or older may submit an application of interest in the meantime.',
         ],
-        link: { label: 'Submit an application of interest', to: '/gemach#apply' },
+        link: { label: 'Submit an application of interest', to: '/gemach' },
       },
     ],
   },
@@ -109,7 +112,10 @@ export const faqGroups: FaqGroup[] = [
         id: 'bank-open',
         question: 'Is The Bank of the United States open?',
         answer: [
-          'No. “The Bank of the United States” is a proposed name for a future institution. It is not a bank today, it does not accept deposits and nothing about it is FDIC-insured. Any bank would require regulatory approval, and the name itself is under legal review and may change.',
+          // COMPLIANCE: CF-1 the proposed name is published here only because the owner brief asks for this question;
+          // counsel must clear the name (18 U.S.C. § 709, state "bank" restrictions) before launch — otherwise replace with "a proposed community bank".
+          // COMPLIANCE: CF-2 no deposit/insurance language beyond the negative statement below.
+          'No. “The Bank of the United States” is a proposed name for a future institution. It is not a bank today, it does not open accounts and it does not accept deposits. Any bank would require regulatory approval, and the name itself is under legal review and may change.',
           'Our first step is a community payments app and rewards program, and that is still in development. You can join the waitlist to follow its progress.',
         ],
         link: { label: 'Join the waitlist', to: '/bank' },
@@ -125,6 +131,7 @@ export const faqGroups: FaqGroup[] = [
         question: 'How can I partner with or invest in Liberté Globale?',
         answer: [
           'We welcome conversations with community organizations, nonprofits, lenders, business owners and prospective advisory board members who share our vision. Tell us about yourself through the contact form and the right person will follow up.',
+          // COMPLIANCE: securities — no offer or solicitation (research.md §11.3).
           'Nothing on this website is an offer to sell, or a solicitation of an offer to buy, any security or fund interest. If an investment opportunity is ever offered, it will be made only through proper offering documents and in compliance with applicable securities laws.',
         ],
         link: { label: 'Start a conversation', to: '/contact' },

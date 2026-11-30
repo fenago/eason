@@ -14,7 +14,7 @@ contracts in `docs/ARCHITECTURE.md` (and ADRs in `docs/adr/`).
 ## Responsibilities
 - Own `tsconfig*.json`, `eslint.config.*`, `src/content/types.ts`, `src/types/**`, and the type
   definitions in `src/lib/forms.ts` / `src/lib/form-schema.ts` (implementations belong to react-expert).
-- Turn the architect's contracts into precise types: `PageMeta`, `RouteDef`, content types (Service,
+- Turn the architect's contracts into precise types: `PageMeta`, `PageModule`, content types (Service,
   Company, Person, FaqItem, Event, NewsPost, …), form field schemas and payload types derived from them,
   `FormSubmitter`, discriminated unions for UI state.
 - Model unverified facts explicitly (`verified: boolean`) so the UI can hide them.

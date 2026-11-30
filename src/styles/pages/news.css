@@ -1,0 +1,90 @@
+/* News & Insights page (/news) */
+.news__index {
+  padding-top: 0;
+}
+.news__cards > li {
+  display: flex;
+}
+.news__card {
+  width: 100%;
+}
+.news__card .kicker,
+.news__header .kicker {
+  color: var(--c-accent);
+}
+.news__card .more-link {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--c-link);
+}
+.news__byline {
+  font-size: 13px;
+  color: var(--c-text-3);
+}
+.news__article-wrap {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.news__header {
+  display: grid;
+  gap: 10px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--c-border);
+}
+.news__header .lede {
+  margin-top: 0;
+}
+.news__title {
+  scroll-margin-top: 80px;
+  font-size: clamp(28px, 3.6vw, 40px);
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.news__prose {
+  max-width: none;
+  padding-top: 8px;
+}
+.news__prose > p:first-child {
+  margin-top: 16px;
+}
+.news__prose h3 {
+  font-size: 21px;
+  letter-spacing: -0.01em;
+}
+.news__prose li + li {
+  margin-top: 8px;
+}
+.news__prose strong {
+  color: var(--c-text);
+}
+.news__steps {
+  padding-left: 24px;
+}
+.news__steps li::marker {
+  font-weight: 700;
+  color: var(--c-accent);
+}
+.news__footer {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid var(--c-border);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.news__footer .more-link {
+  margin-top: 0;
+}
+.news__top {
+  font-size: 15px;
+  text-decoration: none;
+}
+.news__newsletter {
+  padding-bottom: 120px;
+}
+.news__privacy {
+  margin-top: 16px;
+}

@@ -1,0 +1,36 @@
+/* Gemach page (/gemach) */
+.gemach__notice-wrap {
+  padding-top: 0;
+  padding-bottom: 16px;
+}
+.gemach__notice {
+  display: grid;
+  gap: 8px;
+  font-size: 16px;
+  border-left-color: var(--c-violet);
+  background: rgba(125, 92, 255, 0.08);
+}
+.gemach__notice-title {
+  font-weight: 700;
+  color: var(--c-text);
+}
+.gemach__tradition {
+  align-items: start;
+  margin-bottom: 40px;
+}
+.gemach__values .card,
+.gemach__steps .card {
+  height: 100%;
+}
+.gemach__apply {
+  scroll-margin-top: 64px;
+}
+.gemach__apply .section-heading {
+  margin-bottom: 24px;
+}
+.gemach__form-notice {
+  margin-bottom: 20px;
+}
+.gemach__sensitive {
+  margin-top: -4px;
+}

@@ -1,0 +1,34 @@
+/* Events page (/events) */
+.events__card,
+.events__expect .card {
+  height: 100%;
+}
+.events__meta {
+  margin: 4px 0;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  padding: 14px 16px;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--c-border);
+}
+.events__meta dt {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-text-3);
+}
+.events__meta dd {
+  margin: 2px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--c-text);
+}
+.events__rsvp {
+  scroll-margin-top: 64px;
+}
+.events__rsvp .section-heading {
+  margin-bottom: 24px;
+}

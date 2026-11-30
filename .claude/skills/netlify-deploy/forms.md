@@ -1,14 +1,14 @@
 # Netlify Forms — details & gotchas
 
-Expected forms (confirm with architect; names are the `FormName` union in `src/lib/forms.ts`):
-`contact` (/contact), `join` (/join), `gemach-application` (/gemach), `bank-waitlist` (/bank),
+Forms = the `FormName` union in `src/lib/forms.ts` (read it; it is the registry):
+`service-inquiry` (/contact), `join-village` (/join), `gemach-application` (/gemach), `bank-waitlist` (/bank),
 `newsletter` (footer — therefore on every page; one definition is enough for detection),
-`donation-pledge` (/donate, only if the owner wants pledges rather than a payment link), `event-rsvp` (/events).
+`donation-pledge` (/donate — pledge/interest only; payment is a processor link-out), `event-rsvp` (/events).
 
 Markup requirements (in the prerendered HTML)
 ```html
-<form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="contact">
+<form name="service-inquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="service-inquiry">
   <p class="visually-hidden" aria-hidden="true"><label>Don’t fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
   … real fields with name attributes …
 </form>
@@ -25,9 +25,9 @@ Markup requirements (in the prerendered HTML)
 - Notifications: owner configures email notifications in Netlify UI (Forms → Form notifications).
 - Phase 2: submissions are exported (CSV from Netlify UI or Forms API) and migrated by supabase-expert.
 
-AJAX submitter (implemented by react-expert in `src/lib/forms.ts`)
+AJAX submitter (implemented in `src/lib/forms.ts` as `netlifySubmitter`; `encodeForm` adds `form-name`)
 ```ts
-const body = new URLSearchParams({ 'form-name': form, ...fields }).toString();
+const body = encodeForm(form, data);
 const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
 return res.ok ? { ok: true } : { ok: false, error: `HTTP ${res.status}` };
 ```

@@ -10,13 +10,13 @@
 
 ## Code tasks (types, components, pages, scripts)
 - [ ] `npm run typecheck` passes (tsc strict, no `any` escapes without a comment).
-- [ ] `npm run lint` passes.
+- [ ] `npm run lint` passes (once typescript-expert has added the lint script/config).
 - [ ] `npm run test` passes; new logic has unit tests.
 - [ ] `npm run build` produces `dist/` with one prerendered HTML file per route + `404.html` + `sitemap.xml`.
 - [ ] No hydration warnings in the browser console on any route.
 
 ## Page tasks (in addition)
-- [ ] Page exports a component and `meta { title, description, path, ogImage? }`, registered in `src/app/routes.tsx`.
+- [ ] Page module exports `default` component and `meta` (`PageMeta` from `src/lib/seo.ts`), registered in `pages` in `src/app/routes.tsx`.
 - [ ] Exactly one `<h1>`; logical heading order; every image has meaningful `alt` (or `alt=""` if decorative).
 - [ ] Unique `<title>` (≤ 60 chars) and meta description (≈ 120–160 chars) present in the **prerendered** HTML.
 - [ ] Matches the corresponding `design/pages/*.dc.html` at 1440px and reflows to one column at 375px.
@@ -25,7 +25,7 @@
 
 ## Form tasks (in addition)
 - [ ] Form is in the prerendered HTML with `name`, `data-netlify="true"`, `netlify-honeypot="bot-field"`, hidden `form-name`.
-- [ ] Submits via `FormSubmitter` (AJAX, `application/x-www-form-urlencoded`, POST `/`); success + error states announced (`aria-live`).
+- [ ] Submits via `submitter` from `src/lib/forms.ts` (AJAX, `application/x-www-form-urlencoded`, POST `/`); success + error states announced (`aria-live`).
 - [ ] Collects only fields needed; privacy notice linked; no sensitive data (SSN, bank account, DOB) collected.
 
 ## Release (whole site)

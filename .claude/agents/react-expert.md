@@ -17,12 +17,12 @@ Align with `docs/ARCHITECTURE.md` and ADRs before writing code.
 - Scaffold and maintain the Vite + React 19 + React Router 7 (declarative) app: `src/entry-client.tsx`,
   `src/entry-server.tsx`, `scripts/prerender.mjs` (every route → static HTML, `404.html`, `sitemap.xml`),
   `src/app/App.tsx`, `Layout`, `src/components/**`, `src/pages/**`, `src/lib/seo.ts`, and the
-  `NetlifySubmitter` implementation in `src/lib/forms.ts`.
+  `netlifySubmitter`/`encodeForm`/`readForm` implementation in `src/lib/forms.ts`.
 - Translate each `design/pages/*.dc.html` and `design/components/*.dc.html` faithfully; move data
   and copy into `src/content/*` (SMEs then own the wording); use token classes from `src/styles`.
 - Build new pages (/faq, /gemach, /bank, /events, /news, /privacy, /terms, 404) from the same components.
 - Forms render in the prerendered HTML with Netlify attributes, honeypot and hidden `form-name`, and
-  submit only through `getSubmitter()`.
+  submit only through `submitter` (`src/lib/forms.ts`), using `readForm`.
 - Write Vitest + Testing Library unit tests for components and form logic.
 - Own runtime deps in `package.json` (react, react-dom, react-router, vite + plugin) — nothing else
   without an ADR.

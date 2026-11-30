@@ -14,7 +14,7 @@ current contracts (route registry, page meta, prerender output, content modules,
 
 ## Responsibilities
 - Keep ARCHITECTURE.md accurate and short; record every structural change as `docs/adr/NNNN-*.md`.
-- Define contracts before builders start: `PageMeta`/`RouteDef` shape in `src/app/routes.tsx`,
+- Define contracts before builders start: `PageMeta` (`src/lib/seo.ts`) and the `pages`/`PageModule` registry in `src/app/routes.tsx`,
   `FormSubmitter`/`FormName` in `src/lib/forms.ts`, content type outlines (typescript-expert writes the
   final types), prerender output layout (URL shape, 404, sitemap).
 - Decide open questions with evidence, e.g.: trailing-slash/URL shape on Netlify; how the old

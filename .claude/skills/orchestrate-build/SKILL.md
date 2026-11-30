@@ -1,7 +1,7 @@
 ---
 name: orchestrate-build
 description: Workflow for leading the Liberté Globale website build team — routing work to the right agent, sequencing architect → builders (with SME content) → QA + security gates → owner sign-off, writing handoffs, and applying the Definition of Done. Use when planning, assigning, or checking the status of any piece of work on this site.
-when_to_use: "plan the next step", "who should do this", "assign this task", "what's left before launch", "is this done", any multi-agent work on the eason repo.
+when_to_use: Trigger phrases include plan the next step, who should do this, assign this task, what's left before launch, and any multi-agent work on this repo.
 ---
 
 # Orchestrate the build
