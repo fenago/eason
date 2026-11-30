@@ -1,0 +1,104 @@
+/* Approach — design/pages/Approach.dc.html. Scoped to .page-approach so page CSS files never collide. */
+.page-approach .hero {
+  padding-top: 112px;
+  padding-bottom: 48px;
+}
+.page-approach .hero .eyebrow--muted {
+  font-size: 17px;
+  color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.page-approach .hero__title {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+}
+.page-approach .section--flush-top {
+  padding-top: 0;
+}
+.page-approach .section--loose-top {
+  padding-top: 112px;
+  padding-bottom: 0;
+}
+.page-approach .section--end {
+  padding-bottom: 120px;
+}
+.page-approach .hero {
+  max-width: 928px;
+}
+.page-approach .hero__lede {
+  max-width: 720px;
+  font-size: 19px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+.approach-pillar {
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+.approach-pillar__badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--c-accent), var(--c-violet));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+}
+.approach-pillar__kicker {
+  font-size: 13px;
+}
+.approach-pillar__title {
+  margin-top: 6px;
+  line-height: 1.25;
+}
+.approach-expertise__title {
+  font-size: clamp(30px, 4vw, 46px);
+  line-height: 1.1;
+}
+.approach-expertise__list {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+}
+.approach-expertise__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 18px;
+  padding: 18px 20px;
+  font-size: 16px;
+  font-weight: 500;
+}
+.approach-expertise__item svg {
+  flex: none;
+  color: var(--c-accent);
+}
+.page-approach .section-heading {
+  margin-bottom: 40px;
+}
+.approach-sectors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.approach-sector {
+  background: rgba(255, 255, 255, 0.65);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  padding: 14px 22px;
+  border-radius: var(--r-pill);
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+}

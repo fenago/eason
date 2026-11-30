@@ -1,0 +1,60 @@
+/* About — design/pages/About.dc.html. Scoped to .page-about so page CSS files never collide. */
+.page-about .hero {
+  padding-top: 112px;
+  padding-bottom: 48px;
+}
+.page-about .hero .eyebrow--muted {
+  font-size: 17px;
+  color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.page-about .hero__title {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+}
+.page-about .section--flush-top {
+  padding-top: 0;
+}
+.page-about .section--loose-top {
+  padding-top: 112px;
+  padding-bottom: 0;
+}
+.page-about .section--end {
+  padding-bottom: 120px;
+}
+.page-about .hero:not(.hero--center) .hero__title {
+  max-width: 900px;
+}
+.about-commit__cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 40px;
+}
+.about-commit__cols .body {
+  margin: 0;
+  line-height: 1.65;
+}
+.about-commit__offers-title {
+  margin: 48px 0 16px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.about-offer {
+  background: rgba(0, 113, 227, 0.08);
+  color: #0058b0;
+  padding: 8px 16px;
+  border-radius: var(--r-pill);
+  font-size: 14px;
+  font-weight: 500;
+}
+.about-you__intro {
+  max-width: 900px;
+  margin-bottom: 48px;
+}
+.about-you__intro .lede {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.about-you .grid > li > article {
+  height: 100%;
+}

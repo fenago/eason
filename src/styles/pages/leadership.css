@@ -1,0 +1,115 @@
+/* Leadership — design/pages/Leadership.dc.html. Scoped to .page-leadership so page CSS files never collide. */
+.page-leadership .hero {
+  padding-top: 112px;
+  padding-bottom: 48px;
+}
+.page-leadership .hero .eyebrow--muted {
+  font-size: 17px;
+  color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.page-leadership .hero__title {
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+}
+.page-leadership .section--flush-top {
+  padding-top: 0;
+}
+.page-leadership .section--loose-top {
+  padding-top: 112px;
+  padding-bottom: 0;
+}
+.page-leadership .section--end {
+  padding-bottom: 120px;
+}
+.leader-intro {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 112px var(--gutter) 48px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 40px;
+}
+.page-leadership .leader-intro .hero {
+  flex: 1 1 420px;
+  margin: 0;
+  padding: 0;
+}
+.page-leadership .hero__title {
+  font-size: clamp(40px, 6vw, 68px);
+}
+.page-leadership .hero__lede {
+  margin-top: 12px;
+  font-size: 21px;
+}
+.leader-intro__photo {
+  flex: none;
+  width: 200px;
+  height: 240px;
+  border-radius: var(--r-xl);
+  background: linear-gradient(135deg, var(--c-accent), var(--c-violet));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  box-shadow: 0 20px 60px rgba(0, 113, 227, 0.25);
+}
+.leader-bio__title {
+  font-size: 21px;
+}
+.leader-bio__body {
+  line-height: 1.65;
+}
+.leader-family {
+  margin-top: 20px;
+  padding: 24px 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+.leader-family__photo {
+  flex: none;
+  width: 96px;
+  height: 120px;
+  border-radius: 18px;
+  background: rgba(0, 0, 0, 0.06);
+  border: 1px dashed rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 12px;
+  color: var(--c-text-3);
+}
+.leader-family__caption {
+  flex: 1 1 300px;
+}
+.leader-seat {
+  padding: 28px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.5);
+}
+.leader-seat__avatar {
+  display: block;
+  margin: 0 auto;
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.05);
+  border: 1px dashed rgba(0, 0, 0, 0.18);
+}
+.leader-seat__role {
+  margin-top: 16px;
+  font-size: 17px;
+  font-weight: 600;
+}
+.leader-seat__status {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--c-text-3);
+}
