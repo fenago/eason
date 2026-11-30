@@ -192,21 +192,189 @@ export const servicesImage = image({
 });
 
 export const companiesImage = image({
-  id: 'companies-colleagues-working',
-  base: '/media/companies/colleagues-working',
+  id: 'companies-classical-columns',
+  base: '/media/companies/classical-columns',
   widths: [640, 1280, 1920],
   width: 1920,
-  height: 1281,
-  alt: 'Two colleagues smiling as they work side by side on their laptops',
-  source: { legacyFile: 'services_img_colleagues-working.jpeg', wixMediaId: '11062b_0fec5882a7a34b26b489badf2f8a159f' },
+  height: 1280,
+  alt: 'Looking up between tall classical stone columns at a bright blue sky',
+  source: { legacyFile: 'services_img_classical-columns.jpg', wixMediaId: '11062b_e7292fc1dff540878648aeeacbf8e98d' },
   license: 'wix-library-pending',
-  note: 'Wix library photo. Band between the companies list and the partners.',
+  note: 'Wix library photo (old /services "bank" motif). Band between the companies list and the partners.',
+});
+
+/* ---------------------------------------------------------------- "Graphics" pass: the old site's loops and stills */
+
+/** Poster for a background loop: frame 0 of the encoded (seamless) loop. */
+function loopPoster(id: string, base: string, width: number, height: number, alt: string, legacyFile: string, wixMediaId: string): ImageAsset {
+  return image({
+    id: `${id}-poster`,
+    base,
+    widths: width > height ? [640, 1280] : [432, 864],
+    width,
+    height,
+    alt,
+    source: { legacyFile: `${legacyFile} (first frame of the loop)`, wixMediaId },
+    license: 'wix-library-pending',
+    note: 'Poster for the loop; ships with the video.',
+  });
+}
+
+/**
+ * A contained background loop (MediaVideo): muted, no audio track, seamless crossfade cut, <= 2.5 MB.
+ * `alt` describes the poster; the <video> itself is aria-hidden. `pauseLabel` names the 44px toggle.
+ */
+export interface LoopAsset extends VideoAsset {
+  pauseLabel: string;
+}
+
+function loop(e: Omit<VideoAsset, 'kind' | 'files' | 'alt'> & { pauseLabel: string }): LoopAsset {
+  return { ...video({ ...e, alt: e.poster.alt }), pauseLabel: e.pauseLabel };
+}
+
+const EARTH_ID = '11062b_238bebb8e57c4414ba2743d96a371b70';
+export const visionEarthVideo = loop({
+  id: 'vision-earth-from-space',
+  src: '/media/vision/earth-from-space-720.mp4',
+  width: 1280,
+  height: 720,
+  durationSec: 12,
+  poster: loopPoster('vision-earth-from-space', '/media/vision/earth-from-space-poster', 1280, 720, 'The Earth at night seen from space, its cities glowing with light', 'about-us-3_bg-video_earth-from-space.mp4', EARTH_ID),
+  pauseLabel: 'Pause video: the Earth at night',
+  source: { legacyFile: 'about-us-3_bg-video_earth-from-space.mp4 (0–13 s)', wixMediaId: EARTH_ID },
+  license: 'wix-library-pending',
+  note: 'Wix stock "Earth from space" (old /about-us-3, the Proclamation page). 12 s seamless loop, 1280x720, no audio, 0.7 MB. Above the Proclamation.',
+});
+
+const SKYLINE_ID = '11062b_464c1aa7d02a4eeaa8f35c5758dd6568';
+export const aboutSkylineVideo = loop({
+  id: 'about-downtown-skyline',
+  src: '/media/about/downtown-skyline-864.mp4',
+  width: 864,
+  height: 1080,
+  durationSec: 12,
+  poster: loopPoster('about-downtown-skyline', '/media/about/downtown-skyline-poster', 864, 1080, 'An aerial view of a downtown skyline of glass towers above a green park on a clear day', 'about-us_bg-video_downtown-skyline-vertical.mp4', SKYLINE_ID),
+  pauseLabel: 'Pause video: downtown skyline',
+  source: { legacyFile: 'about-us_bg-video_downtown-skyline-vertical.mp4 (0–13 s, 4:5 crop)', wixMediaId: SKYLINE_ID },
+  license: 'wix-library-pending',
+  note: 'Wix stock vertical skyline (old /about-us). Cropped 9:16 -> 4:5, 864x1080, 12 s seamless loop, no audio, 2.4 MB. Beside the About hero.',
+});
+
+const PRESENTATION_ID = '11062b_49243d58ecd5477484a5077e39d3d2a6';
+export const approachExpertiseVideo = loop({
+  id: 'approach-business-presentation',
+  src: '/media/approach/business-presentation-720.mp4',
+  width: 1280,
+  height: 720,
+  durationSec: 7.6,
+  poster: loopPoster('approach-business-presentation', '/media/approach/business-presentation-poster', 1280, 720, 'A woman presenting a world map and figures to colleagues around a boardroom table', 'blank_bg-video_business-presentation-meeting.mp4', PRESENTATION_ID),
+  pauseLabel: 'Pause video: boardroom presentation',
+  source: { legacyFile: 'blank_bg-video_business-presentation-meeting.mp4 (0–8.4 s)', wixMediaId: PRESENTATION_ID },
+  license: 'wix-library-pending',
+  note: 'Wix stock (old /blank, "Areas of Expertise"). 7.6 s seamless loop, 1280x720, no audio, 0.5 MB.',
+});
+
+const GREENHOUSE_ID = '11062b_c20d5f9d292c4007b52f4b71a44d3c6d';
+export const approachSectorsVideo = loop({
+  id: 'approach-greenhouse-worker',
+  src: '/media/approach/greenhouse-worker-720.mp4',
+  width: 1280,
+  height: 720,
+  durationSec: 7.2,
+  poster: loopPoster('approach-greenhouse-worker', '/media/approach/greenhouse-worker-poster', 1280, 720, 'A grower pushing a harvest cart between tall rows of ripening tomatoes in a greenhouse', 'services-1-1-1-2_bg-video_greenhouse-worker.mp4', GREENHOUSE_ID),
+  pauseLabel: 'Pause video: greenhouse harvest',
+  source: { legacyFile: 'services-1-1-1-2_bg-video_greenhouse-worker.mp4 (0–8.0 s, first shot)', wixMediaId: GREENHOUSE_ID },
+  license: 'wix-library-pending',
+  note: 'Wix stock (old /services-1-1-1-2, "Strategic Sectors"). First shot only, 7.2 s seamless loop, 1280x720, no audio, 2.1 MB.',
+});
+
+const TEAM_ID = '11062b_843555c5252143efb297cf066550ec71';
+export const companiesPartnersVideo = loop({
+  id: 'companies-team-collaboration',
+  src: '/media/companies/team-collaboration-720.mp4',
+  width: 1280,
+  height: 720,
+  durationSec: 10.4,
+  poster: loopPoster('companies-team-collaboration', '/media/companies/team-collaboration-poster', 1280, 720, 'A team of colleagues gathered around a table, reviewing documents together', 'services-1-1_bg-video_team-collaboration.mp4', TEAM_ID),
+  pauseLabel: 'Pause video: team reviewing documents',
+  source: { legacyFile: 'services-1-1_bg-video_team-collaboration.mp4 (0–11.4 s)', wixMediaId: TEAM_ID },
+  license: 'wix-library-pending',
+  note: 'Wix stock (old /services-1-1, "Stronger together"). 10.4 s seamless loop, 1280x720, no audio, 1.3 MB. Same footage as the /join still.',
+});
+
+export const leadershipSkyline = image({
+  id: 'leadership-city-skyline-night',
+  base: '/media/leadership/city-skyline-night',
+  widths: [640, 1280, 1920],
+  width: 1920,
+  height: 946,
+  alt: 'A city skyline lit up at night',
+  source: { legacyFile: 'home-1-1_img_city-skyline-night.jpeg', wixMediaId: '11062b_d3d36b5def9847f88b61aab6b0e895c5' },
+  license: 'wix-library-pending',
+  note: 'Wix library photo (old /home-1-1, the Founder & CEO page). Wide band before the advisory board.',
+});
+
+/** Services trio: the existing office photo (large) + two stills from old /services-1-1-1-3. */
+export const servicesTrio: readonly ImageAsset[] = [
+  servicesImage,
+  image({
+    id: 'services-financial-data-chart',
+    base: '/media/services/financial-data-chart',
+    widths: [640, 1280],
+    width: 1280,
+    height: 716,
+    alt: 'A candlestick price chart glowing on a trading screen',
+    source: { legacyFile: 'services-1-1-1-3_img_financial-data-chart.jpg', wixMediaId: '11062b_9b8a1888d9ab40e3aad9390af2ea539e' },
+    license: 'wix-library-pending',
+    note: 'Wix library photo (old /services-1-1-1-3).',
+  }),
+  image({
+    id: 'services-business-handshake',
+    base: '/media/services/business-handshake',
+    widths: [640, 1280],
+    width: 1280,
+    height: 853,
+    alt: 'Two people in suits shaking hands',
+    source: { legacyFile: 'services-1-1-1-3_img_business-handshake.jpg', wixMediaId: '11062b_0031705ef65940a4b0a2eb10832435d5' },
+    license: 'wix-library-pending',
+    note: 'Wix library photo (old /services-1-1-1-3).',
+  }),
+];
+
+export const donateImage = image({
+  id: 'donate-globe-hands',
+  base: '/media/donate/globe-hands',
+  widths: [640, 1280, 1920],
+  width: 1920,
+  height: 1280,
+  alt: 'Many raised hands holding up a globe made of recycled blue and green materials',
+  source: { legacyFile: 'sitewide_logo_header-logo-image.jpg', wixMediaId: '11062b_03ad2bb2f5ae4a43a581798782d9f3d6' },
+  license: 'wix-library-pending',
+  note: 'Wix library photo — the old site\'s second header "logo" (shown on the donation pages). Donate hero visual.',
+});
+
+/**
+ * Brand mark beside the "Liberté Globale" wordmark (nav 32px, footer 48px). Decorative (alt "") because the
+ * text name always follows it. TODO(verify): owner to confirm rights/provenance — the render looks
+ * AI-generated; if so, check the generator's terms before launch.
+ */
+export const brandMark = image({
+  id: 'brand-lg-mark',
+  base: '/media/brand/lg-mark',
+  widths: [64, 96, 144],
+  width: 144,
+  height: 144,
+  alt: '',
+  source: { legacyFile: 'sitewide_logo_lg-mark-owner.jpg (square crop: torch, crown, face)', wixMediaId: '98cfa5_90bff79428684960907a0706c4b5959a' },
+  license: 'owner-upload',
+  note: 'Owner upload (Statue of Liberty with a broken chain). Rights/AI-origin to confirm with Lloyd before launch.',
 });
 
 /** Short captions for the photo bands (dark-glass chips). */
 export const mediaCaptions = {
   services: 'Advice that works alongside the people who run the business.',
   companies: 'A family of companies built to work together.',
+  donate: 'Local dreams, global realities.',
 };
 
 /* ---------------------------------------------------------------- Vision: founder message */
@@ -254,7 +422,15 @@ export const allMedia: readonly (ImageAsset | VideoAsset)[] = [
   ...aboutMosaic,
   gemachImage,
   joinImage,
-  servicesImage,
+  ...servicesTrio,
   companiesImage,
   founderVideo,
+  visionEarthVideo,
+  aboutSkylineVideo,
+  approachExpertiseVideo,
+  approachSectorsVideo,
+  companiesPartnersVideo,
+  leadershipSkyline,
+  donateImage,
+  brandMark,
 ];

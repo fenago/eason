@@ -1,6 +1,6 @@
 import { ButtonLink, Glass, Hero, Section, SectionHeading } from '../components/ui';
-import { VideoFacade } from '../components/Media';
-import { founderVideo, founderVideoCopy } from '../content/media';
+import { MediaVideo, VideoFacade } from '../components/Media';
+import { founderVideo, founderVideoCopy, visionEarthVideo } from '../content/media';
 import { visionHero, visionLetter, visionProclamation, visionQualities } from '../content/vision';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/vision.css';
@@ -47,6 +47,7 @@ export default function VisionPage() {
       </Section>
 
       <Section className="section--loose-top section--end">
+        <MediaVideo video={visionEarthVideo} label={visionEarthVideo.pauseLabel} className="media-lead vision-earth" />
         <Glass className="glass--xl">
           <p className="eyebrow">{visionProclamation.eyebrow}</p>
           <h2 className="h2 vision-proc__title">{visionProclamation.title}</h2>

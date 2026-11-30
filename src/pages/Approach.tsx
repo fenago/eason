@@ -1,4 +1,6 @@
 import { Glass, Hero, Section, SectionHeading } from '../components/ui';
+import { MediaVideo } from '../components/Media';
+import { approachExpertiseVideo, approachSectorsVideo } from '../content/media';
 import { approachExpertise, approachHero, approachPillars, approachSectors } from '../content/approach';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/approach.css';
@@ -33,8 +35,14 @@ export default function ApproachPage() {
         </ul>
       </Section>
 
-      <Section className="section--loose-top">
-        <Glass className="glass--xl">
+      <Section className="section--loose-top approach-expertise">
+        <MediaVideo
+          video={approachExpertiseVideo}
+          label={approachExpertiseVideo.pauseLabel}
+          className="approach-expertise__video"
+          posterSizes="(min-width: 1180px) 460px, (min-width: 861px) 40vw, calc(100vw - 48px)"
+        />
+        <Glass className="glass--xl approach-expertise__panel">
           <p className="eyebrow">{approachExpertise.eyebrow}</p>
           <h2 className="h2 approach-expertise__title">{approachExpertise.title}</h2>
           <ul className="approach-expertise__list" role="list">
@@ -52,6 +60,7 @@ export default function ApproachPage() {
 
       <Section className="section--loose-top section--end">
         <SectionHeading center eyebrow={approachSectors.eyebrow} title={approachSectors.title} />
+        <MediaVideo video={approachSectorsVideo} label={approachSectorsVideo.pauseLabel} className="media-band media-lead approach-sectors__video" />
         <ul className="approach-sectors" role="list">
           {approachSectors.items.map((s) => (
             <li key={s} className="approach-sector">

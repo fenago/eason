@@ -1,6 +1,8 @@
 import { useId } from 'react';
 import { Link } from 'react-router';
 import { Hero } from '../components/ui';
+import { Picture } from '../components/Media';
+import { donateImage, mediaCaptions } from '../content/media';
 import { NetlifyForm } from '../components/forms/NetlifyForm';
 import { Checkbox, Select, TextArea, TextField } from '../components/forms/Field';
 import {
@@ -55,6 +57,11 @@ export default function DonatePage() {
               </li>
             ))}
           </ul>
+          <figure className="media-frame pg-donate__visual">
+            <Picture image={donateImage} sizes="(min-width: 1180px) 620px, (min-width: 961px) 52vw, calc(100vw - 48px)" />
+            <span className="media-scrim" aria-hidden="true" />
+            <figcaption className="media-chip glass--dark media-band__caption">{mediaCaptions.donate}</figcaption>
+          </figure>
         </Hero>
 
         <section aria-labelledby={panelTitleId} className="glass pg-donate__panel">

@@ -89,3 +89,16 @@
   font-size: 14px;
   color: var(--c-text-3);
 }
+
+/* Night skyline band (old /home-1-1) leading into the advisory board. */
+.leader-skyline.media-band {
+  aspect-ratio: 3 / 1;
+}
+.leader-skyline img {
+  object-position: 50% 62%;
+}
+@media (max-width: 640px) {
+  .leader-skyline.media-band {
+    aspect-ratio: 16 / 9;
+  }
+}

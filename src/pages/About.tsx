@@ -1,6 +1,6 @@
 import { Glass, Hero, Section } from '../components/ui';
-import { Picture } from '../components/Media';
-import { aboutMosaic } from '../content/media';
+import { MediaVideo, Picture } from '../components/Media';
+import { aboutMosaic, aboutSkylineVideo } from '../content/media';
 import { aboutCommitment, aboutHero, aboutYou } from '../content/about';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/about.css';
@@ -15,7 +15,15 @@ export const meta: PageMeta = {
 export default function AboutPage() {
   return (
     <div className="page-about">
-      <Hero center={false} eyebrow={aboutHero.eyebrow} title={aboutHero.title} />
+      <div className="about-intro">
+        <Hero center={false} eyebrow={aboutHero.eyebrow} title={aboutHero.title} />
+        <MediaVideo
+          video={aboutSkylineVideo}
+          label={aboutSkylineVideo.pauseLabel}
+          className="media-video--portrait about-intro__video"
+          posterSizes="(min-width: 861px) 400px, calc(100vw - 48px)"
+        />
+      </div>
 
       <Section className="section--flush-top">
         <Glass className="glass--xl">

@@ -69,3 +69,10 @@
   width: 100%;
   max-width: 520px;
 }
+
+/* Earth-at-night loop (old /about-us-3, the Proclamation page): a calmer, centred frame above the Proclamation. */
+.vision-earth {
+  max-width: 960px;
+  margin-left: auto;
+  margin-right: auto;
+}

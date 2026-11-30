@@ -12,12 +12,15 @@ export function Picture({
   className,
   imgClassName,
   priority = false,
+  eager = false,
 }: {
   image: ImageAsset;
   sizes: string;
   className?: string;
   imgClassName?: string;
   priority?: boolean;
+  /** Load immediately without raising fetch priority (small above-the-fold marks). */
+  eager?: boolean;
 }) {
   const srcSet = (ext: 'webp' | 'jpg') => image.widths.map((w) => `${image.base}-${w}.${ext} ${w}w`).join(', ');
   // Fallback src: the largest rendition <= 1280px.
@@ -33,7 +36,7 @@ export function Picture({
         width={image.width}
         height={image.height}
         alt={image.alt}
-        loading={priority ? 'eager' : 'lazy'}
+        loading={priority || eager ? 'eager' : 'lazy'}
         decoding={priority ? 'sync' : 'async'}
         fetchPriority={priority ? 'high' : 'auto'}
       />
@@ -47,11 +50,36 @@ function prefersReducedMotion(): boolean {
 }
 
 /**
- * The site's one moving image (Home). Prerendered WITHOUT autoplay: the poster <Picture> is what loads first
- * and what reduced-motion users keep seeing. After hydration, if motion is allowed, the muted loop starts.
- * A 44px pause/play toggle (WCAG 2.2.2) sits on the frame; the loop also pauses while scrolled out of view.
+ * At most one loop moves at a time: when one starts playing, the previous one pauses (it resumes when it is
+ * scrolled back into view). Module state is client-only — nothing here runs during prerender.
  */
-export function HeroVideo({ video, caption, label, className }: { video: VideoAsset; caption: string; label: string; className?: string }) {
+let activeLoop: HTMLVideoElement | null = null;
+
+/**
+ * A contained, muted background loop (Home hero, Vision, About, Approach, Companies). Prerendered WITHOUT
+ * autoplay: the poster <Picture> is what loads first and what reduced-motion users keep seeing. After
+ * hydration, if motion is allowed, the loop plays only while at least half of it is on screen, and pauses
+ * when scrolled away. A 44px pause/play toggle (WCAG 2.2.2) sits on the frame. The <video> is aria-hidden;
+ * the poster's alt describes the scene.
+ */
+export function MediaVideo({
+  video,
+  label,
+  caption,
+  className,
+  posterSizes = '(min-width: 1180px) 1132px, calc(100vw - 48px)',
+  priority = false,
+}: {
+  video: VideoAsset;
+  /** Accessible name of the pause/play toggle (aria-pressed carries the state). */
+  label: string;
+  /** Optional short dark-glass caption chip. */
+  caption?: string;
+  className?: string;
+  posterSizes?: string;
+  /** Eager, high-priority poster (only for an above-the-fold hero). */
+  priority?: boolean;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
   const [playing, setPlaying] = useState(false);
@@ -74,13 +102,16 @@ export function HeroVideo({ video, caption, label, className }: { video: VideoAs
     }
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) play();
+        if (entry && entry.intersectionRatio >= 0.5) play();
         else if (!v.paused) v.pause();
       },
-      { threshold: 0.15 },
+      { threshold: [0, 0.5] },
     );
     io.observe(v);
-    return () => io.disconnect();
+    return () => {
+      io.disconnect();
+      if (activeLoop === v) activeLoop = null;
+    };
   }, []);
 
   const toggle = () => {
@@ -96,9 +127,17 @@ export function HeroVideo({ video, caption, label, className }: { video: VideoAs
     }
   };
 
+  const onPlaying = () => {
+    const v = ref.current;
+    if (v && activeLoop && activeLoop !== v && !activeLoop.paused) activeLoop.pause();
+    activeLoop = v;
+    setPlaying(true);
+    setStarted(true);
+  };
+
   return (
     <figure className={`media-video ${started ? 'has-started' : ''} ${className ?? ''}`.trim()}>
-      <Picture image={video.poster} sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" className="media-video__poster" priority />
+      <Picture image={video.poster} sizes={posterSizes} className="media-video__poster" priority={priority} />
       <video
         ref={ref}
         className="media-video__el"
@@ -111,14 +150,15 @@ export function HeroVideo({ video, caption, label, className }: { video: VideoAs
         preload="none"
         aria-hidden="true"
         tabIndex={-1}
-        onPlaying={() => {
-          setPlaying(true);
-          setStarted(true);
-        }}
+        onPlaying={onPlaying}
         onPause={() => setPlaying(false)}
       />
-      <span className="media-video__scrim" aria-hidden="true" />
-      <figcaption className="media-chip glass--dark media-video__caption">{caption}</figcaption>
+      {caption ? (
+        <>
+          <span className="media-video__scrim" aria-hidden="true" />
+          <figcaption className="media-chip glass--dark media-video__caption">{caption}</figcaption>
+        </>
+      ) : null}
       <button type="button" className="media-video__toggle glass--dark" aria-label={label} aria-pressed={!playing} onClick={toggle}>
         <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
           {playing ? <path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor" /> : <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />}
@@ -126,6 +166,11 @@ export function HeroVideo({ video, caption, label, className }: { video: VideoAs
       </button>
     </figure>
   );
+}
+
+/** Home: the framed loop under the hero CTAs (eager poster). */
+export function HeroVideo({ video, caption, label, className }: { video: VideoAsset; caption: string; label: string; className?: string }) {
+  return <MediaVideo video={video} caption={caption} label={label} className={`media-video--hero ${className ?? ''}`.trim()} priority />;
 }
 
 /**

@@ -1,13 +1,18 @@
 import { Link } from 'react-router';
 import { footerColumns, site } from '../content/site';
 import { NewsletterForm } from './forms/NewsletterForm';
+import { brandMark } from '../content/media';
+import { Picture } from './Media';
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="footer__top">
         <div className="footer__brand">
-          <p className="footer__name">{site.name}</p>
+          <div className="footer__brand-row">
+            <Picture image={brandMark} sizes="48px" className="brand-mark brand-mark--footer" />
+            <p className="footer__name">{site.name}</p>
+          </div>
           <p className="footer__tag">{site.tagline}</p>
           <NewsletterForm />
         </div>

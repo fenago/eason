@@ -62,3 +62,22 @@
     padding-top: 64px;
   }
 }
+
+/* "Stronger together": heading beside the team loop (old /services-1-1 background video). */
+.pg-companies__partners-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+  margin-bottom: 48px;
+}
+.pg-companies__partners-intro .section-heading {
+  margin-bottom: 0;
+}
+@media (max-width: 860px) {
+  .pg-companies__partners-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+}

@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { primaryNav, site } from '../content/site';
+import { brandMark } from '../content/media';
+import { Picture } from './Media';
 
 export function Nav() {
   const { pathname } = useLocation();
@@ -29,6 +31,7 @@ export function Nav() {
       </a>
       <nav aria-label="Main" className="nav__inner">
         <Link to="/" className="nav__brand">
+          <Picture image={brandMark} sizes="32px" className="brand-mark" eager />
           {site.shortName}
         </Link>
         <button

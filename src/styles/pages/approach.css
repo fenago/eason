@@ -74,3 +74,28 @@
   font-weight: 500;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
+
+/* ---------- Media (old /portfolio, /blank, /services-1-1-1-2) ---------- */
+/* Areas of Expertise: square loop beside the glass list. */
+.approach-expertise {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+  align-items: stretch;
+}
+.approach-expertise__video.media-video {
+  aspect-ratio: auto;
+  min-height: 100%;
+}
+.approach-expertise__panel .approach-expertise__list {
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 860px) {
+  .approach-expertise {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .approach-expertise__video.media-video {
+    aspect-ratio: 16 / 10;
+    min-height: 0;
+  }
+}

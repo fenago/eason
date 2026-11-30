@@ -119,3 +119,20 @@
     padding: 24px;
   }
 }
+
+/* Hero visual: the old site's globe-in-hands image, under the uses list. */
+.pg-donate__visual {
+  margin-top: 40px;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r-xl);
+}
+.pg-donate__visual img {
+  object-position: 45% 30%;
+}
+@media (max-width: 640px) {
+  .pg-donate__visual {
+    margin-top: 32px;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+  }
+}

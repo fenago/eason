@@ -40,3 +40,38 @@
 .about-bento__img--about-mechanic-tablet img {
   object-position: 50% 30%;
 }
+
+/* Hero beside the tall skyline loop (old /about-us background video, 4:5 crop). */
+.about-intro {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 112px var(--gutter) 64px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+}
+.page-about .about-intro .hero {
+  margin: 0;
+  padding: 0;
+}
+@media (max-width: 860px) {
+  /* Stack: headline first, then the skyline as a calmer 16:10 crop centred on the towers. */
+  .about-intro {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-bottom: 48px;
+  }
+  .about-intro__video.media-video--portrait {
+    aspect-ratio: 16 / 10;
+  }
+  .about-intro__video .media-video__poster img,
+  .about-intro__video .media-video__el {
+    object-position: 50% 30%;
+  }
+}
+@media (max-width: 640px) {
+  .about-intro {
+    padding-top: 72px;
+  }
+}

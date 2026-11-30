@@ -1,6 +1,6 @@
 import { Glass, Hero, Section, SectionHeading } from '../components/ui';
 import { Picture } from '../components/Media';
-import { founderPortrait } from '../content/media';
+import { founderPortrait, leadershipSkyline } from '../content/media';
 import { advisoryBoard, founder, founderBio, founderExpertise, founderFamily } from '../content/leadership';
 import { SITE_NAME, SITE_URL, absoluteUrl, type PageMeta } from '../lib/seo';
 import '../styles/pages/leadership.css';
@@ -55,6 +55,7 @@ export default function LeadershipPage() {
       </Section>
 
       <Section className="section--loose-top section--end">
+        <Picture image={leadershipSkyline} sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" className="media-frame media-band media-lead leader-skyline" />
         <SectionHeading center eyebrow={advisoryBoard.eyebrow} title={advisoryBoard.title} lede={advisoryBoard.lede} />
         <ul className="grid grid--4" role="list">
           {advisoryBoard.seats.map((s) => (

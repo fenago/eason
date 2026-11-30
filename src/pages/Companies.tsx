@@ -1,6 +1,6 @@
 import { Glass, Hero, Section, SectionHeading } from '../components/ui';
-import { Picture } from '../components/Media';
-import { companiesImage, mediaCaptions } from '../content/media';
+import { MediaVideo, Picture } from '../components/Media';
+import { companiesImage, companiesPartnersVideo, mediaCaptions } from '../content/media';
 import { companies, companiesHero, partners, partnersHeading } from '../content/companies';
 import { absoluteUrl, type PageMeta } from '../lib/seo';
 import '../styles/pages/companies.css';
@@ -59,7 +59,14 @@ export default function CompaniesPage() {
       </Section>
 
       <Section className="pg-companies__partners section--loose-top section--end">
-        <SectionHeading eyebrow={partnersHeading.eyebrow} title={partnersHeading.title} />
+        <div className="pg-companies__partners-intro">
+          <SectionHeading eyebrow={partnersHeading.eyebrow} title={partnersHeading.title} />
+          <MediaVideo
+            video={companiesPartnersVideo}
+            label={companiesPartnersVideo.pauseLabel}
+            posterSizes="(min-width: 1180px) 700px, (min-width: 861px) 60vw, calc(100vw - 48px)"
+          />
+        </div>
         <ul role="list" className="grid grid--4">
           {partners.map((p) => (
             <Glass key={p.id} as="li" className="pg-companies__partner">

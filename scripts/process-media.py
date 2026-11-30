@@ -10,6 +10,8 @@ untrusted input and only ever read. Requires Pillow (with WebP) and ffmpeg on PA
 
 Images: sRGB, all metadata (EXIF/XMP/ICC) stripped, WebP + JPEG at widths 640/1280/1920
 (never upscaled; an asset can cap its largest width), quality ~76-78.
+Marks: small square crops at explicit widths (brand mark).
+Loops (--only loops): contained background loops, seamless crossfade cut, no audio, <= 2.45 MB each.
 Videos: H.264 MP4 with +faststart. Home loop: 1280x720, no audio, <= 3 MB. Founder highlight:
 pillarbox and burned-in chapter title cropped away, 864x720, AAC 96k, <= 12 MB.
 
@@ -41,8 +43,36 @@ IMAGES: list[tuple[str, str, str, int, tuple[int, int, int, int] | None]] = [
     ('services-1-1-1-1_img_diverse-hands-unity.jpeg', 'gemach', 'hands-unity', 1280, None),
     ('services-1-1_bg-video_team-collaboration_poster.jpg', 'join', 'team-collaboration', 1280, None),
     ('services-1-1-1-3_img_office-collaboration.jpg', 'services', 'office-collaboration', 1920, None),
-    ('services_img_colleagues-working.jpeg', 'companies', 'colleagues-working', 1920, None),
+    # "Graphics" pass (2026-11-30): the old site's striking stills, each on the page that now holds its old content.
+    ('home-1-1_img_city-skyline-night.jpeg', 'leadership', 'city-skyline-night', 1920, None),
+    ('services-1-1-1-3_img_financial-data-chart.jpg', 'services', 'financial-data-chart', 1280, None),
+    ('services-1-1-1-3_img_business-handshake.jpg', 'services', 'business-handshake', 1280, None),
+    ('services_img_classical-columns.jpg', 'companies', 'classical-columns', 1920, None),
+    ('sitewide_logo_header-logo-image.jpg', 'donate', 'globe-hands', 1920, None),
 ]
+
+# Small square marks: explicit widths (1x/2x/3x of a 32px nav mark and a 48px footer mark).
+# Owner upload (Statue of Liberty with a broken chain), cropped square to the torch, crown and face.
+MARKS: list[tuple[str, str, str, tuple[int, ...], tuple[int, int, int, int]]] = [
+    ('sitewide_logo_lg-mark-owner.jpg', 'brand', 'lg-mark', (64, 96, 144), (75, 50, 1335, 1310)),
+]
+
+# Background loops, contained in rounded frames. Each is cut to `length` s and made seamless by crossfading
+# its last `xfade` s into its own head (out = src[start+xfade : start+length+xfade], tail blended with
+# src[start : start+xfade]), so frame 0 of the output == the frame the loop returns to. No audio, faststart,
+# CRF raised until the file fits BUDGET. The poster is frame 0 of the encoded loop.
+# (source, page, name, start, length, xfade, crop filter or '', out w, out h)
+LOOPS: list[tuple[str, str, str, float, float, float, str, int, int]] = [
+    ('about-us-3_bg-video_earth-from-space.mp4', 'vision', 'earth-from-space', 0.0, 12.0, 1.0, '', 1280, 720),
+    # Portrait 9:16 aerial of Lower Manhattan, cropped to a 4:5 tall frame that keeps the spire.
+    ('about-us_bg-video_downtown-skyline-vertical.mp4', 'about', 'downtown-skyline', 0.0, 12.0, 1.0, 'crop=1080:1350:0:40', 864, 1080),
+    # 8.7 s with a hard cut at 8.63 s: keep 0-8.4 s.
+    ('blank_bg-video_business-presentation-meeting.mp4', 'approach', 'business-presentation', 0.0, 7.6, 0.8, '', 1280, 720),
+    # First shot only (the dissolve to a close-up starts ~8.3 s).
+    ('services-1-1-1-2_bg-video_greenhouse-worker.mp4', 'approach', 'greenhouse-worker', 0.0, 7.2, 0.8, '', 1280, 720),
+    ('services-1-1_bg-video_team-collaboration.mp4', 'companies', 'team-collaboration', 0.0, 10.4, 1.0, '', 1280, 720),
+]
+LOOP_BUDGET = 2_450_000  # bytes
 
 HOME_VIDEO = 'index_bg-video_father-son-learning.mp4'
 FOUNDER_VIDEO = 'portfolio_video_my-movie-owner.mp4'
@@ -78,12 +108,12 @@ def to_srgb(im: Image.Image) -> Image.Image:
     return im
 
 
-def save_variants(im: Image.Image, page: str, name: str, max_w: int) -> list[Path]:
+def save_variants(im: Image.Image, page: str, name: str, max_w: int, only: tuple[int, ...] | None = None) -> list[Path]:
     dest = OUT / page
     dest.mkdir(parents=True, exist_ok=True)
     src_w = im.width
-    widths = [w for w in WIDTHS if w <= min(src_w, max_w)]
-    if src_w < max_w and src_w not in widths and src_w > (widths[-1] if widths else 0):
+    widths = [w for w in (only or WIDTHS) if w <= min(src_w, max_w)]
+    if not only and src_w < max_w and src_w not in widths and src_w > (widths[-1] if widths else 0):
         widths.append(src_w)  # largest available size when the source is smaller than the cap
     written = []
     for w in widths:
@@ -108,6 +138,12 @@ def process_image(src_dir: Path, file: str, page: str, name: str, max_w: int, cr
     if crop:
         im = im.crop(crop)
     save_variants(im, page, name, max_w)
+
+
+def process_mark(src_dir: Path, file: str, page: str, name: str, widths: tuple[int, ...], crop) -> None:
+    with Image.open(src_dir / file) as raw:
+        im = to_srgb(ImageOps.exif_transpose(raw)).crop(crop)
+    save_variants(im, page, name, max(widths), widths)
 
 
 def ffmpeg(*args: str) -> None:
@@ -145,16 +181,45 @@ def process_videos(src_dir: Path) -> None:
     save_variants(poster, 'vision', 'founder-message-poster', 1920)
 
 
+def process_loop(src_dir: Path, file: str, page: str, name: str, start: float, length: float, xfade: float,
+                 crop: str, w: int, h: int) -> None:
+    dest = OUT / page
+    dest.mkdir(parents=True, exist_ok=True)
+    out = dest / f'{name}-{h if w > h else w}.mp4'
+    pre = f'{crop},' if crop else ''
+    scale = f'scale={w}:{h}:flags=lanczos,setsar=1,fps=30,format=yuv420p'
+    graph = (
+        f'[0:v]{pre}{scale},split[a][b];'
+        f'[a]trim=start={start + xfade}:end={start + length + xfade},setpts=PTS-STARTPTS[main];'
+        f'[b]trim=start={start}:end={start + xfade},setpts=PTS-STARTPTS[head];'
+        f'[main][head]xfade=transition=fade:duration={xfade}:offset={length - xfade},format=yuv420p[v]'
+    )
+    for crf in range(23, 35):
+        ffmpeg('-i', str(src_dir / file), '-filter_complex', graph, '-map', '[v]', '-an',
+               '-c:v', 'libx264', '-preset', 'slow', '-crf', str(crf), '-profile:v', 'high', '-level', '4.0',
+               '-map_metadata', '-1', '-movflags', '+faststart', str(out))
+        size = out.stat().st_size
+        if size <= LOOP_BUDGET:
+            break
+    print(f'{page}/{out.name}: {w}x{h} {length}s crf {crf} -> {size / 1e6:.2f} MB')
+    save_variants(frame(out, 0, 'null'), page, f'{name}-poster', 1280, (640, 1280) if w > h else (432, 864))
+
+
 def main() -> None:
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     src_dir = Path(sys.argv[1]).resolve()
-    only = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == '--only' else None
+    only = sys.argv[3] if len(sys.argv) > 3 and sys.argv[2] == '--only' else None  # images | videos | loops
     if only in (None, 'images'):
         for job in IMAGES:
             process_image(src_dir, *job)
+        for mark in MARKS:
+            process_mark(src_dir, *mark)
     if only in (None, 'videos'):
         process_videos(src_dir)
+    if only in (None, 'videos', 'loops'):
+        for loop in LOOPS:
+            process_loop(src_dir, *loop)
     total = sum(p.stat().st_size for p in OUT.rglob('*') if p.is_file())
     print(f'public/media total: {total / 1e6:.1f} MB')
 
