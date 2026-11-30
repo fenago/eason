@@ -5,6 +5,8 @@
   --c-text-2: #424245;
   --c-text-3: #6e6e73;
   --c-accent: #0071e3;
+  /* Accent used as TEXT on light backgrounds: #0071e3 is ~4.3:1 on #f5f5f7 (fails AA); #0066cc passes. */
+  --c-accent-text: #0066cc;
   --c-link: #0066cc;
   --c-link-hover: #004c99;
   --c-violet: #7d5cff;
@@ -193,7 +195,7 @@ ol[role='list'] {
   margin-bottom: 12px;
   font-size: 17px;
   font-weight: 600;
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 .eyebrow--muted {
   font-size: 19px;
@@ -383,7 +385,7 @@ a.card:hover {
 .card__num {
   font-size: 15px;
   font-weight: 700;
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 
 .gradient-panel {
@@ -583,7 +585,7 @@ a.card:hover {
 }
 .nav__link:hover,
 .nav__link.is-active {
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 .nav__link.is-active {
   font-weight: 600;
@@ -709,7 +711,7 @@ a.card:hover {
   text-decoration: none;
 }
 .footer__cols a:hover {
-  color: var(--c-accent);
+  color: var(--c-accent-text);
   text-decoration: underline;
 }
 .footer__bottom {

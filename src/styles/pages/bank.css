@@ -71,3 +71,28 @@
 .bank__interests .field--wide {
   grid-column: auto;
 }
+.bank__loop-wrap {
+  margin-bottom: 48px;
+}
+.bank__loop {
+  margin-top: 20px;
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  counter-reset: none;
+}
+.bank__loop-step {
+  position: relative;
+  height: 100%;
+}
+@media (min-width: 1000px) {
+  .bank__loop-step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: -17px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 18px;
+    color: var(--c-accent);
+  }
+}

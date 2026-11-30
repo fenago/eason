@@ -4,7 +4,7 @@
 }
 .pg-companies .hero .eyebrow--muted {
   font-size: 17px;
-  color: var(--c-accent);
+  color: var(--c-accent-text);
   margin-bottom: 12px;
 }
 .pg-companies .hero__title {

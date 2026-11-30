@@ -5,7 +5,7 @@
 }
 .page-approach .hero .eyebrow--muted {
   font-size: 17px;
-  color: var(--c-accent);
+  color: var(--c-accent-text);
   margin-bottom: 12px;
 }
 .page-approach .hero__title {
@@ -80,7 +80,7 @@
 }
 .approach-expertise__item svg {
   flex: none;
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 .page-approach .section-heading {
   margin-bottom: 40px;
