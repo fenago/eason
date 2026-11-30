@@ -1,12 +1,63 @@
-import { Hero } from '../components/ui';
-import type { PageMeta } from '../lib/seo';
+import { Glass, Hero, Section, SectionHeading } from '../components/ui';
+import { companies, companiesHero, partners, partnersHeading } from '../content/companies';
+import { absoluteUrl, type PageMeta } from '../lib/seo';
+import '../styles/pages/companies.css';
+
+/** JSON-LD limited to facts stated in the page copy (names + descriptions). */
+const companiesJsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: companiesHero.eyebrow,
+  url: absoluteUrl('/companies'),
+  itemListElement: companies.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    item: { '@type': 'Organization', name: c.name, description: c.status ? `${c.status}. ${c.body}` : c.body },
+  })),
+};
 
 export const meta: PageMeta = {
   path: '/companies',
-  title: 'Companies | Liberté Globale',
-  description: 'TODO: write a 120–160 character description for this page.',
+  title: 'Companies & Affiliates | Liberté Globale',
+  description:
+    'Meet the Liberté Globale companies: an investment bank, a merchant banking fund, a proposed community investment bank and a cooperative for interest-free loans.',
+  jsonLd: [companiesJsonLd],
 };
 
 export default function CompaniesPage() {
-  return <Hero eyebrow="Liberté Globale" title="Companies" lede="Placeholder — to be built from the design." />;
+  return (
+    <div className="pg-companies">
+      <Hero eyebrow={companiesHero.eyebrow} title={companiesHero.title} center={false} />
+
+      <Section className="pg-companies__list">
+        <ol role="list" className="grid pg-companies__grid">
+          {companies.map((c) => (
+            <Glass key={c.id} as="li" className="card pg-companies__card">
+              <div className="pg-companies__meta">
+                <span className="kicker">{c.kind}</span>
+                <span className="pg-companies__num" aria-hidden="true">
+                  {c.num}
+                </span>
+              </div>
+              <h2 className="h3">{c.name}</h2>
+              {c.status ? <p className="pill pill--muted pg-companies__status">{c.status}</p> : null}
+              <p className="card__body">{c.body}</p>
+            </Glass>
+          ))}
+        </ol>
+      </Section>
+
+      <Section className="pg-companies__partners">
+        <SectionHeading eyebrow={partnersHeading.eyebrow} title={partnersHeading.title} />
+        <ul role="list" className="grid grid--4">
+          {partners.map((p) => (
+            <Glass key={p.id} as="li" className="pg-companies__partner">
+              <h3 className="pg-companies__partner-title">{p.name}</h3>
+              <p className="card__body">{p.body}</p>
+            </Glass>
+          ))}
+        </ul>
+      </Section>
+    </div>
+  );
 }

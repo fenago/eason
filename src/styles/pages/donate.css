@@ -1,0 +1,130 @@
+/* /donate — layout from design/pages/Donate.dc.html (checkout widget replaced by a pledge form) */
+.pg-donate {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 112px var(--gutter) 120px;
+}
+.pg-donate__layout {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 48px;
+  align-items: flex-start;
+}
+.pg-donate .hero {
+  flex: 1 1 440px;
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+.pg-donate .hero .eyebrow--muted {
+  font-size: 17px;
+  color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.pg-donate .hero__title {
+  font-size: clamp(40px, 5.5vw, 64px);
+  line-height: 1.05;
+}
+.pg-donate__copy {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.pg-donate__copy .body {
+  line-height: 1.65;
+  margin: 0;
+}
+.pg-donate__uses {
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pg-donate__uses li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.pg-donate__check {
+  flex: none;
+  margin-top: 2px;
+  color: var(--c-accent);
+}
+.pg-donate__panel {
+  flex: 1 1 400px;
+  min-width: 0;
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(255, 255, 255, 0.9);
+  border-radius: var(--r-xl);
+  padding: 36px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.08);
+}
+.pg-donate__panel-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.pg-donate__intro {
+  margin-top: 8px;
+}
+.pg-donate__goal {
+  margin-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--c-text-3);
+}
+.pg-donate__goal strong {
+  font-weight: 600;
+  color: var(--c-text);
+}
+.pg-donate__notice {
+  margin-top: 20px;
+}
+/* The pledge form sits inside the glass panel: drop its own glass surface. */
+.pg-donate__form.glass {
+  margin-top: 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  gap: 14px;
+}
+.pg-donate__form .form__actions .btn {
+  flex: 1 1 100%;
+  min-height: 50px;
+  border-radius: var(--r-sm);
+  font-weight: 600;
+}
+.pg-donate__fine {
+  margin-top: 12px;
+  font-size: 13px;
+}
+.pg-donate__advisory {
+  margin-top: 56px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 20px;
+  padding: 20px 24px;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--c-text-2);
+}
+.pg-donate__advisory strong {
+  color: var(--c-text);
+}
+@media (max-width: 640px) {
+  .pg-donate {
+    padding-top: 72px;
+    padding-bottom: 64px;
+  }
+  .pg-donate__panel {
+    padding: 24px;
+  }
+}

@@ -1,0 +1,56 @@
+/* /services — page-specific layout from design/pages/Services.dc.html */
+.pg-services .hero {
+  padding-bottom: 48px;
+}
+.pg-services .hero .eyebrow--muted {
+  font-size: 17px;
+  color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.pg-services .hero__title {
+  max-width: 880px;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+}
+.pg-services__list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.pg-services__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.pg-services__card {
+  gap: 14px;
+}
+.pg-services__num {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--c-accent);
+}
+.pg-services__cta {
+  padding-top: 96px;
+  padding-bottom: 120px;
+}
+.pg-services__panel {
+  padding: clamp(32px, 5vw, 56px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.pg-services__cta-title {
+  max-width: 640px;
+  font-size: clamp(26px, 3.4vw, 38px);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (max-width: 640px) {
+  .pg-services__cta {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}

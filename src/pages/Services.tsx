@@ -1,12 +1,42 @@
-import { Hero } from '../components/ui';
+import { ButtonLink, Glass, Hero, Section } from '../components/ui';
+import { services, servicesCta, servicesHero } from '../content/services';
 import type { PageMeta } from '../lib/seo';
+import '../styles/pages/services.css';
 
 export const meta: PageMeta = {
   path: '/services',
-  title: 'Services | Liberté Globale',
-  description: 'TODO: write a 120–160 character description for this page.',
+  title: 'Services: M&A Advisory & Capital Raising | Liberté Globale',
+  description:
+    'Small business M&A advisory, capital raising for small businesses, debt and equity capital markets, management consulting and interest-free charitable lending.',
 };
 
 export default function ServicesPage() {
-  return <Hero eyebrow="Liberté Globale" title="Services" lede="Placeholder — to be built from the design." />;
+  return (
+    <div className="pg-services">
+      <Hero eyebrow={servicesHero.eyebrow} title={servicesHero.title} center={false} />
+
+      <Section className="pg-services__list">
+        <ol role="list" className="grid pg-services__grid">
+          {services.map((s) => (
+            <Glass key={s.id} as="li" className="card pg-services__card">
+              <span className="pg-services__num" aria-hidden="true">
+                {s.num}
+              </span>
+              <h2 className="card__title">{s.title}</h2>
+              <p className="card__body">{s.body}</p>
+            </Glass>
+          ))}
+        </ol>
+      </Section>
+
+      <Section className="pg-services__cta">
+        <div className="gradient-panel pg-services__panel">
+          <h2 className="pg-services__cta-title">{servicesCta.title}</h2>
+          <ButtonLink to={servicesCta.to} variant="light">
+            {servicesCta.label}
+          </ButtonLink>
+        </div>
+      </Section>
+    </div>
+  );
 }

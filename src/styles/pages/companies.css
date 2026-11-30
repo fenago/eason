@@ -1,0 +1,63 @@
+/* /companies — page-specific layout from design/pages/Companies.dc.html */
+.pg-companies .hero {
+  padding-bottom: 48px;
+}
+.pg-companies .hero .eyebrow--muted {
+  font-size: 17px;
+  color: var(--c-accent);
+  margin-bottom: 12px;
+}
+.pg-companies .hero__title {
+  max-width: 880px;
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+}
+.pg-companies__list {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+.pg-companies__grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+}
+.pg-companies__card {
+  gap: 14px;
+}
+.pg-companies__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.pg-companies__num {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--c-text-3);
+}
+.pg-companies__status {
+  align-self: flex-start;
+}
+.pg-companies__partners {
+  padding-top: 112px;
+  padding-bottom: 120px;
+}
+.pg-companies__partners .section-heading {
+  margin-bottom: 40px;
+}
+.pg-companies__partner {
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+  padding: 28px;
+}
+.pg-companies__partner-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  margin-bottom: 12px;
+}
+@media (max-width: 640px) {
+  .pg-companies__partners {
+    padding-top: 64px;
+    padding-bottom: 64px;
+  }
+}
