@@ -66,4 +66,6 @@
 /* Founder message facade at the top of the letter's second column (after the opening paragraph on mobile). */
 .vision-letter__video {
   margin-bottom: 8px;
+  width: 100%;
+  max-width: 520px;
 }

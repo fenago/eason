@@ -65,8 +65,9 @@
   --blur: saturate(180%) blur(24px);
 
   /* ---- Media (photos / video) ---- */
-  /* Dark glass for captions and controls over imagery. 0.56 (skill recipe: 0.48) so white 15px text stays
-     >= 4.5:1 even where the chip sits over the brightest part of a photo (measured, see media section). */
+  /* Dark glass for captions and controls over imagery, always over --scrim-bottom. 0.68 (skill recipe: 0.48):
+     white text measured >= 14:1 against the brightest pixel behind every chip (Home video frames, Services,
+     Companies, Vision) at 1280 and 375px, so legibility holds even on bright shirts/laptops. */
   --c-glass-dark: rgba(20, 20, 24, 0.68);
   --c-glass-dark-solid: #1d1d1f;
   --c-glass-dark-fallback: rgba(20, 20, 24, 0.86);
@@ -1149,8 +1150,6 @@ textarea.field__control {
   border-radius: var(--r-xl);
 }
 .media-band__caption {
-  /* Bands sit over bright, busy photos (white shirts, laptops): near-opaque dark glass keeps >= 4.5:1. */
-  background: var(--c-glass-dark-fallback);
   position: absolute;
   left: 32px;
   bottom: 32px;
