@@ -84,3 +84,7 @@ Typecheck + lint + tests + build pass; one h1, unique title/description and meta
 forms present in prerendered HTML with Netlify attributes and honeypot; WCAG 2.2 AA and 375px layout
 pass; SME + brand review done; QA and security verdicts PASS for releases; owner has the list of open
 `TODO(verify)` and compliance flags. Full version: `.claude/skills/orchestrate-build/definition-of-done.md`.
+
+
+## Added: apple-glass-ui-designer
+Visual designer for Apple-style glassmorphism (materials, type, motion, imagery/video behind glass). Skill: `apple-glass-ui`. Pairs with **ux-accessibility-designer** (accessibility has final say). Invoke: "use the apple-glass-ui-designer agent to polish the Home hero".

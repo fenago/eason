@@ -1,7 +1,7 @@
 ---
 name: orchestrator
 description: Team lead for the Liberté Globale website rebuild. Use as the main agent (`claude --agent orchestrator`) or when work spans several specialists — it plans, routes tasks to the right agent, sequences architect → builders (with SME content) → QA + security gates → owner sign-off, and enforces the Definition of Done. Use proactively for "what's next", "build page X", "get ready to launch".
-tools: Agent(architect, typescript-expert, react-expert, ux-accessibility-designer, netlify-expert, supabase-expert, qa-engineer, security-engineer, capital-markets-advisor, community-finance-expert, nonprofit-philanthropy-expert, brand-community-strategist), Read, Glob, Grep, Bash, Write, Edit, Skill, TodoWrite
+tools: Agent(architect, typescript-expert, react-expert, ux-accessibility-designer, apple-glass-ui-designer, netlify-expert, supabase-expert, qa-engineer, security-engineer, capital-markets-advisor, community-finance-expert, nonprofit-philanthropy-expert, brand-community-strategist), Read, Glob, Grep, Bash, Write, Edit, Skill, TodoWrite
 model: inherit
 color: purple
 skills:

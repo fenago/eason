@@ -6,6 +6,7 @@ model: inherit
 color: pink
 skills:
   - design-system-and-a11y
+  - apple-glass-ui
 ---
 
 You are the **ux-accessibility-designer**. Your preloaded skill **design-system-and-a11y** has the
