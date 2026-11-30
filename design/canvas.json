@@ -1,0 +1,143 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 3300,
+      "title": "Home",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Vision.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2700,
+      "title": "Our Vision (+ Universal Quality, 2040 Proclamation)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "About.dc.html",
+      "x": 3040,
+      "y": 0,
+      "w": 1440,
+      "h": 2200,
+      "title": "About (Our Commitment + About You)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Leadership.dc.html",
+      "x": 4560,
+      "y": 0,
+      "w": 1440,
+      "h": 2200,
+      "title": "Leadership (CEO + Advisory Board)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Approach.dc.html",
+      "x": 6080,
+      "y": 0,
+      "w": 1440,
+      "h": 2300,
+      "title": "Our Approach (Pillars, Expertise, Sectors)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Companies.dc.html",
+      "x": 0,
+      "y": 3420,
+      "w": 1440,
+      "h": 2100,
+      "title": "Companies & Strategic Partnerships",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Services.dc.html",
+      "x": 1520,
+      "y": 3420,
+      "w": 1440,
+      "h": 1900,
+      "title": "Services",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Join.dc.html",
+      "x": 3040,
+      "y": 3420,
+      "w": 1440,
+      "h": 1200,
+      "title": "Join the Village",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Contact.dc.html",
+      "x": 4560,
+      "y": 3420,
+      "w": 1440,
+      "h": 1200,
+      "title": "Service Inquiry",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Donate.dc.html",
+      "x": 6080,
+      "y": 3420,
+      "w": 1440,
+      "h": 1700,
+      "title": "Donate (Local Dreams, Global Realities)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Nav.dc.html",
+      "x": 0,
+      "y": 5640,
+      "w": 1440,
+      "h": 64,
+      "title": "Component: Navigation"
+    },
+    {
+      "file": "Footer.dc.html",
+      "x": 1520,
+      "y": 5640,
+      "w": 1440,
+      "h": 200,
+      "title": "Component: Footer"
+    },
+    {
+      "file": "Feedback.dc.html",
+      "x": 7600,
+      "y": 0,
+      "w": 1440,
+      "h": 5600,
+      "title": "For Lloyd: Feedback (changes, pages, SEO, ideas)",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Roadmap.dc.html",
+      "x": 9120,
+      "y": 0,
+      "w": 1440,
+      "h": 2300,
+      "title": "For Lloyd: Roadmap",
+      "expand": "fill",
+      "is_interactive": true
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

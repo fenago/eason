@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liberté Globale — Leadership</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f5f7}
+a{color:#0066cc}a:hover{color:#004c99}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div aria-hidden="true" style="position: absolute; top: -100px; right: -100px; width: 620px; height: 620px; border-radius: 50%; background: #9ec5ff; opacity: 0.5; filter: blur(120px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 1400px; left: -140px; width: 600px; height: 600px; border-radius: 50%; background: #c7a6ff; opacity: 0.4; filter: blur(140px)"></div>
+<div style="position: relative; z-index: 2"><dc-import name="Nav" active="leadership" hint-size="100%,64px"></dc-import></div>
+<main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 112px 0 48px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
+<div role="img" aria-label="Photo of Lloyd Dwayne Eason (to be added)" style="flex: none; width: 200px; height: 240px; border-radius: 32px; background: linear-gradient(135deg, #0071e3, #7d5cff); color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 56px; font-weight: 700; letter-spacing: -0.02em; box-shadow: 0 20px 60px rgba(0,113,227,0.25)">LE</div>
+<div style="flex: 1 1 420px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">By Way of Introduction</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 68px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em">Lloyd Dwayne Eason</h1>
+<p style="margin: 12px 0 0; font-size: 21px; color: #424245; font-weight: 500">Founder &amp; Chief Executive Officer, Liberté Globale Holdings</p>
+</div>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<sc-for list="{{bio}}" as="b" hint-placeholder-count="3">
+<article style="background: rgba(255,255,255,0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.05)">
+<h2 style="margin: 0; font-size: 21px; font-weight: 700; letter-spacing: -0.015em">{{b.title}}</h2>
+<p style="margin: 14px 0 0; font-size: 15px; line-height: 1.65; color: #424245">{{b.body}}</p>
+</article>
+</sc-for>
+</section>
+
+<section style="margin-top: 20px; background: rgba(255,255,255,0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<div role="img" aria-label="Family photo (to be added)" style="flex: none; width: 96px; height: 120px; border-radius: 18px; background: rgba(0,0,0,0.06); border: 1px dashed rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 12px; color: #6e6e73; text-align: center">Family<br>photo</div>
+<p style="margin: 0; flex: 1 1 300px; font-size: 15px; line-height: 1.55; color: #424245">Pictured with soon-to-be wife, Jennifer, and blended family including daughter, Alexis, and sons, Griffin and Javon.</p>
+</section>
+
+<section style="padding: 112px 0 120px">
+<div style="text-align: center; max-width: 760px; margin: 0 auto">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">Advisory Board</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em">Meet your advisory board.</h2>
+<p style="margin: 16px 0 0; font-size: 18px; color: #424245">Members are being appointed now and will be announced soon.</p>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px">
+<sc-for list="{{seats}}" as="s" hint-placeholder-count="4">
+<div style="background: rgba(255,255,255,0.5); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 28px; text-align: center">
+<div aria-hidden="true" style="margin: 0 auto; width: 96px; height: 96px; border-radius: 50%; background: rgba(0,0,0,0.05); border: 1px dashed rgba(0,0,0,0.18)"></div>
+<p style="margin: 16px 0 0; font-size: 17px; font-weight: 600">Advisory Board Member</p>
+<p style="margin: 4px 0 0; font-size: 14px; color: #6e6e73">To be announced</p>
+</div>
+</sc-for>
+</div>
+</section>
+</main>
+<div style="position: relative; z-index: 1"><dc-import name="Footer" hint-size="100%,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      seats: [1, 2, 3, 4],
+      bio: [
+        { title: 'Professional Background', body: 'Lloyd Dwayne Eason is a seasoned financial services executive with more than four decades of corporate and investment banking experience at major bulge bracket investment banks and super regional banks, where he developed deep expertise in mergers and acquisitions, acquisition finance, corporate finance, debt capital markets and private finance. His most senior position was Managing Director and Head of Investment Grade Debt Private Placements. Over time he moved into senior leadership roles blending strategic implementation, operational oversight, risk management and governance.' },
+        { title: 'Career Progression', body: 'Lloyd spent over eleven years at Credit Suisse First Boston, most recently as a Managing Director of Private Placements, following earlier positions in Mergers and Acquisitions with Lazard and Morgan Stanley & Co. He later founded Bluecoat Continental Holdings, a residential real estate investment and development company, before moving into C-suite roles including Chief Financial Officer at Md7 and Chief Investment and Operating Officer at Kelly Capital. As Executive Vice President at PNC Financial Services, he served as Chief Operating Officer for Commercial Real Estate and Human Resources.' },
+        { title: 'Most Recent Roles', body: 'In 2020, Lloyd joined Truist Securities, where he has held senior roles including Director of Business Enablement and Risk & Regulatory Execution and Director & Senior Risk Adviser. As a first-line-of-defense risk expert, he has guided enterprise risk programs, regulatory execution and risk mitigation across Corporate & Leveraged Finance, Asset Securitization, Equipment Finance and Working Capital Solutions, advising senior leadership on operational excellence, policy and regulator interface.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

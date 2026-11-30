@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liberté Globale — About</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f5f7}
+a{color:#0066cc}a:hover{color:#004c99}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div aria-hidden="true" style="position: absolute; top: -140px; left: -120px; width: 620px; height: 620px; border-radius: 50%; background: #c7a6ff; opacity: 0.5; filter: blur(120px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 1200px; right: -120px; width: 620px; height: 620px; border-radius: 50%; background: #ffc9a3; opacity: 0.45; filter: blur(140px)"></div>
+<div style="position: relative; z-index: 2"><dc-import name="Nav" active="about" hint-size="100%,64px"></dc-import></div>
+<main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 112px 0 48px; max-width: 900px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">Our Commitment</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em">Our commitment is to you.</h1>
+</section>
+
+<section style="background: rgba(255,255,255,0.6); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.8); border-radius: 32px; padding: clamp(32px, 6vw, 64px); box-shadow: 0 20px 60px rgba(0,0,0,0.06)">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; font-size: 17px; line-height: 1.65; color: #424245">
+<p style="margin: 0">To you, the extraordinary ordinary people — among whom were the original inhabitants of the land, builders of the country’s landmarks and infrastructure, suppliers of energy to power the factories, growers of our food, soldiers for the common defense and ensurers of public well-being. Global freedom of this diverse citizenry is realized by connecting the various forms of capital with extraordinary ordinary business owners, providing their corporations with the essential resources needed to achieve global success.</p>
+<p style="margin: 0">By merging classic and innovative investment strategies with futuristic insights, Liberté Globale Holdings empowers business owners to scale operations to meet global demand through value-creating joint ventures, partnerships, affiliations, mergers and acquisitions. Liberté Globale Holdings represents a beacon for extraordinary ordinary people and their businesses, all seeking to realize a sustainable prosperity.</p>
+</div>
+<h2 style="margin: 48px 0 16px; font-size: 21px; font-weight: 700">At every stage of the business life cycle, we offer</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{offers}}" as="o" hint-placeholder-count="7">
+<span style="background: rgba(0,113,227,0.08); color: #0058b0; padding: 8px 16px; border-radius: 980px; font-size: 14px; font-weight: 500">{{o}}</span>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 112px 0 120px">
+<div style="max-width: 900px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">About You</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em">Extraordinary ordinary people.</h2>
+<p style="margin: 20px 0 0; font-size: 18px; line-height: 1.6; color: #424245">Extraordinary ordinary (EO) people represent diverse cultures that, despite their many public and private sector contributions, are often subjected to explicit or unconscious bias based on race, age, gender, income disparity, disability, religion or belief, sexual orientation, pregnancy and maternity, or marriage and civil partnership. Global freedom calls to action all people who seek a livable wage, social equity and environmental stewardship through compassionate capitalism.</p>
+</div>
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+<article style="background: rgba(255,255,255,0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.05)">
+<h3 style="margin: 0; font-size: 22px; font-weight: 700; letter-spacing: -0.015em">{{p.title}}</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #424245">{{p.body}}</p>
+</article>
+</sc-for>
+</div>
+</section>
+</main>
+<div style="position: relative; z-index: 1"><dc-import name="Footer" hint-size="100%,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      offers: ['Strategic transaction advisory', 'Advanced capital solutions', 'Capital structure advisory', 'Management consulting', 'Agented and underwritten capital raising', 'Interest-free, need-based community lending', 'Other professional services that facilitate growth'],
+      people: [
+        { title: 'Autoworkers', body: 'Who learned their jobs were in jeopardy from robotics, competition from non-U.S. manufacturers and the advent of the electric car — and were left to walk home.' },
+        { title: 'Farmers', body: 'Who for generations fed the world, only to find themselves without the means to feed their families because of the influx of corporate farming.' },
+        { title: 'Indigenous people', body: 'The only natives, no longer the stewards of this vast land, left to witness from afar the extraction of natural resources by corporate interests.' },
+        { title: 'Coal miners', body: 'Who once extracted the minerals that powered America’s factories, left jobless in small towns as alternative energy sources emerged.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

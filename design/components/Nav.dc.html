@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Site navigation</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<header style="width: 100%; background: rgba(251,251,253,0.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; color: #1d1d1f">
+<nav aria-label="Main" style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="Main.dc.html" style="color: #1d1d1f; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; text-decoration: none">Liberté Globale</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 22px; font-size: 13px">
+<sc-for list="{{items}}" as="it" hint-placeholder-count="8">
+<a href="{{it.href}}" style="{{it.style}}">{{it.label}}</a>
+</sc-for>
+<a href="Donate.dc.html" style="background: #0071e3; color: #ffffff; padding: 7px 16px; border-radius: 980px; font-weight: 500; text-decoration: none">Donate</a>
+</div>
+</nav>
+</header>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"active":{"editor":null,"default":"home"},"$preview":{"width":1440,"height":64}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const active = this.props.active ?? 'home';
+    const list = [
+      ['vision', 'Vision', 'Vision.dc.html'],
+      ['about', 'About', 'About.dc.html'],
+      ['leadership', 'Leadership', 'Leadership.dc.html'],
+      ['approach', 'Approach', 'Approach.dc.html'],
+      ['companies', 'Companies', 'Companies.dc.html'],
+      ['services', 'Services', 'Services.dc.html'],
+      ['join', 'Join the Village', 'Join.dc.html'],
+      ['contact', 'Contact', 'Contact.dc.html']
+    ];
+    return {
+      items: list.map(([id, label, href]) => ({
+        label, href,
+        style: id === active
+          ? 'color: #0071e3; font-weight: 600; text-decoration: none'
+          : 'color: #1d1d1f; text-decoration: none'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

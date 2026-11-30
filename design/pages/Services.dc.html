@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liberté Globale — Services</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f5f7}
+a{color:#0066cc}a:hover{color:#004c99}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div aria-hidden="true" style="position: absolute; top: -140px; left: -100px; width: 640px; height: 620px; border-radius: 50%; background: #7fe0d4; opacity: 0.45; filter: blur(130px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 900px; right: -120px; width: 600px; height: 600px; border-radius: 50%; background: #8ab4ff; opacity: 0.45; filter: blur(140px)"></div>
+<div style="position: relative; z-index: 2"><dc-import name="Nav" active="services" hint-size="100%,64px"></dc-import></div>
+<main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 112px 0 48px; max-width: 880px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">Our Services</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em">Services to suit your needs.</h1>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<sc-for list="{{services}}" as="s" hint-placeholder-count="7">
+<article style="background: rgba(255,255,255,0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: #0071e3">{{s.num}}</span>
+<h2 style="margin: 0; font-size: 22px; line-height: 1.2; font-weight: 700; letter-spacing: -0.015em">{{s.title}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #424245">{{s.body}}</p>
+</article>
+</sc-for>
+</section>
+
+<section style="padding: 96px 0 120px">
+<div style="border-radius: 32px; padding: clamp(32px, 5vw, 56px); background: linear-gradient(135deg, rgba(0,113,227,0.92), rgba(125,92,255,0.92)); color: #ffffff; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<h2 style="margin: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; max-width: 640px">Tell us which service you need. We’ll get back to you as soon as possible.</h2>
+<a href="Contact.dc.html" style="background: #ffffff; color: #0058b0; padding: 14px 26px; border-radius: 980px; font-size: 17px; font-weight: 600; text-decoration: none">Start an inquiry</a>
+</div>
+</section>
+</main>
+<div style="position: relative; z-index: 1"><dc-import name="Footer" hint-size="100%,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      services: [
+        ['Advisory Services', 'Trusted adviser to clients of all sizes in mergers and acquisitions, divestitures, joint ventures, affiliate transactions, valuations and opinions, and bankruptcies.'],
+        ['Debt Capital Markets', 'Public fixed income and private placement strategies, research and execution for corporate unsecured and secured debt — including acquisition finance, asset securitization, project finance and public finance.'],
+        ['Equity Capital Markets', 'Public and private equity and mezzanine capital raising strategies, research and execution for clients of all sizes, including those seeking venture capital.'],
+        ['Management Consulting', 'Organizational structure recommendations, market assessments, marketing and pricing analytics, operational excellence and other services.'],
+        ['Direct and Indirect Investing', 'Using the merchant bank’s capital for direct investment and fund-of-funds investing in private equity and mezzanine raises by companies and funds.'],
+        ['Professional Services', 'Furnishing businesses with the support needed to successfully scale their operations.'],
+        ['Charitable Lending', 'Interest-free small business and personal lending solutions for borrowers in need.']
+      ].map(([title, body], i) => ({ num: '0' + (i + 1), title, body }))
+    };
+  }
+}
+</script>
+</body>
+</html>

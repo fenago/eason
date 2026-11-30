@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Website roadmap — Liberté Globale</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f5f7}
+a{color:#0066cc}a:hover{color:#004c99}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div aria-hidden="true" style="position: absolute; top: -160px; right: 5%; width: 700px; height: 640px; border-radius: 50%; background: #c7a6ff; opacity: 0.5; filter: blur(130px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 1100px; left: -120px; width: 600px; height: 600px; border-radius: 50%; background: #8ab4ff; opacity: 0.45; filter: blur(140px)"></div>
+
+<header style="position: relative; z-index: 2; background: rgba(251,251,253,0.72); backdrop-filter: saturate(180%) blur(20px); -webkit-backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08)">
+<nav aria-label="Project notes" style="max-width: 1180px; margin: 0 auto; padding: 10px 24px; min-height: 44px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px">
+<span style="font-weight: 700; font-size: 15px">Liberté Globale · Project notes</span>
+<div style="display: flex; flex-wrap: wrap; gap: 22px">
+<a href="Feedback.dc.html" style="color: #1d1d1f; text-decoration: none">Feedback</a>
+<a href="Roadmap.dc.html" style="color: #0071e3; font-weight: 600; text-decoration: none">Roadmap</a>
+<a href="Main.dc.html" style="color: #1d1d1f; text-decoration: none">View the new site ›</a>
+</div>
+</nav>
+</header>
+
+<main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px 120px">
+<section style="padding: 104px 0 56px">
+<span style="display: inline-block; background: rgba(0,113,227,0.1); color: #0058b0; padding: 6px 14px; border-radius: 980px; font-size: 13px; font-weight: 600">For Lloyd · not part of the public site</span>
+<h1 style="margin: 20px 0 0; font-size: clamp(44px, 6.5vw, 80px); line-height: 1.02; font-weight: 800; letter-spacing: -0.04em">From redesign<br>to platform.</h1>
+<p style="margin: 20px 0 0; max-width: 640px; font-size: 21px; line-height: 1.45; color: #424245">Four phases, from launching the new site to the bank and payments app.</p>
+</section>
+
+<section style="display: flex; flex-direction: column; gap: 20px">
+<sc-for list="{{phases}}" as="p" hint-placeholder-count="4">
+<article style="background: rgba(255,255,255,0.65); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.85); border-radius: 32px; padding: clamp(28px, 4vw, 44px); box-shadow: 0 16px 48px rgba(0,0,0,0.06); display: flex; flex-wrap: wrap; gap: 32px">
+<div style="flex: 1 1 280px">
+<div style="display: flex; align-items: center; gap: 12px">
+<span style="width: 44px; height: 44px; border-radius: 14px; background: {{p.color}}; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800">{{p.num}}</span>
+<span style="{{p.statusStyle}}">{{p.status}}</span>
+</div>
+<h2 style="margin: 18px 0 0; font-size: 32px; line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">{{p.title}}</h2>
+<p style="margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: #424245">{{p.goal}}</p>
+</div>
+<ul style="flex: 2 1 420px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px">
+<sc-for list="{{p.items}}" as="it" hint-placeholder-count="5">
+<li style="display: flex; gap: 12px; align-items: flex-start; background: rgba(255,255,255,0.75); border: 1px solid rgba(0,0,0,0.05); border-radius: 16px; padding: 14px 16px; font-size: 15px; line-height: 1.45">
+<sc-if value="{{it.done}}" hint-placeholder-val="{{ false }}">
+<svg aria-label="Done" role="img" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#1a8f4a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 1px"><path d="M4 10.5l4 4 8-9"></path></svg>
+</sc-if>
+<sc-if value="{{it.open}}" hint-placeholder-val="{{ true }}">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#a1a1a6" stroke-width="1.8" style="flex: none; margin-top: 1px"><circle cx="10" cy="10" r="7"></circle></svg>
+</sc-if>
+<span>{{it.text}}</span>
+</li>
+</sc-for>
+</ul>
+</article>
+</sc-for>
+</section>
+
+<section style="padding: 80px 0 0">
+<div style="background: #000000; color: #f5f5f7; border-radius: 32px; padding: clamp(32px, 5vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="max-width: 640px">
+<h2 style="margin: 0; font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -0.03em">What we need from you to launch.</h2>
+<p style="margin: 14px 0 0; font-size: 17px; line-height: 1.5; color: #a1a1a6">Approve the copy, send photos of yourself and the family, confirm the bank name with counsel, and resend the Wix editor invite.</p>
+</div>
+<a href="Feedback.dc.html" style="background: #0071e3; color: #ffffff; padding: 14px 26px; border-radius: 980px; font-size: 17px; font-weight: 500; text-decoration: none">Leave feedback</a>
+</div>
+</section>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2300}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pill = (bg, fg) => 'background: ' + bg + '; color: ' + fg + '; padding: 6px 14px; border-radius: 980px; font-size: 13px; font-weight: 700';
+    const S = { 'Done': pill('#e3f6ea', '#1a7a40'), 'Now': pill('rgba(0,113,227,0.1)', '#0058b0'), 'Next': pill('#f3ecff', '#5b3cc4'), 'Later': pill('rgba(0,0,0,0.06)', '#424245') };
+    const mk = (arr, done) => arr.map((text) => ({ text, done: !!done, open: !done }));
+    return {
+      phases: [
+        { num: '1', status: 'Done', title: 'Redesign', color: '#1a8f4a', goal: 'A modern, Apple-style site that is easy to navigate.',
+          items: mk(['Reviewed all 18 pages of the current site', 'New design: light theme, glass panels, clean type', 'Merged pages into 10 with one shared menu', 'Improved inquiry and join forms', 'Feedback and SEO notes written up'], true) },
+        { num: '2', status: 'Now', title: 'Review & launch', color: '#0071e3', goal: 'Get Lloyd’s sign-off and put the new site live.',
+          items: mk(['Lloyd reviews pages and leaves feedback', 'Add real photos of Lloyd and family', 'Rebuild in Wix (or a new host) from the design', 'Readable page addresses with redirects from the old ones', 'Search descriptions, titles and headings fixed', 'Submit sitemap to Google and Bing']) },
+        { num: '3', status: 'Next', title: 'Grow', color: '#7d5cff', goal: 'Add the pages that turn visitors into members, donors and borrowers.',
+          items: mk(['Privacy Policy and Terms', 'FAQ', 'Gemach loan application', 'Events page with the advisory board meeting', 'Newsletter sign-up on every page', 'Advisory board names and photos']) },
+        { num: '4', status: 'Later', title: 'Platform', color: '#1d1d1f', goal: 'Bring the bank and payments vision online.',
+          items: mk(['Bank & Payments “coming soon” page with waitlist', 'BuyBlack.org business directory partnership', 'Payments app and card rewards', 'Impact dashboard: how often each dollar circulates', 'News & Insights publishing rhythm']) }
+      ].map((p) => ({ ...p, statusStyle: S[p.status] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liberté Globale — Companies</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f5f7}
+a{color:#0066cc}a:hover{color:#004c99}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div aria-hidden="true" style="position: absolute; top: -140px; right: -100px; width: 640px; height: 620px; border-radius: 50%; background: #c7a6ff; opacity: 0.5; filter: blur(130px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 1500px; left: -120px; width: 600px; height: 600px; border-radius: 50%; background: #8ab4ff; opacity: 0.45; filter: blur(140px)"></div>
+<div style="position: relative; z-index: 2"><dc-import name="Nav" active="companies" hint-size="100%,64px"></dc-import></div>
+<main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 0 24px">
+
+<section style="padding: 112px 0 48px; max-width: 880px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">Corporations and Affiliates</p>
+<h1 style="margin: 0; font-size: clamp(40px, 6vw, 72px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em">Working together to serve you.</h1>
+</section>
+
+<section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px">
+<sc-for list="{{companies}}" as="c" hint-placeholder-count="6">
+<article style="background: rgba(255,255,255,0.6); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 32px; box-shadow: 0 8px 32px rgba(0,0,0,0.05); display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #6e6e73">{{c.kind}}</span>
+<span style="font-size: 13px; font-weight: 600; color: #6e6e73">0{{c.num}}</span>
+</div>
+<h2 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em">{{c.name}}</h2>
+<p style="margin: 0; font-size: 15px; line-height: 1.55; color: #424245">{{c.body}}</p>
+</article>
+</sc-for>
+</section>
+
+<section style="padding: 112px 0 120px">
+<div style="max-width: 760px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">Strategic Partnerships</p>
+<h2 style="margin: 0; font-size: clamp(32px, 4.5vw, 52px); line-height: 1.08; font-weight: 700; letter-spacing: -0.03em">Stronger together.</h2>
+</div>
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+<sc-for list="{{partners}}" as="p" hint-placeholder-count="4">
+<article style="background: rgba(255,255,255,0.55); backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.8); border-radius: 28px; padding: 28px">
+<h3 style="margin: 0; font-size: 20px; font-weight: 700; letter-spacing: -0.015em">{{p.name}}</h3>
+<p style="margin: 12px 0 0; font-size: 15px; line-height: 1.55; color: #424245">{{p.body}}</p>
+</article>
+</sc-for>
+</div>
+</section>
+</main>
+<div style="position: relative; z-index: 1"><dc-import name="Footer" hint-size="100%,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2100}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      companies: [
+        { num: 1, kind: 'Holding company', name: 'Liberté Globale Holdings', body: 'Unlock new opportunities with Liberté Globale Holdings. As a trusted adviser, we transform local businesses into global corporations, enabling the extraordinary ordinary to reach their full potential today.' },
+        { num: 2, kind: 'Investment bank', name: 'Liberté Globale Partners', body: 'Corporate advisory, management consulting, research, capital markets advisory, sales and trading execution, project finance, public finance and other services to mid-sized companies and large corporations.' },
+        { num: 3, kind: 'Bank', name: 'The Bank of the United States', body: 'Dedicated to providing traditional banking, treasury services and credit access to people, small businesses, commercial companies and large corporations — many of whom are underserved by bank depository institutions today.' },
+        { num: 4, kind: 'Cooperative', name: 'The Gemach Cooperative', body: 'Adopted from Jewish tradition, this charitable institution performs “acts of lovingkindness” with community-focused, guaranteed interest-free small business and individual loans based on trust and accountability — promoting dignity, self-sufficiency and reciprocity.' },
+        { num: 5, kind: 'Global fund', name: 'Liberté Globale Merchant Banking', body: 'Our global fund makes direct and indirect investments in businesses in mature and emerging markets, using advanced analytics to identify high-potential growth opportunities for domestic and international investors.' },
+        { num: 6, kind: 'Business services', name: 'Jenlexus Business Services', body: 'Legal, operational, financial, logistics, human resource, social and other services for our clients and communities at large.' }
+      ],
+      partners: [
+        { name: 'Jenlexus Professional Services', body: 'Partnering with corporations, nonprofit organizations, educators and social services providers to address social needs in extraordinary ordinary communities.' },
+        { name: 'Liberté Globale Merchant Banking', body: 'Direct and indirect private equity and mezzanine investor, also providing fund investment opportunities and wealth management services to its client base.' },
+        { name: 'The Gemach Cooperative', body: 'Partnering with other nonprofit institutions to provide personal and business interest-free lending to those in need.' },
+        { name: 'Sales & Trading', body: 'Partnering with existing platforms to make markets in public debt securities for corporate and public finance clients, and public equity securities for corporations.' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

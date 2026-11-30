@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Liberté Globale — Service Inquiry</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f5f5f7}
+a{color:#0066cc}a:hover{color:#004c99}
+input,textarea,select{font:inherit}
+input:focus,textarea:focus,select:focus{outline:2px solid #0071e3;outline-offset:1px}
+</style>
+</helmet>
+<div style="position: relative; overflow: hidden; min-height: 100vh; background: #f5f5f7; color: #1d1d1f; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif; -webkit-font-smoothing: antialiased">
+<div aria-hidden="true" style="position: absolute; top: -120px; right: -100px; width: 620px; height: 620px; border-radius: 50%; background: #8ab4ff; opacity: 0.5; filter: blur(120px)"></div>
+<div aria-hidden="true" style="position: absolute; top: 500px; left: -120px; width: 600px; height: 600px; border-radius: 50%; background: #7fe0d4; opacity: 0.4; filter: blur(140px)"></div>
+<div style="position: relative; z-index: 2"><dc-import name="Nav" active="contact" hint-size="100%,64px"></dc-import></div>
+<main style="position: relative; z-index: 1; max-width: 1180px; margin: 0 auto; padding: 112px 24px 120px; display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<section style="flex: 1 1 360px">
+<p style="margin: 0 0 12px; font-size: 17px; font-weight: 600; color: #0071e3">Service Inquiry</p>
+<h1 style="margin: 0; font-size: clamp(40px, 5.5vw, 64px); line-height: 1.05; font-weight: 700; letter-spacing: -0.035em">Explore our services and get in touch.</h1>
+<p style="margin: 24px 0 0; font-size: 19px; line-height: 1.5; color: #424245">Let us know which service you’re interested in and how we can help — we’ll get back to you as soon as possible.</p>
+</section>
+<form style="flex: 1 1 520px; background: rgba(255,255,255,0.7); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border: 1px solid rgba(255,255,255,0.9); border-radius: 32px; padding: clamp(28px, 4vw, 40px); box-shadow: 0 24px 64px rgba(0,0,0,0.08); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">First name*<input required="" type="text" style="min-height: 44px; border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 0 14px; background: rgba(255,255,255,0.85); font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Last name*<input required="" type="text" style="min-height: 44px; border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 0 14px; background: rgba(255,255,255,0.85); font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Email*<input required="" type="email" style="min-height: 44px; border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 0 14px; background: rgba(255,255,255,0.85); font-size: 16px; font-weight: 400"></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Phone number*<input required="" type="tel" style="min-height: 44px; border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 0 14px; background: rgba(255,255,255,0.85); font-size: 16px; font-weight: 400"></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Service of interest<select style="min-height: 44px; border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 0 12px; background: rgba(255,255,255,0.85); font-size: 16px; font-weight: 400">
+<option>Advisory Services</option><option>Debt Capital Markets</option><option>Equity Capital Markets</option><option>Management Consulting</option><option>Direct and Indirect Investing</option><option>Professional Services</option><option>Charitable Lending</option><option>Something else</option>
+</select></label>
+<label style="grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600">Tell us more about what you need<textarea rows="5" style="border: 1px solid rgba(0,0,0,0.12); border-radius: 12px; padding: 12px 14px; background: rgba(255,255,255,0.85); font-size: 16px; font-weight: 400; resize: vertical"></textarea></label>
+<button type="submit" style="grid-column: 1 / -1; min-height: 50px; border: 0; border-radius: 980px; background: #0071e3; color: #ffffff; font-size: 17px; font-weight: 600; cursor: pointer">Send request</button>
+</form>
+</main>
+<div style="position: relative; z-index: 1"><dc-import name="Footer" hint-size="100%,200px"></dc-import></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
