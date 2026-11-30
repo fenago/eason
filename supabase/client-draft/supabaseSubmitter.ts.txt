@@ -22,7 +22,7 @@ interface FunctionResponse {
   fields?: Record<string, string>;
 }
 
-/** Field-level messages from the server, keyed by the form field name. */
+/** Field-level messages from the server, keyed by the form's own field names. */
 export interface SupabaseSubmitResult extends SubmitResult {
   fields?: Record<string, string>;
   /** true when the failure was transport/5xx (safe to fall back to Netlify). */
@@ -34,54 +34,66 @@ function endpoint(): string | null {
   return `${SUPABASE_URL.replace(/\/+$/, '')}/functions/v1/submit-form`;
 }
 
-export const supabaseSubmitter: FormSubmitter & {
-  submit(form: FormName, data: FormPayload): Promise<SupabaseSubmitResult>;
-} = {
-  async submit(form, data) {
-    const url = endpoint();
-    if (!url) return { ok: false, error: 'Form service is not configured.', retryable: true };
+/** Server keys are normalised ("loantype"); map them back to the names the form sent ("loan_type"). */
+const normKey = (k: string) => k.toLowerCase().replace(/[^a-z0-9]/g, '');
+function mapFieldErrors(data: FormPayload, fields?: Record<string, string>): Record<string, string> | undefined {
+  if (!fields) return undefined;
+  const byNorm = new Map(Object.keys(data).map((k) => [normKey(k), k] as const));
+  const out: Record<string, string> = {};
+  for (const [k, msg] of Object.entries(fields)) out[byNorm.get(k) ?? k] = msg;
+  return out;
+}
 
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+export async function submitToSupabase(form: FormName, data: FormPayload): Promise<SupabaseSubmitResult> {
+  const url = endpoint();
+  if (!url) return { ok: false, error: 'Form service is not configured.', retryable: true };
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: SUPABASE_PUBLISHABLE_KEY!,
+      },
+      body: JSON.stringify({
+        form,
+        data,
+        page: typeof window !== 'undefined' ? window.location.pathname : undefined,
+      }),
+      signal: controller.signal,
+      credentials: 'omit',
+      referrerPolicy: 'strict-origin-when-cross-origin',
+    });
+
+    let body: FunctionResponse = {};
     try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          apikey: SUPABASE_PUBLISHABLE_KEY!,
-        },
-        body: JSON.stringify({
-          form,
-          data,
-          page: typeof window !== 'undefined' ? window.location.pathname : undefined,
-        }),
-        signal: controller.signal,
-        credentials: 'omit',
-        referrerPolicy: 'strict-origin-when-cross-origin',
-      });
-
-      let body: FunctionResponse = {};
-      try {
-        body = (await res.json()) as FunctionResponse;
-      } catch {
-        /* non-JSON error page */
-      }
-
-      if (res.ok && body.ok) return { ok: true };
-      if (res.status === 429) {
-        return { ok: false, error: body.error ?? 'Too many submissions. Please try again later.' };
-      }
-      if (res.status >= 400 && res.status < 500) {
-        return { ok: false, error: body.error ?? 'Please check your entries and try again.', fields: body.fields };
-      }
-      return { ok: false, error: 'Something went wrong — please try again.', retryable: true };
+      body = (await res.json()) as FunctionResponse;
     } catch {
-      return { ok: false, error: 'Network error — please try again.', retryable: true };
-    } finally {
-      clearTimeout(timer);
+      /* non-JSON error page */
     }
-  },
-};
+
+    if (res.ok && body.ok) return { ok: true };
+    if (res.status === 429) {
+      return { ok: false, error: body.error ?? 'Too many submissions. Please try again later.' };
+    }
+    if (res.status >= 400 && res.status < 500) {
+      return {
+        ok: false,
+        error: body.error ?? 'Please check your entries and try again.',
+        fields: mapFieldErrors(data, body.fields),
+      };
+    }
+    return { ok: false, error: 'Something went wrong — please try again.', retryable: true };
+  } catch {
+    return { ok: false, error: 'Network error — please try again.', retryable: true };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export const supabaseSubmitter: FormSubmitter = { submit: submitToSupabase };
 
 /**
  * Rollout safety net: try Supabase first; if the function is unreachable or
@@ -91,7 +103,7 @@ export const supabaseSubmitter: FormSubmitter & {
  */
 export const supabaseWithNetlifyFallback: FormSubmitter = {
   async submit(form, data) {
-    const res = await supabaseSubmitter.submit(form, data);
+    const res = await submitToSupabase(form, data);
     if (res.ok || !res.retryable) return res;
     return netlifySubmitter.submit(form, data);
   },

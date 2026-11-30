@@ -10,7 +10,7 @@
 }
 .news__card .kicker,
 .news__header .kicker {
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 .news__card .more-link {
   margin-top: auto;
@@ -63,7 +63,7 @@
 }
 .news__steps li::marker {
   font-weight: 700;
-  color: var(--c-accent);
+  color: var(--c-accent-text);
 }
 .news__footer {
   margin-top: 32px;

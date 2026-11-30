@@ -10,7 +10,7 @@ export const meta: PageMeta = {
   path: '/events',
   title: 'Events & Town Halls | Liberté Globale',
   description:
-    'The upcoming Liberté Globale Advisory Board meeting and village town halls. Dates to be announced — save your seat and we will email you the details.',
+    'The first Liberté Globale Advisory Board convening is planned for January 2027 (virtual), with village town halls to follow. Save your seat for the details.',
 };
 
 export default function EventsPage() {

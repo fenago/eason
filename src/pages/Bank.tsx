@@ -2,15 +2,16 @@ import { Link } from 'react-router';
 import { ButtonLink, CtaBand, Glass, Hero, Section, SectionHeading } from '../components/ui';
 import { NetlifyForm } from '../components/forms/NetlifyForm';
 import { Checkbox, Select, TextField } from '../components/forms/Field';
-import { bankCta, bankFeatures, bankForm, bankHero, bankNotice, bankPath, bankVision, bankWhy } from '../content/bank';
+import { bankCta, bankFeatures, bankForm, bankHero, bankLoop, bankLoopIntro, bankNotice, bankPath, bankVision, bankWhy } from '../content/bank';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/bank.css';
 
 export const meta: PageMeta = {
+  ogImage: '/og/bank.png',
   path: '/bank',
   title: 'Bank & Payments — Coming Soon | Liberté Globale',
   description:
-    'A planned community payments app and card rewards that keep dollars circulating in the village. Not a bank and no deposits accepted. Join the waitlist.',
+    'A planned app to pay, shop community-owned businesses and earn card rewards so capital recirculates in the village. Not a bank; no deposits. Join the waitlist.',
 };
 
 export default function BankPage() {
@@ -37,6 +38,19 @@ export default function BankPage() {
 
       <Section>
         <SectionHeading eyebrow={bankVision.eyebrow} title={bankVision.title} lede={bankVision.lede} />
+        <div className="bank__loop-wrap">
+          <p className="eyebrow">{bankLoopIntro.eyebrow}</p>
+          <h3 className="h3">{bankLoopIntro.title}</h3>
+          <ol role="list" className="bank__loop">
+            {bankLoop.map((s, i) => (
+              <Glass as="li" key={s.title} className="card bank__loop-step">
+                <p className="card__num">{String(i + 1).padStart(2, '0')}</p>
+                <h4 className="card__title">{s.title}</h4>
+                <p className="card__body">{s.body}</p>
+              </Glass>
+            ))}
+          </ol>
+        </div>
         <ul role="list" className="grid bank__features">
           {bankFeatures.map((f) => (
             <Glass as="li" key={f.title} className="card">

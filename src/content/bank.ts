@@ -17,8 +17,8 @@
 
 export const bankHero = {
   eyebrow: 'Bank & Payments · Coming soon',
-  title: 'Keep our dollars working in the village.',
-  lede: 'We are designing a community payments app and rewards card so everyday spending can strengthen the businesses we own and the neighborhoods we love.',
+  title: 'Bank, shop and pay — all in the village.',
+  lede: 'We are designing one app where you can send money, shop community-owned businesses and earn rewards — so the capital we spend comes back around to build what we own.',
 };
 
 export const bankNotice = {
@@ -31,9 +31,27 @@ export const bankNotice = {
 
 export const bankVision = {
   eyebrow: 'The vision',
-  title: 'Circulation, not extraction.',
-  lede: 'When a dollar is spent with a neighbor-owned business, it can be earned, saved and spent again close to home. We want to make that the easy choice — every day, for every purchase.',
+  title: 'Where you bank is where you shop.',
+  lede: 'Retail banking that stands apart on payments: person-to-person payments as easy as the apps you already know, inside a single app that also connects you to a directory of diverse, community-owned businesses. Every purchase becomes a chance to recycle capital back into the village.',
 };
+
+export interface BankLoopStep {
+  title: string;
+  body: string;
+}
+
+/** Owner-directed framing: Pay → Shop the village → Earn rewards → Capital recirculates. */
+export const bankLoopIntro = {
+  eyebrow: 'How it is designed to work',
+  title: 'Pay. Shop. Earn. Recirculate.',
+};
+
+export const bankLoop: BankLoopStep[] = [
+  { title: 'Pay', body: 'Send and receive money person to person — splitting a bill, paying a neighbor, getting paid for your work — in an app designed to be simple and dependable.' },
+  { title: 'Shop the village', body: 'Find and buy from community-owned businesses through a built-in directory, right where you already manage your money.' },
+  { title: 'Earn rewards', body: 'The same merchant network powers a planned rewards credit card, so shopping with community businesses gives something back to you.' },
+  { title: 'Capital recirculates', body: 'Spending, rewards and growth stay connected to the businesses we own — recycling capital through the village instead of letting it leave.' },
+];
 
 export interface BankFeature {
   title: string;
@@ -41,25 +59,32 @@ export interface BankFeature {
   status: string;
 }
 
+// COMPLIANCE: CF-6 every feature is a future plan; no "send money now" or availability claims.
 export const bankFeatures: BankFeature[] = [
   {
-    title: 'Community payments app',
-    body: 'Pay, get paid and discover member-owned businesses in one place — designed so supporting the village takes no extra effort.',
+    title: 'Person-to-person payments',
+    body: 'The heart of the app: fast, familiar peer-to-peer payments, built with the needs of community members and small business owners in mind.',
     status: 'In design',
   },
   {
-    title: 'Rewards that circulate',
-    body: 'A planned card rewards program that gives back when you shop with participating community businesses, so loyalty builds ownership.',
+    title: 'Shop-where-you-bank marketplace',
+    body: 'A single app where you manage money and shop a directory of diverse, community-owned businesses — no extra searching required.',
+    status: 'In design',
+  },
+  {
+    title: 'Rewards credit card',
+    body: 'A planned card whose rewards are powered by the same community merchant network, so loyalty builds ownership.',
     status: 'Planned',
   },
   {
-    title: 'Directory partnerships',
-    body: 'We intend to partner with community business directories so members can find, review and choose local, member-owned businesses.',
+    // TODO(verify): BuyBlack.org — no confirmed relationship; do not name until the owner confirms a written agreement.
+    title: 'Community business directory partners',
+    body: 'We intend to work with community business directory partners so members can find, review and choose local, community-owned businesses.',
     status: 'Exploring',
   },
   {
     title: 'Tools for business owners',
-    body: 'Ways for member-owned businesses to accept payments, reach new customers and, in time, access the credit and treasury services they need to grow.',
+    body: 'Ways for community-owned businesses to get listed, accept payments, reach new customers and, in time, access the credit and treasury services they need to grow.',
     status: 'Planned',
   },
   {
@@ -74,7 +99,7 @@ export const bankWhy = {
   title: 'Group economics, made simple.',
   paragraphs: [
     'Communities have long pooled their resources to build what no one could build alone — through mutual aid societies, cooperatives, credit unions and the quiet decision to buy from one another. That is how ownership grows, and how a legacy is passed from one generation to the next.',
-    'A payments app is a modern tool for the same purpose. It makes it easier to find the businesses we own, reward the choice to support them and see, over time, what that choice adds up to.',
+    'A single app for paying, shopping and rewards is a modern tool for the same purpose. It makes it easier to find the businesses we own, rewards the choice to support them and lets us see, over time, what that choice adds up to.',
   ],
 };
 
@@ -99,12 +124,12 @@ export const bankForm = {
   successMessage: 'Thank you for building with us. We will share progress and let you know when there is something to try. Joining does not open an account.',
   roles: ['A consumer', 'A business owner', 'Both'],
   interests: [
-    'Community payments app',
-    'Card rewards',
-    'Listing my business in a community directory',
+    'Person-to-person (P2P) payments',
+    'A shop-where-you-bank marketplace',
+    'A rewards credit card',
+    'Listing my business in the directory',
     'Accepting payments as a business',
     'Future banking and credit services',
-    'Partnering on the platform',
   ],
   consentLabel:
     'I understand that joining the waitlist does not open an account, that Liberté Globale is not a bank and does not accept deposits, and that I may be contacted about this project as described in the',
@@ -113,7 +138,7 @@ export const bankForm = {
 
 export const bankCta = {
   title: 'Own a business in the village?',
-  body: 'Tell us about it. Early conversations with business owners will shape how the app and directory partnerships work.',
+  body: 'Tell us about it. Early conversations with business owners will shape how the marketplace, rewards and directory partnerships work.',
   primary: { label: 'Contact us', to: '/contact' },
   secondary: { label: 'Bank & Payments FAQ', to: '/faq' },
 };

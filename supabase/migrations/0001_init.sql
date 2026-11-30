@@ -218,6 +218,8 @@ create table public.gemach_applications (
   business_name          text check (char_length(business_name) <= 160),
   need_description       text not null check (char_length(need_description) between 1 and 4000), -- what the money is for
   repayment_plan         text check (char_length(repayment_plan) <= 4000),             -- how they plan to repay
+  references_text        text check (char_length(references_text) <= 4000),            -- references & community ties (names third parties: P2)
+  heard_about            text check (char_length(heard_about) <= 120),
   city                   text check (char_length(city) <= 100),
   region                 text check (char_length(region) <= 100),
   postal_code            text check (char_length(postal_code) <= 20),
@@ -444,10 +446,12 @@ begin
 
     when 'gemach-application' then
       insert into public.gemach_applications (submission_id, loan_type, business_stage, amount_range, repayment_timeline,
-                                              business_name, need_description, repayment_plan, city, region, postal_code, country)
+                                              business_name, need_description, repayment_plan, references_text, heard_about,
+                                              city, region, postal_code, country)
       values (v_submission_id, (p_detail ->> 'loan_type')::public.gemach_loan_type, p_detail ->> 'business_stage',
               p_detail ->> 'amount_range', p_detail ->> 'repayment_timeline', p_detail ->> 'business_name',
-              p_detail ->> 'need_description', p_detail ->> 'repayment_plan', p_detail ->> 'city', p_detail ->> 'region',
+              p_detail ->> 'need_description', p_detail ->> 'repayment_plan', p_detail ->> 'references_text',
+              p_detail ->> 'heard_about', p_detail ->> 'city', p_detail ->> 'region',
               p_detail ->> 'postal_code', p_detail ->> 'country');
 
     when 'bank-waitlist' then

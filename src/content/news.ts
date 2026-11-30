@@ -63,7 +63,7 @@ export const articles: Article[] = [
         list: [
           { term: 'No interest.', text: 'The borrower repays exactly what was borrowed.' },
           { term: 'Repaid over time.', text: 'Loans are usually repaid in installments on a schedule the borrower can keep.' },
-          { term: 'Backed by trust.', text: 'Instead of collateral, many funds rely on relationships — often a co-signer or guarantor who vouches for the borrower.' },
+          { term: 'Backed by trust.', text: 'Instead of collateral, many funds rely on relationships — often a co-signer who vouches for the borrower.' },
           { term: 'Recycled.', text: 'Every repayment is lent again. The fund only grows when loans come back.' },
         ],
       },

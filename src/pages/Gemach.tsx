@@ -7,6 +7,7 @@ import type { PageMeta } from '../lib/seo';
 import '../styles/pages/gemach.css';
 
 export const meta: PageMeta = {
+  ogImage: '/og/gemach.png',
   path: '/gemach',
   title: 'Gemach Interest-Free Loans | Liberté Globale',
   description:

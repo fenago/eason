@@ -1,8 +1,11 @@
 /**
  * Events copy. Source: docs/research.md §3 (Advisory Board "Soon To Be Announced"; "in the process of
  * appointing its Advisory Board"), design/notes/Feedback + Roadmap ("advisory board meeting and future town halls").
- * Compliance notes: no dates, venues, speakers or formats are confirmed — everything is "to be announced".
- * TODO(verify): dates, format (in person / virtual), location and whether each meeting is open to the public.
+ * Compliance notes: no venues, speakers or attendees are confirmed; only the Advisory Board month (January 2027) and virtual format are known.
+ * Owner brief (2026-11-30): the first Advisory Board convening is planned for January 2027, virtual; exact date to be confirmed.
+ *   Do NOT name attendees or board members until announced.
+ * TODO(verify): exact date/time (with timezone), how members can attend, and town-hall dates/formats.
+ * No Event JSON-LD yet: add schema.org Event once an exact startDate is confirmed.
  */
 
 export interface EventItem {
@@ -22,18 +25,18 @@ export const eventsHero = {
 
 export const eventsIntro = {
   eyebrow: 'Upcoming',
-  title: 'Save the date — dates coming soon.',
-  lede: 'Dates and details are still being set. Ask to be notified and we will email you as soon as they are announced.',
+  title: 'Save the date.',
+  lede: 'Our first Advisory Board convening is planned for January 2027, with town halls to follow. Ask to be notified and we will email you as details are confirmed.',
 };
 
 export const events: EventItem[] = [
   {
     id: 'advisory-board-meeting',
     kind: 'Leadership',
-    title: 'Advisory Board meeting',
-    when: 'Date to be announced',
-    where: 'Format and location to be announced',
-    body: 'Liberté Globale is in the process of appointing its Advisory Board. When members are confirmed, the board will convene to set priorities for the work ahead. We will share the date, the format and how members of the village can follow along or take part.',
+    title: 'Advisory Board convening',
+    when: 'January 2027 — exact date to be confirmed',
+    where: 'Virtual',
+    body: 'The first convening of the Liberté Globale Advisory Board is planned for January 2027. The board will help set priorities for the work ahead. Save your seat and we will share the confirmed date, time and how members of the village can follow along.',
   },
   {
     id: 'village-town-halls',
@@ -58,12 +61,12 @@ export const eventsExpect = {
 export const eventsForm = {
   id: 'rsvp',
   eyebrow: 'Save my seat',
-  title: 'Notify me when dates are set.',
+  title: 'Save my seat — notify me.',
   lede: 'Choose an event and we will email you the details as soon as they are announced. Saving a seat is free and does not commit you to attend.',
   submitLabel: 'Save my seat',
   successTitle: 'You’re on the list.',
   successMessage: 'We will email you as soon as dates and details are announced.',
-  options: ['Advisory Board meeting', 'Village town halls', 'Any upcoming event'],
+  options: ['Advisory Board convening (January 2027, virtual)', 'Village town halls', 'Any upcoming event'],
   privacyNote: 'We use your details only to send event information and answer your questions.',
   updatesLabel: 'Also send me occasional village updates. (Optional — unsubscribe anytime.)',
 } as const;

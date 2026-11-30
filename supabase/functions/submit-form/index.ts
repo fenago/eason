@@ -39,11 +39,15 @@ const SECRET_KEY: string =
       }
     }
     return '';
-  })() || (Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
+  })() ||
+  (Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '');
 
 /** Comma-separated exact origins, e.g. "https://liberteglobale.com,https://www.liberteglobale.com" */
 const ALLOWED_ORIGINS = new Set(
-  (Deno.env.get('ALLOWED_ORIGINS') ?? '').split(',').map((s) => s.trim()).filter(Boolean),
+  (Deno.env.get('ALLOWED_ORIGINS') ?? '')
+    .split(',')
+    .map((s) => s.trim())
+    .filter(Boolean),
 );
 /** Optional: allow Netlify deploy previews, e.g. "^https://deploy-preview-\\d+--lgh-site\\.netlify\\.app$" */
 const ALLOWED_ORIGIN_PATTERN = Deno.env.get('ALLOWED_ORIGIN_PATTERN');
@@ -86,12 +90,16 @@ const FORM_NAMES = [
 type FormName = (typeof FORM_NAMES)[number];
 
 type Fields = Record<string, string>; // keys normalised (lowercase alphanumerics)
+/** Keyed by normalised field name (see normKey), e.g. "loantype". */
 type FieldErrors = Record<string, string>;
 
 interface Validated {
   contact: Record<string, string | null>;
   detail: Record<string, string | number | boolean | null>;
+  /** The form's required acknowledgement checkbox. */
   consent: boolean;
+  /** Optional "send me village updates" box -> newsletter double opt-in. */
+  marketingOptIn: boolean;
 }
 
 // Supabase Edge Runtime global (background work after the response).
@@ -135,7 +143,10 @@ async function sha256Hex(input: string): Promise<string> {
 
 function randomToken(bytes = 32): string {
   const a = crypto.getRandomValues(new Uint8Array(bytes));
-  return btoa(String.fromCharCode(...a)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  return btoa(String.fromCharCode(...a))
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
 }
 
 function clientIp(req: Request): string {
@@ -161,7 +172,10 @@ const normKey = (k: string) => k.toLowerCase().replace(/[^a-z0-9]/g, '');
 /** Strip control chars (keep \n and \t), normalise Unicode, trim. */
 function clean(v: string): string {
   // deno-lint-ignore no-control-regex
-  return v.normalize('NFC').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  return v
+    .normalize('NFC')
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+    .trim();
 }
 
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]+\.[^\s@]{2,}$/;
@@ -187,11 +201,11 @@ class V {
   text(name: string, opts: { required?: boolean; max: number; aliases?: string[] }): string | null {
     const v = this.raw([name, ...(opts.aliases ?? [])]);
     if (!v) {
-      if (opts.required) this.errors[name] = 'Required.';
+      if (opts.required) this.errors[normKey(name)] = 'Required.';
       return null;
     }
     if (v.length > opts.max) {
-      this.errors[name] = `Must be ${opts.max} characters or fewer.`;
+      this.errors[normKey(name)] = `Must be ${opts.max} characters or fewer.`;
       return null;
     }
     return v;
@@ -200,7 +214,7 @@ class V {
   email(name = 'email', required = true): string | null {
     const v = this.text(name, { required, max: 254 })?.toLowerCase() ?? null;
     if (v && !EMAIL_RE.test(v)) {
-      this.errors[name] = 'Enter a valid email address.';
+      this.errors[normKey(name)] = 'Enter a valid email address.';
       return null;
     }
     return v;
@@ -209,16 +223,16 @@ class V {
   phone(name = 'phone', required = false): string | null {
     const v = this.text(name, { required, max: 40, aliases: ['tel', 'telephone', 'phoneNumber'] });
     if (v && !PHONE_RE.test(v)) {
-      this.errors[name] = 'Enter a valid phone number.';
+      this.errors[normKey(name)] = 'Enter a valid phone number.';
       return null;
     }
     return v;
   }
 
-  postal(name = 'postalCode'): string | null {
-    const v = this.text(name, { max: 20, aliases: ['zip', 'zipCode', 'postcode'] });
+  postal(name = 'postalCode', required = false): string | null {
+    const v = this.text(name, { required, max: 20, aliases: ['postalCode', 'zip', 'zipCode', 'postcode'] });
     if (v && !POSTAL_RE.test(v)) {
-      this.errors[name] = 'Enter a valid postal code.';
+      this.errors[normKey(name)] = 'Enter a valid postal code.';
       return null;
     }
     return v;
@@ -227,25 +241,29 @@ class V {
   bool(name: string, opts: { required?: boolean; aliases?: string[] } = {}): boolean | null {
     const v = this.raw([name, ...(opts.aliases ?? [])]).toLowerCase();
     if (!v) {
-      if (opts.required) this.errors[name] = 'Required.';
+      if (opts.required) this.errors[normKey(name)] = 'Required.';
       return opts.required ? null : false;
     }
     if (YES.has(v)) return true;
     if (NO.has(v)) return false;
-    this.errors[name] = 'Invalid value.';
+    this.errors[normKey(name)] = 'Invalid value.';
     return null;
   }
 
-  oneOf<T extends string>(name: string, allowed: readonly T[], opts: { required?: boolean; map?: Record<string, T> } = {}): T | null {
+  oneOf<T extends string>(
+    name: string,
+    allowed: readonly T[],
+    opts: { required?: boolean; map?: Record<string, T> } = {},
+  ): T | null {
     const v = this.raw([name]);
     if (!v) {
-      if (opts.required) this.errors[name] = 'Required.';
+      if (opts.required) this.errors[normKey(name)] = 'Required.';
       return null;
     }
     const key = v.toLowerCase().replace(/[\s-]+/g, '_');
     const mapped = opts.map?.[key] ?? (allowed as readonly string[]).find((a) => a === key);
     if (!mapped) {
-      this.errors[name] = 'Choose one of the listed options.';
+      this.errors[normKey(name)] = 'Choose one of the listed options.';
       return null;
     }
     return mapped as T;
@@ -254,16 +272,16 @@ class V {
   int(name: string, opts: { required?: boolean; min: number; max: number; aliases?: string[] }): number | null {
     const v = this.raw([name, ...(opts.aliases ?? [])]);
     if (!v) {
-      if (opts.required) this.errors[name] = 'Required.';
+      if (opts.required) this.errors[normKey(name)] = 'Required.';
       return null;
     }
     if (!/^\d{1,9}$/.test(v)) {
-      this.errors[name] = 'Enter a whole number.';
+      this.errors[normKey(name)] = 'Enter a whole number.';
       return null;
     }
     const n = Number(v);
     if (n < opts.min || n > opts.max) {
-      this.errors[name] = `Must be between ${opts.min} and ${opts.max}.`;
+      this.errors[normKey(name)] = `Must be between ${opts.min} and ${opts.max}.`;
       return null;
     }
     return n;
@@ -273,50 +291,84 @@ class V {
   cents(name: string, opts: { required?: boolean; minCents: number; maxCents: number; aliases?: string[] }): number | null {
     const v = this.raw([name, ...(opts.aliases ?? [])]).replace(/[$,\s]/g, '');
     if (!v) {
-      if (opts.required) this.errors[name] = 'Required.';
+      if (opts.required) this.errors[normKey(name)] = 'Required.';
       return null;
     }
     if (!/^\d{1,9}(\.\d{1,2})?$/.test(v)) {
-      this.errors[name] = 'Enter an amount like 250 or 250.00.';
+      this.errors[normKey(name)] = 'Enter an amount like 250 or 250.00.';
       return null;
     }
     const c = Math.round(Number(v) * 100);
     if (c < opts.minCents || c > opts.maxCents) {
-      this.errors[name] = `Must be between $${opts.minCents / 100} and $${(opts.maxCents / 100).toLocaleString('en-US')}.`;
+      this.errors[normKey(name)] =
+        `Must be between $${opts.minCents / 100} and $${(opts.maxCents / 100).toLocaleString('en-US')}.`;
       return null;
     }
     return c;
   }
 }
 
-function contactOf(v: V, required: { names?: boolean; phone?: boolean } = {}) {
-  return {
+function contactOf(v: V, required: { names?: boolean; fullName?: boolean; phone?: boolean; country?: boolean } = {}) {
+  const contact = {
     email: v.email(),
     first_name: v.text('firstName', { required: required.names, max: 100, aliases: ['fname', 'givenName'] }),
     last_name: v.text('lastName', { required: required.names, max: 100, aliases: ['lname', 'surname', 'familyName'] }),
+    full_name: v.text('name', { required: required.fullName, max: 200, aliases: ['fullName'] }),
     phone: v.phone('phone', required.phone),
-    country: v.text('country', { max: 80, aliases: ['countryRegion'] }),
+    country: v.text('country', { required: required.country, max: 80, aliases: ['countryRegion'] }),
   };
+  return contact;
+}
+
+const updatesOptIn = (v: V) => v.bool('updates', { aliases: ['marketingOptIn', 'newsletterOptIn'] }) === true;
+
+/** "Village town halls" -> "village-town-halls" (matches ids in src/content/events.ts). */
+const slugify = (s: string) =>
+  s
+    .normalize('NFKD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+
+/** "$1,000" -> 100000 cents; anything else ("Other (tell us below)") -> null. */
+function labelToCents(label: string | null): number | null {
+  if (!label) return null;
+  const m = /^\$?\s*([\d,]{1,12})(\.\d{1,2})?$/.exec(label.trim());
+  if (!m) return null;
+  const cents = Math.round(Number(`${m[1]!.replace(/,/g, '')}${m[2] ?? ''}`) * 100);
+  return cents >= 100 && cents <= 1_000_000_000 ? cents : null;
 }
 
 // ---------------------------------------------------------------------------
-// Per-form schemas. Field names = the HTML `name` attributes in the site
-// (see docs/supabase-plan.md §3 "Field contract"). Unknown fields are dropped.
+// Per-form schemas. Field names = the HTML `name` attributes defined in
+// src/content/*.ts (keys are normalised, so first_name == firstName).
+// Select fields carry their visible option label; free-form labels are stored
+// as bounded text, enumerations are mapped. See docs/supabase-plan.md §3.
+// Unknown fields are dropped.
 // ---------------------------------------------------------------------------
 const validators: Record<Exclude<FormName, 'newsletter'>, (v: V) => Validated> = {
-  'join-village': (v) => ({
-    contact: contactOf(v, { names: true }),
-    detail: {
-      city: v.text('city', { max: 100 }),
-      region: v.text('region', { max: 100, aliases: ['state', 'province'] }),
-      postal_code: v.postal(),
-      country: v.text('country', { max: 80, aliases: ['countryRegion'] }),
-      professional_background: v.text('background', { max: 4000, aliases: ['professionalBackground'] }),
-      interests: v.text('interests', { max: 500 }),
-    },
-    consent: v.bool('consent', { required: true }) === true,
-  }),
+  // src/content/join.ts — consent text is an email-updates consent, so it doubles as marketing opt-in.
+  'join-village': (v) => {
+    const consent = v.bool('consent', { required: true }) === true;
+    return {
+      contact: contactOf(v, { names: true, country: true }),
+      detail: {
+        street_address: v.text('address', { max: 200, aliases: ['streetAddress'] }),
+        city: v.text('city', { max: 100 }),
+        region: v.text('state', { max: 100, aliases: ['region', 'province'] }),
+        postal_code: v.postal(),
+        country: v.text('country', { max: 80, aliases: ['countryRegion'] }),
+        professional_background: v.text('background', { max: 4000, aliases: ['professionalBackground'] }),
+        interests: v.text('interests', { max: 500 }),
+      },
+      consent,
+      marketingOptIn: consent,
+    };
+  },
 
+  // src/content/contact.ts
   'service-inquiry': (v) => ({
     contact: contactOf(v, { names: true }),
     detail: {
@@ -325,69 +377,94 @@ const validators: Record<Exclude<FormName, 'newsletter'>, (v: V) => Validated> =
       message: v.text('message', { required: true, max: 4000, aliases: ['details'] }),
     },
     consent: v.bool('consent') === true,
+    marketingOptIn: updatesOptIn(v),
   }),
 
-  'donation-pledge': (v) => ({
-    contact: contactOf(v, { names: true }),
-    detail: {
-      amount_cents: v.cents('amount', { required: true, minCents: 100, maxCents: 1_000_000_000, aliases: ['pledgeAmount'] }),
-      currency: 'USD',
-      frequency: v.oneOf('frequency', ['one_time', 'monthly', 'quarterly', 'annual'] as const, {
-        map: { once: 'one_time', one_time: 'one_time', onetime: 'one_time', yearly: 'annual', annually: 'annual' },
-      }) ?? 'one_time',
-      designation: v.text('designation', { max: 160, aliases: ['fund'] }),
-      is_anonymous: v.bool('anonymous', { aliases: ['isAnonymous'] }) ?? false,
-      message: v.text('message', { max: 2000 }),
-    },
-    consent: v.bool('consent') === true,
-  }),
-
-  'gemach-application': (v) => {
-    const purpose = v.oneOf('purpose', ['personal', 'business'] as const, { required: true });
-    const businessName = v.text('businessName', { max: 160, aliases: ['business'] });
-    if (purpose === 'business' && !businessName) v.errors['businessName'] = 'Required for a business loan.';
+  // src/content/donate.ts — a pledge, never a payment.
+  'donation-pledge': (v) => {
+    const amountLabel = v.text('amount', { required: true, max: 60, aliases: ['pledgeAmount'] });
     return {
-      contact: contactOf(v, { names: true, phone: true }),
+      contact: contactOf(v, { fullName: true }),
       detail: {
-        purpose,
-        // TODO(verify) loan limits with the Gemach Cooperative before launch.
-        amount_requested_cents: v.cents('amount', { required: true, minCents: 10_000, maxCents: 10_000_000, aliases: ['amountRequested'] }),
-        business_name: businessName,
-        use_of_funds: v.text('useOfFunds', { required: true, max: 4000, aliases: ['loanPurpose', 'message'] }),
-        repayment_months: v.int('repaymentMonths', { min: 1, max: 120 }),
-        has_guarantor: v.bool('guarantor', { aliases: ['hasGuarantor'] }),
-        city: v.text('city', { max: 100 }),
-        region: v.text('region', { max: 100, aliases: ['state', 'province'] }),
-        postal_code: v.postal(),
-        country: v.text('country', { max: 80, aliases: ['countryRegion'] }),
+        amount_label: amountLabel,
+        amount_cents: labelToCents(amountLabel),
+        currency: 'USD',
+        frequency:
+          v.oneOf('frequency', ['one_time', 'monthly', 'quarterly', 'annual'] as const, {
+            required: true,
+            map: { once: 'one_time', onetime: 'one_time', yearly: 'annual', annually: 'annual' },
+          }) ?? 'one_time',
+        designation: v.text('designation', { max: 160, aliases: ['fund'] }),
+        is_anonymous: v.bool('anonymous', { aliases: ['isAnonymous'] }) ?? false,
+        message: v.text('message', { max: 2000 }),
       },
       consent: v.bool('consent', { required: true }) === true,
+      marketingOptIn: updatesOptIn(v),
     };
   },
 
-  'bank-waitlist': (v) => ({
-    contact: contactOf(v),
+  // src/content/gemach.ts — an application of INTEREST; ranges, not exact amounts.
+  'gemach-application': (v) => ({
+    contact: contactOf(v, { names: true }),
     detail: {
-      interest: v.oneOf('interest', ['personal', 'business', 'both'] as const),
-      business_name: v.text('businessName', { max: 160, aliases: ['business'] }),
+      loan_type: v.oneOf('loanType', ['business', 'personal'] as const, {
+        required: true,
+        map: { business_loan: 'business', personal_loan: 'personal' },
+      }),
+      business_stage: v.text('businessStage', { required: true, max: 80, aliases: ['stage'] }),
+      amount_range: v.text('amountRange', { required: true, max: 80, aliases: ['amount', 'amountRequested'] }),
+      repayment_timeline: v.text('repaymentTimeline', { required: true, max: 80, aliases: ['timeline'] }),
+      business_name: v.text('businessName', { max: 160, aliases: ['business'] }), // optional: idea-stage applicants have none
+      need_description: v.text('purpose', { required: true, max: 4000, aliases: ['need', 'needDescription', 'useOfFunds'] }),
+      repayment_plan: v.text('repaymentPlan', { required: true, max: 4000, aliases: ['repayment'] }),
+      references_text: v.text('references', { max: 4000 }),
+      heard_about: v.text('heardAbout', { max: 120 }),
+      city: v.text('city', { required: true, max: 100 }),
+      region: v.text('state', { required: true, max: 100, aliases: ['region', 'province'] }),
       postal_code: v.postal(),
-      notes: v.text('notes', { max: 1000, aliases: ['message'] }),
+      country: v.text('country', { max: 80, aliases: ['countryRegion'] }),
     },
-    consent: v.bool('consent') === true,
+    consent: v.bool('consent', { required: true }) === true,
+    marketingOptIn: updatesOptIn(v),
   }),
 
+  // src/content/bank.ts
+  'bank-waitlist': (v) => ({
+    contact: contactOf(v, { fullName: true }),
+    detail: {
+      role: v.oneOf('role', ['consumer', 'business_owner', 'both'] as const, {
+        map: {
+          a_consumer: 'consumer',
+          a_business_owner: 'business_owner',
+          business_owner: 'business_owner',
+          business: 'business_owner',
+        },
+      }),
+      interests: v.text('interests', { max: 1000 }),
+      business_name: v.text('businessName', { max: 160, aliases: ['business'] }),
+      postal_code: v.postal('zip', true),
+      notes: v.text('notes', { max: 1000, aliases: ['message'] }),
+    },
+    consent: v.bool('consent', { required: true }) === true,
+    // Waitlist updates are the point of the form; still require explicit newsletter opt-in for the general list.
+    marketingOptIn: updatesOptIn(v),
+  }),
+
+  // src/content/events.ts — "notify me" RSVP; option label maps to the event id slug.
   'event-rsvp': (v) => {
-    const slug = v.text('eventSlug', { required: true, max: 80, aliases: ['event'] });
-    if (slug && !SLUG_RE.test(slug)) v.errors['eventSlug'] = 'Unknown event.';
+    const choice = v.text('event', { required: true, max: 120, aliases: ['eventChoice', 'eventSlug'] });
+    const slug = choice ? slugify(choice) : '';
     return {
-      contact: contactOf(v, { names: true }),
+      contact: contactOf(v, { fullName: true }),
       detail: {
-        event_slug: slug,
+        event_choice: choice,
+        event_slug: slug && SLUG_RE.test(slug) && slug !== 'any-upcoming-event' ? slug : null,
         guests: v.int('guests', { min: 0, max: 10 }) ?? 0,
         accessibility: v.text('accessibility', { max: 500, aliases: ['accessibilityNeeds'] }),
-        notes: v.text('notes', { max: 1000, aliases: ['message'] }),
+        questions: v.text('questions', { max: 2000, aliases: ['message', 'notes'] }),
       },
       consent: v.bool('consent') === true,
+      marketingOptIn: updatesOptIn(v),
     };
   },
 };
@@ -408,7 +485,12 @@ async function verifyTurnstile(token: string, ip: string): Promise<boolean> {
     if (!out.success) return false;
     // Token must have been minted on one of our own origins.
     const okHosts = new Set([...ALLOWED_ORIGINS].map((o) => new URL(o).hostname));
-    return !out.hostname || okHosts.size === 0 || okHosts.has(out.hostname) || (originPattern?.test(`https://${out.hostname}`) ?? false);
+    return (
+      !out.hostname ||
+      okHosts.size === 0 ||
+      okHosts.has(out.hostname) ||
+      (originPattern?.test(`https://${out.hostname}`) ?? false)
+    );
   } catch {
     return false; // fail closed
   }
@@ -458,6 +540,42 @@ function notifyStaff(form: FormName, id: string): Promise<void> {
   );
 }
 
+/**
+ * Create/refresh a pending newsletter subscription and email a confirmation
+ * link (double opt-in). Returns false only on a database error. Silently
+ * no-ops when the per-email limit is hit (prevents confirmation-mail bombing).
+ */
+async function startNewsletterOptIn(email: string, ipHash: string): Promise<boolean> {
+  const emailHash = await sha256Hex(`${IP_HASH_SALT}:${email}`);
+  if (!(await withinLimit(`email:newsletter:${emailHash}`, 3600, 3))) return true;
+  const confirmToken = randomToken();
+  const unsubToken = randomToken();
+  const { data: shouldSend, error } = await admin.rpc('newsletter_subscribe', {
+    p_email: email,
+    p_confirm_token_hash: await sha256Hex(confirmToken),
+    p_unsubscribe_token_hash: await sha256Hex(unsubToken),
+    p_consent_text: NEWSLETTER_CONSENT_TEXT,
+    p_ip_hash: ipHash,
+    p_source: 'web',
+  });
+  if (error) {
+    console.error('newsletter_subscribe failed', error.code);
+    return false;
+  }
+  if (shouldSend === true) {
+    const confirmUrl = `${SUPABASE_URL}/functions/v1/newsletter-confirm?token=${encodeURIComponent(confirmToken)}`;
+    runInBackground(
+      sendEmail(
+        email,
+        'Please confirm your subscription',
+        `Thanks for your interest in Liberté Globale.\n\nConfirm your subscription (link valid for 48 hours):\n${confirmUrl}\n\n` +
+          `If you did not request this, ignore this email and you will not be subscribed.\n\n${SITE_URL}`,
+      ),
+    );
+  }
+  return true;
+}
+
 // ---------------------------------------------------------------------------
 // Handler
 // ---------------------------------------------------------------------------
@@ -492,12 +610,14 @@ Deno.serve(async (req) => {
   } catch {
     return json(400, { ok: false, error: 'Invalid request.' }, origin);
   }
-  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return json(400, { ok: false, error: 'Invalid request.' }, origin);
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed))
+    return json(400, { ok: false, error: 'Invalid request.' }, origin);
   const { form, data, page } = parsed as { form?: unknown; data?: unknown; page?: unknown };
   if (typeof form !== 'string' || !(FORM_NAMES as readonly string[]).includes(form)) {
     return json(400, { ok: false, error: 'Unknown form.' }, origin);
   }
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return json(400, { ok: false, error: 'Invalid request.' }, origin);
+  if (!data || typeof data !== 'object' || Array.isArray(data))
+    return json(400, { ok: false, error: 'Invalid request.' }, origin);
   const entries = Object.entries(data as Record<string, unknown>);
   if (entries.length > MAX_FIELDS) return json(400, { ok: false, error: 'Too many fields.' }, origin);
 
@@ -521,8 +641,7 @@ Deno.serve(async (req) => {
   }
 
   // Rate limits (per IP: burst + daily). Per-email limit is applied after validation.
-  const ipOk =
-    (await withinLimit(`ip:${formName}:${ipHash}`, 600, 5)) && (await withinLimit(`ip:all:${ipHash}`, 86_400, 30));
+  const ipOk = (await withinLimit(`ip:${formName}:${ipHash}`, 600, 5)) && (await withinLimit(`ip:all:${ipHash}`, 86_400, 30));
   if (!ipOk) {
     return json(429, { ok: false, error: 'Too many submissions. Please try again later.' }, origin, { 'Retry-After': '600' });
   }
@@ -532,38 +651,14 @@ Deno.serve(async (req) => {
   // ---- Newsletter: double opt-in ------------------------------------------
   if (formName === 'newsletter') {
     const email = v.email();
-    if (Object.keys(v.errors).length) return json(400, { ok: false, error: 'Please check the highlighted fields.', fields: v.errors }, origin);
-    const emailHash = await sha256Hex(`${IP_HASH_SALT}:${email}`);
-    if (!(await withinLimit(`email:newsletter:${emailHash}`, 3600, 3))) {
-      return json(200, { ok: true }, origin); // silent: avoid confirm-mail bombing + enumeration
+    if (Object.keys(v.errors).length || !email) {
+      return json(400, { ok: false, error: 'Please check the highlighted fields.', fields: v.errors }, origin);
     }
-    const confirmToken = randomToken();
-    const unsubToken = randomToken();
-    const { data: shouldSend, error } = await admin.rpc('newsletter_subscribe', {
-      p_email: email,
-      p_confirm_token_hash: await sha256Hex(confirmToken),
-      p_unsubscribe_token_hash: await sha256Hex(unsubToken),
-      p_consent_text: NEWSLETTER_CONSENT_TEXT,
-      p_ip_hash: ipHash,
-      p_source: 'web',
-    });
-    if (error) {
-      console.error('newsletter_subscribe failed', error.code);
-      return json(500, { ok: false, error: 'Something went wrong. Please try again.' }, origin);
-    }
-    if (shouldSend === true && email) {
-      const confirmUrl = `${SUPABASE_URL}/functions/v1/newsletter-confirm?token=${encodeURIComponent(confirmToken)}`;
-      runInBackground(
-        sendEmail(
-          email,
-          'Please confirm your subscription',
-          `Thanks for your interest in Liberté Globale.\n\nConfirm your subscription (link valid for 48 hours):\n${confirmUrl}\n\n` +
-            `If you did not request this, ignore this email and you will not be subscribed.\n\n${SITE_URL}`,
-        ),
-      );
-    }
-    // Identical response whether new, pending or already confirmed.
-    return json(200, { ok: true }, origin);
+    const ok = await startNewsletterOptIn(email, ipHash);
+    // Identical response whether new, pending or already confirmed (no enumeration).
+    return ok
+      ? json(200, { ok: true }, origin)
+      : json(500, { ok: false, error: 'Something went wrong. Please try again.' }, origin);
   }
 
   // ---- All other forms ----------------------------------------------------
@@ -581,7 +676,13 @@ Deno.serve(async (req) => {
     p_form: formName,
     p_contact: result.contact,
     p_detail: result.detail,
-    p_meta: { consent: result.consent, page_path: pagePath, ip_hash: ipHash, source: 'web' },
+    p_meta: {
+      consent: result.consent,
+      marketing_opt_in: result.marketingOptIn,
+      page_path: pagePath,
+      ip_hash: ipHash,
+      source: 'web',
+    },
   });
   if (error) {
     // 23514 = check_violation: treat as a validation failure, not a server error.
@@ -594,5 +695,8 @@ Deno.serve(async (req) => {
 
   console.log(JSON.stringify({ evt: 'submission', form: formName, id: submissionId })); // never log PII
   runInBackground(notifyStaff(formName, String(submissionId)));
+  if (result.marketingOptIn && result.contact.email) {
+    runInBackground(startNewsletterOptIn(result.contact.email, ipHash));
+  }
   return json(200, { ok: true }, origin);
 });
