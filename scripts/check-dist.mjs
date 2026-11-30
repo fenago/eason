@@ -59,6 +59,19 @@ else {
   for (const r of routes) if (!locs.includes(r)) warn.push(`sitemap.xml missing ${r}`);
   if (locs.some((l) => /404/.test(l))) warn.push('sitemap.xml lists 404');
 }
+// Media: every /media/ URL referenced by the HTML (src, srcset, poster) must exist in dist/.
+for (const f of files) {
+  const html = readFileSync(f, 'utf8');
+  const urls = new Set();
+  for (const m of html.matchAll(/\s(?:src|poster)="(\/media\/[^"]+)"/g)) urls.add(m[1]);
+  for (const m of html.matchAll(/\ssrcSet="([^"]+)"|\ssrcset="([^"]+)"/g)) for (const part of (m[1] ?? m[2]).split(',')) { const u = part.trim().split(/\s+/)[0]; if (u?.startsWith('/media/')) urls.add(u); }
+  for (const u of urls) if (!existsSync(join(dist, u))) err(f, `missing media file ${u}`);
+}
+// Licensing: list media still pending a licence (Wix library assets). A WARNING, not a failure, until launch.
+const mediaManifest = existsSync('src/content/media.ts') ? readFileSync('src/content/media.ts', 'utf8') : '';
+const pending = [...mediaManifest.matchAll(/\bid: '([^']+)'[\s\S]*?\blicense: '([^']+)'/g)].filter((m) => m[2] === 'wix-library-pending').map((m) => m[1]);
+if (pending.length) warn.push(`LICENSE PENDING — ${pending.length} Wix-library media asset(s) on the site must be licensed from the source agency (or replaced) before the production domain launch; see docs/legacy-assets.md: ${pending.join(', ')}`);
+
 const home = existsSync(join(dist, 'index.html')) ? readFileSync(join(dist, 'index.html'), 'utf8') : '';
 if (!/"@type":\s*"Organization"/.test(home)) warn.push('home: no JSON-LD Organization');
 if (!existsSync(join(dist, 'robots.txt'))) errors.push('dist/robots.txt missing');

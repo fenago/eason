@@ -1,4 +1,6 @@
 import { Glass, Hero, Section, SectionHeading } from '../components/ui';
+import { Picture } from '../components/Media';
+import { founderPortrait } from '../content/media';
 import { advisoryBoard, founder, founderBio, founderExpertise, founderFamily } from '../content/leadership';
 import { SITE_NAME, SITE_URL, absoluteUrl, type PageMeta } from '../lib/seo';
 import '../styles/pages/leadership.css';
@@ -27,9 +29,7 @@ export default function LeadershipPage() {
   return (
     <div className="page-leadership">
       <div className="leader-intro">
-        <div className="leader-intro__photo" role="img" aria-label={founder.photoPlaceholderLabel}>
-          <span aria-hidden="true">{founder.initials}</span>
-        </div>
+        <Picture image={founderPortrait} sizes="(min-width: 641px) 280px, 240px" className="media-frame leader-intro__photo" priority />
         <Hero center={false} eyebrow={founder.eyebrow} title={founder.name} lede={founder.title} />
       </div>
 

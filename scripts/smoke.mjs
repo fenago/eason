@@ -47,7 +47,7 @@ const csp = (toml.match(/Content-Security-Policy\s*=\s*"([^"]+)"/)?.[1] ?? '')
   .split(';').map((s) => s.trim()).filter((s) => s && s !== 'upgrade-insecure-requests').join('; ');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.ico': 'image/x-icon', '.xml': 'application/xml',
-  '.txt': 'text/plain', '.woff2': 'font/woff2', '.json': 'application/json' };
+  '.txt': 'text/plain', '.woff2': 'font/woff2', '.json': 'application/json', '.mp4': 'video/mp4' };
 
 function resolveFile(urlPath) {
   const p = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, '');

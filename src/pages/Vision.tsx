@@ -1,4 +1,6 @@
 import { ButtonLink, Glass, Hero, Section, SectionHeading } from '../components/ui';
+import { VideoFacade } from '../components/Media';
+import { founderVideo, founderVideoCopy } from '../content/media';
 import { visionHero, visionLetter, visionProclamation, visionQualities } from '../content/vision';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/vision.css';
@@ -20,6 +22,7 @@ export default function VisionPage() {
         <Glass className="glass--xl vision-letter">
           <p>{visionLetter.paragraphs[0]}</p>
           <div className="vision-letter__col">
+            <VideoFacade video={founderVideo} label={founderVideoCopy.label} duration={founderVideoCopy.duration} className="vision-letter__video" />
             {visionLetter.paragraphs.slice(1).map((p) => (
               <p key={p.slice(0, 32)}>{p}</p>
             ))}

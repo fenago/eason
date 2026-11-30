@@ -51,3 +51,14 @@
     padding-bottom: 64px;
   }
 }
+
+/* Photo band between the companies list and the partners. */
+.pg-companies__band {
+  padding-top: 96px;
+  padding-bottom: 0;
+}
+@media (max-width: 640px) {
+  .pg-companies__band {
+    padding-top: 64px;
+  }
+}

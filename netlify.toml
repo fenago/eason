@@ -136,6 +136,16 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
+# Self-hosted photos and video (public/media/, built by scripts/process-media.py). Filenames are not
+# content-hashed, so this is long but not "immutable": when an asset is replaced, write it under a NEW
+# filename (e.g. add -v2) and update src/content/media.ts, otherwise returning visitors keep the old file
+# for up to 30 days. CSP: <video>/<img> load same-origin, covered by img-src 'self' and default-src 'self'
+# (no media-src directive, so media falls back to default-src) — no CSP change needed.
+[[headers]]
+  for = "/media/*"
+  [headers.values]
+    Cache-Control = "public, max-age=2592000, stale-while-revalidate=86400"
+
 # Share images and icons change rarely but are not hashed: cache for a day.
 [[headers]]
   for = "/og/*"

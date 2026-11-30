@@ -1,4 +1,6 @@
 import { Glass, Hero, Section } from '../components/ui';
+import { Picture } from '../components/Media';
+import { aboutMosaic } from '../content/media';
 import { aboutCommitment, aboutHero, aboutYou } from '../content/about';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/about.css';
@@ -41,6 +43,17 @@ export default function AboutPage() {
           <h2 className="h2">{aboutYou.title}</h2>
           <p className="lede">{aboutYou.body}</p>
         </div>
+        <ul className="media-bento" role="list">
+          {aboutMosaic.map((img, i) => (
+            <li key={img.id} className={i === 0 ? 'media-bento__item--large' : i === 1 ? 'media-bento__item--wide' : undefined}>
+              <Picture
+                image={img}
+                sizes={i === 0 ? '(min-width: 1180px) 566px, (min-width: 721px) 50vw, 100vw' : i === 1 ? '(min-width: 1180px) 566px, (min-width: 721px) 50vw, 100vw' : '(min-width: 1180px) 275px, (min-width: 721px) 25vw, 50vw'}
+                className={`media-frame about-bento__img about-bento__img--${img.id}`}
+              />
+            </li>
+          ))}
+        </ul>
         <ul className="grid grid--4" role="list">
           {aboutYou.groups.map((g) => (
             <li key={g.id}>

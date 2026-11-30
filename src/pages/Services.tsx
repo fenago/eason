@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { ButtonLink, Glass, Hero, Section } from '../components/ui';
+import { Picture } from '../components/Media';
+import { mediaCaptions, servicesImage } from '../content/media';
 import { services, servicesCta, servicesHero } from '../content/services';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/services.css';
@@ -38,6 +40,14 @@ export default function ServicesPage() {
             </Glass>
           ))}
         </ol>
+      </Section>
+
+      <Section className="pg-services__band">
+        <figure className="media-frame media-band">
+          <Picture image={servicesImage} sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" />
+          <span className="media-scrim" aria-hidden="true" />
+          <figcaption className="media-chip glass--dark media-band__caption">{mediaCaptions.services}</figcaption>
+        </figure>
       </Section>
 
       <Section className="pg-services__cta">

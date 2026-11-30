@@ -1,5 +1,7 @@
 import { Link } from 'react-router';
 import { ButtonLink, ButtonRow, CtaBand, Glass, Hero, MoreLink, Section, SectionHeading, Stats } from '../components/ui';
+import { HeroVideo } from '../components/Media';
+import { homeVideo, homeVideoCopy } from '../content/media';
 import { homeCta, homeGemach, homeHero, homeStats, homeVisionQuote, homeWhatWeDo } from '../content/home';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/home.css';
@@ -22,6 +24,7 @@ export default function HomePage() {
             {homeHero.secondary.label}
           </ButtonLink>
         </ButtonRow>
+        <HeroVideo video={homeVideo} caption={homeVideoCopy.caption} label={homeVideoCopy.pauseLabel} />
         <Stats items={homeStats} />
       </Hero>
 

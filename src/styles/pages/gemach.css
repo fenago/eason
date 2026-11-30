@@ -34,3 +34,8 @@
 .gemach__sensitive {
   margin-top: -4px;
 }
+
+/* Split: hands photo beside the tradition copy (image first on mobile). */
+.gemach__tradition-title {
+  margin-bottom: 24px;
+}

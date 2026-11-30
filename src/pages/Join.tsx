@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { Hero } from '../components/ui';
 import { NetlifyForm } from '../components/forms/NetlifyForm';
 import { Checkbox, TextArea, TextField } from '../components/forms/Field';
+import { Picture } from '../components/Media';
+import { joinImage } from '../content/media';
 import { joinBackground, joinConsent, joinFields, joinForm, joinHero, joinPrivacy } from '../content/join';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/join.css';
@@ -16,7 +18,9 @@ export const meta: PageMeta = {
 export default function JoinPage() {
   return (
     <div className="pg-join hero-split">
-      <Hero eyebrow={joinHero.eyebrow} title={joinHero.title} lede={joinHero.lede} center={false} />
+      <Hero eyebrow={joinHero.eyebrow} title={joinHero.title} lede={joinHero.lede} center={false}>
+        <Picture image={joinImage} sizes="(min-width: 1180px) 540px, (min-width: 1000px) 45vw, calc(100vw - 48px)" className="media-frame pg-join__photo" />
+      </Hero>
       <div className="pg-join__form hero-split__form">
         <NetlifyForm
           name="join-village"

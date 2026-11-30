@@ -44,3 +44,14 @@
     padding-bottom: 64px;
   }
 }
+
+/* Photo band between the services list and the CTA. */
+.pg-services__band {
+  padding-top: 96px;
+  padding-bottom: 0;
+}
+@media (max-width: 640px) {
+  .pg-services__band {
+    padding-top: 64px;
+  }
+}

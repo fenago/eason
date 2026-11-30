@@ -1,4 +1,6 @@
 import { Glass, Hero, Section, SectionHeading } from '../components/ui';
+import { Picture } from '../components/Media';
+import { companiesImage, mediaCaptions } from '../content/media';
 import { companies, companiesHero, partners, partnersHeading } from '../content/companies';
 import { absoluteUrl, type PageMeta } from '../lib/seo';
 import '../styles/pages/companies.css';
@@ -46,6 +48,14 @@ export default function CompaniesPage() {
             </Glass>
           ))}
         </ol>
+      </Section>
+
+      <Section className="pg-companies__band">
+        <figure className="media-frame media-band">
+          <Picture image={companiesImage} sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" />
+          <span className="media-scrim" aria-hidden="true" />
+          <figcaption className="media-chip glass--dark media-band__caption">{mediaCaptions.companies}</figcaption>
+        </figure>
       </Section>
 
       <Section className="pg-companies__partners section--loose-top section--end">

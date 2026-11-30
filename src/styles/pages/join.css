@@ -1,2 +1,13 @@
 /* /join — design/pages/Join.dc.html. The hero-beside-form layout lives in global.css (.hero-split,
    aliased to .pg-join / .pg-join__form / .pg-join__panel / .pg-join__privacy). No page-only rules. */
+
+/* Photo under the hero copy, beside the form (after the lede on mobile so the form stays close). */
+.pg-join__photo.media-frame {
+  margin-top: 40px;
+  aspect-ratio: 16 / 10;
+}
+@media (max-width: 640px) {
+  .pg-join__photo.media-frame {
+    margin-top: 32px;
+  }
+}

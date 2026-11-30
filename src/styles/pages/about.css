@@ -35,3 +35,8 @@
 .about-you .grid > li > article {
   height: 100%;
 }
+
+/* Bento mosaic (1 large + 3 small) between the intro and the group cards. */
+.about-bento__img--about-mechanic-tablet img {
+  object-position: 50% 30%;
+}

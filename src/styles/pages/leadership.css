@@ -21,20 +21,17 @@
   font-size: 21px;
   font-weight: 500;
 }
-.leader-intro__photo {
+/* Portrait: 4:5, 32px radius, soft shadow. The source is a B&W headshot on a baked-in dark ground. */
+.leader-intro__photo.media-frame {
   flex: none;
-  width: 200px;
-  height: 240px;
+  width: 280px;
+  aspect-ratio: 4 / 5;
   border-radius: var(--r-xl);
-  background: var(--grad-badge);
-  color: var(--c-on-dark);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 56px;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  box-shadow: 0 20px 60px rgba(0, 113, 227, 0.25);
+}
+@media (max-width: 640px) {
+  .leader-intro__photo.media-frame {
+    width: min(240px, 100%);
+  }
 }
 .leader-bio__title {
   font-size: 21px;

@@ -2,6 +2,8 @@ import { Link } from 'react-router';
 import { ButtonLink, CtaBand, Glass, Hero, Section, SectionHeading } from '../components/ui';
 import { NetlifyForm } from '../components/forms/NetlifyForm';
 import { Checkbox, Select, TextArea, TextField } from '../components/forms/Field';
+import { Picture } from '../components/Media';
+import { gemachImage } from '../content/media';
 import { gemachCta, gemachForm, gemachHero, gemachNotice, gemachSteps, gemachStepsIntro, gemachTradition, gemachValues } from '../content/gemach';
 import type { PageMeta } from '../lib/seo';
 import '../styles/pages/gemach.css';
@@ -37,12 +39,11 @@ export default function GemachPage() {
       </Section>
 
       <Section>
-        <div className="split gemach__tradition">
+        <div className="media-split gemach__tradition">
+          <Picture image={gemachImage} sizes="(min-width: 1180px) 480px, (min-width: 861px) 42vw, calc(100vw - 48px)" className="media-frame media-split__image" />
           <div>
             <p className="eyebrow">{gemachTradition.eyebrow}</p>
-            <h2 className="h2">{gemachTradition.title}</h2>
-          </div>
-          <div>
+            <h2 className="h2 gemach__tradition-title">{gemachTradition.title}</h2>
             {gemachTradition.paragraphs.map((p) => (
               <p key={p.slice(0, 32)} className="body">
                 {p}
