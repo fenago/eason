@@ -1,0 +1,42 @@
+/* FAQ page (/faq) */
+.faq-page {
+  padding-top: 0;
+}
+.faq-page__jump {
+  margin-bottom: 16px;
+}
+.faq-page__jump .pill {
+  text-decoration: none;
+  font-size: 13px;
+  padding: 8px 14px;
+}
+.faq-page__jump .pill:hover {
+  background: rgba(0, 113, 227, 0.16);
+}
+.faq-page__group {
+  scroll-margin-top: 80px;
+}
+.faq-page__group + .faq-page__group {
+  margin-top: 8px;
+}
+.faq-page__group-title {
+  margin: 40px 0 16px;
+  font-size: 24px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.faq-page details {
+  scroll-margin-top: 80px;
+}
+.faq-page .faq__answer .body + .body {
+  margin-top: 12px;
+}
+.faq-page__link {
+  margin-top: 14px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.faq-page__link a {
+  text-decoration: none;
+}

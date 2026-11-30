@@ -1,6 +1,6 @@
 export const SITE_URL = 'https://www.liberteglobaleonline.com';
 export const SITE_NAME = 'Liberté Globale Holdings';
-export const DEFAULT_OG_IMAGE = '/og/default.svg';
+export const DEFAULT_OG_IMAGE = '/og/default.png';
 
 export interface PageMeta {
   /** Route path, e.g. "/vision" */
