@@ -43,7 +43,7 @@ Owners in brackets. Items marked 🔒 need Lloyd's or counsel's written decision
 - [ ] Remove each `TODO(verify)` in `src/content/` as its answer comes in [orchestrator]
 
 ### Images & video (proposal in `docs/legacy-assets.md`)
-- [ ] 🔒 Approve the imagery plan (one video on Home, photos on Leadership, About, Gemach, Join, Services, Companies, Vision) [Dr. Lee + Lloyd]
+- [x] 🔒 Approve the imagery plan (one video on Home, photos on Leadership, About, Gemach, Join, Services, Companies, Vision) [Dr. Lee + Lloyd]
 - [ ] Get Lloyd's colour, uncropped headshot and photographer credit → Leadership page [Lloyd → apple-glass-ui-designer]
 - [ ] License the home-page "Father and Son Learning" clip directly from its source stock agency (Wix-library media can't be reused off Wix) [Dr. Lee]
 - [ ] License the chosen entrepreneur/community photos (farmer, mechanic, shopkeeper, basket weaver, hands in circle, collaboration) [Dr. Lee]
