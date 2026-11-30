@@ -24,7 +24,7 @@
   --c-white: #fff;
   --c-on-dark: #fff;
   --c-nav-bg: rgba(251, 251, 253, 0.72);
-  --c-nav-menu-bg: rgba(251, 251, 253, 0.97);
+  --c-nav-menu-bg: #fbfbfd;
   --c-footer-bg: rgba(245, 245, 247, 0.85);
   --c-field-bg: rgba(255, 255, 255, 0.85);
   /* Design: rgba(0,0,0,.14) (~1.4:1). Raised so input boundaries reach 3:1 (WCAG 1.4.11). */
@@ -129,8 +129,8 @@ figure {
   margin: 0;
 }
 
-ul[role='list'],
-ol[role='list'] {
+/* Zero-specificity reset so component classes (.stats, .pg-donate__uses, .bank__path…) keep their margins. */
+:where(ul[role='list'], ol[role='list']) {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -686,16 +686,17 @@ a.card:hover {
   border-radius: 2px;
   transition: transform 0.2s ease;
 }
-.nav__toggle-bar:first-of-type {
+/* Sibling selectors, not :first-of-type: the button also holds a visually-hidden <span> label. */
+.nav__toggle-bar {
   top: 18px;
 }
-.nav__toggle-bar:last-of-type {
+.nav__toggle-bar + .nav__toggle-bar {
   top: 25px;
 }
-.nav__toggle[aria-expanded='true'] .nav__toggle-bar:first-of-type {
+.nav__toggle[aria-expanded='true'] .nav__toggle-bar {
   transform: translateY(3.5px) rotate(45deg);
 }
-.nav__toggle[aria-expanded='true'] .nav__toggle-bar:last-of-type {
+.nav__toggle[aria-expanded='true'] .nav__toggle-bar + .nav__toggle-bar {
   transform: translateY(-3.5px) rotate(-45deg);
 }
 
