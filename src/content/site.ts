@@ -60,5 +60,5 @@ export const site = {
   founder: 'Lloyd Dwayne Eason',
   /** TODO(verify): confirm public contact details with the owner before launch. */
   contactEmail: '',
-  year: new Date().getFullYear(),
+  year: __BUILD_YEAR__,
 };

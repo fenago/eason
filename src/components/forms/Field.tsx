@@ -14,7 +14,12 @@ function Wrap({ id, label, required, hint, wide, children }: BaseProps & { id: s
     <div className={`field ${wide ? 'field--wide' : ''}`.trim()}>
       <label htmlFor={id} className="field__label">
         {label}
-        {required ? <span aria-hidden="true"> *</span> : null}
+        {required ? (
+          <>
+            <span aria-hidden="true"> *</span>
+            <span className="visually-hidden"> (required)</span>
+          </>
+        ) : null}
       </label>
       {children}
       {hint ? (
