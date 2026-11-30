@@ -30,3 +30,6 @@ usually react-expert).
 ## Constraints
 Stay within your files; propose diffs to others' files via the orchestrator. No runtime deps without an
 ADR. No Supabase types or clients in Phase 1.
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/typescript-expert/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

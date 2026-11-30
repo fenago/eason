@@ -41,3 +41,6 @@ notes delivered.
 - Copy lives in typed `src/content/*` modules — keep the existing types; ask typescript-expert for new fields.
 - Hand finished copy to brand-community-strategist for the voice + SEO pass (unless you are them).
 - Return the result template: files changed, open TODO(verify), compliance flags, next agent.
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/brand-community-strategist/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

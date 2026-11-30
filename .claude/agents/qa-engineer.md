@@ -30,3 +30,6 @@ status) so the owner checks it on a deploy preview.
 - Never weaken or skip a test to get a PASS; never report a check you didn't run.
 - Don't install anything beyond test tooling (vitest, @testing-library/*, jsdom, @playwright/test,
   optionally @axe-core/playwright).
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/qa-engineer/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

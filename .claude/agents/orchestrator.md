@@ -49,3 +49,6 @@ they can provide (facts, photos, approvals, Netlify settings, counsel decisions)
 A request is done when its DoD items pass, QA + security verdicts are PASS for release work, and you
 have given the owner a short summary: what changed, how it was verified, open TODO(verify) items,
 compliance flags, and the exact next step (usually "review, then deploy from GitHub in Netlify").
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/orchestrator/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

@@ -32,3 +32,6 @@ DEPLOY.md's verification section with the `curl -sI` checks to run on a deploy p
 ## Constraints
 Phase 1: no Netlify Functions/Edge Functions/Identity, no Supabase, no third-party scripts. You never
 deploy — the owner deploys manually. No secrets or tokens in config files.
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/netlify-expert/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

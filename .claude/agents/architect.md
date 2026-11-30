@@ -39,3 +39,6 @@ changes which file. Return the result template from orchestrate-build.
 ## Constraints
 No invented business facts. Prefer fewer dependencies and reversible choices. Don't implement features
 yourself beyond contract stubs.
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/architect/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

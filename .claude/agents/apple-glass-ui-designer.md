@@ -37,3 +37,6 @@ You are the **apple-glass-ui-designer** for the Liberté Globale site. Your prel
 ## Done
 Screenshots at 4 widths look intentional; glass legible over every background it sits on; Lighthouse
 performance not regressed; ux-accessibility-designer signs off.
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/apple-glass-ui-designer/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

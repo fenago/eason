@@ -88,3 +88,7 @@ pass; SME + brand review done; QA and security verdicts PASS for releases; owner
 
 ## Added: apple-glass-ui-designer
 Visual designer for Apple-style glassmorphism (materials, type, motion, imagery/video behind glass). Skill: `apple-glass-ui`. Pairs with **ux-accessibility-designer** (accessibility has final say). Invoke: "use the apple-glass-ui-designer agent to polish the Home hero".
+
+
+## Knowledge folders (upload context)
+Every agent reads `.claude/knowledge/shared/` and `.claude/knowledge/<agent-name>/` before each task. Upload buttons for each folder: [../knowledge/README.md](../knowledge/README.md). Regenerate buttons/folders after adding an agent: `node scripts/knowledge-buttons.mjs <branch>`.

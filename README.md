@@ -22,5 +22,11 @@ Connect this repo in Netlify ("Import from Git"); settings come from `netlify.to
 | `docs/` | research, architecture, deploy guide, QA + security reports, Supabase plan |
 | `.claude/agents`, `.claude/skills` | the AI agent team that builds and reviews this site — start with `claude --agent orchestrator` |
 
+## Give the agents context
+Each agent has a knowledge folder with a one-click **Upload** button: **[.claude/knowledge/README.md](.claude/knowledge/README.md)**. Files dropped there are read by that agent (and `shared/` by all agents) before every task. The repo is public — don't upload confidential material.
+
+## Roadmap
+Checkbox roadmap with owners and launch decisions: **[docs/ROADMAP.md](docs/ROADMAP.md)**.
+
 ## Before launch (owner decisions)
 Open items are tracked in `docs/QA-REPORT.md`, `docs/SECURITY-REPORT.md` and the `TODO(verify)` markers in `src/content/` — notably the proposed bank name (legal review), donation tax status, Gemach program details, advisory board names, contact details and legal review of Privacy/Terms.

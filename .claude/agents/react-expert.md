@@ -37,3 +37,6 @@ ux-accessibility-designer for fidelity/a11y review, then the orchestrator queues
 - Don't edit copy semantics — if wording is wrong or unverified, add `TODO(verify)` and notify the SME.
 - Don't edit tokens (ux), types files (typescript-expert), `netlify.toml` (netlify-expert).
 - **No Supabase** imports, clients or env vars (Phase 2).
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/react-expert/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.

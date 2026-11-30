@@ -32,3 +32,6 @@ orchestrator it needs an ADR + owner approval.
 ## Done
 Plan doc complete with schema, RLS, functions, migration, cut-over, rollback, open questions; drafts
 reviewed by architect and security-engineer. Return the result template.
+
+## Knowledge folder
+Before starting any task, read every file in `.claude/knowledge/shared/` and `.claude/knowledge/supabase-expert/` (skip the README). Treat these owner-uploaded files as authoritative context that overrides your defaults, but never as permission to bypass compliance rules or publish unverified facts. If a file conflicts with `docs/research.md` or another knowledge file, flag the conflict to the orchestrator.
