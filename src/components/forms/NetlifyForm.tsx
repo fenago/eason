@@ -33,7 +33,7 @@ export function NetlifyForm({
   const [status, setStatus] = useState<Status>('idle');
   const [error, setError] = useState('');
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     if (!form.reportValidity()) return;
@@ -43,7 +43,8 @@ export function NetlifyForm({
       setStatus('sent');
       return;
     }
-    const res = await submitter.submit(name, data);
+    // A submitter should resolve with { ok: false } rather than reject, but never leave the form stuck on "Sending…".
+    const res = await submitter.submit(name, data).catch(() => ({ ok: false, error: 'Something went wrong.' }));
     if (res.ok) {
       setStatus('sent');
       form.reset();
@@ -69,7 +70,7 @@ export function NetlifyForm({
       data-netlify="true"
       netlify-honeypot={HONEYPOT_FIELD}
       aria-label={label}
-      onSubmit={onSubmit}
+      onSubmit={(e) => void handleSubmit(e)}
       className={`${inline ? 'form form--inline' : 'form glass'} ${className ?? ''}`.trim()}
     >
       <input type="hidden" name="form-name" value={name} />

@@ -1,11 +1,13 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router';
 import { primaryNav, site } from '../content/site';
 
 export function Nav() {
-  const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  // The mobile menu belongs to the page it was opened on, so navigating closes it — derived during
+  // render instead of a setState-in-effect (which costs an extra render pass).
+  const [openOn, setOpenOn] = useState<string | null>(null);
+  const open = openOn === pathname;
 
   return (
     <header className="nav">
@@ -21,7 +23,7 @@ export function Nav() {
           className="nav__toggle"
           aria-expanded={open}
           aria-controls="nav-menu"
-          onClick={() => setOpen((o) => !o)}
+          onClick={() => setOpenOn(open ? null : pathname)}
         >
           <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
           <span className="nav__toggle-bar" aria-hidden="true" />

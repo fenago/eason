@@ -1,4 +1,4 @@
-// Browser smoke test over the built dist/ (run `npm run build` first). Usage: node scripts/smoke.mjs
+// Browser smoke test over the built dist/ (run `npm run build` first). Usage: node scripts/smoke.mjs [distDir]
 // Owned by qa-engineer. Uses the globally installed `playwright` package (no devDependency needed).
 //
 // A tiny static server mimics Netlify: /route and /route/ -> dist/route/index.html (200),
@@ -20,7 +20,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 
-const DIST = resolve('dist');
+const DIST = resolve(process.argv[2] ?? 'dist');
 if (!existsSync(join(DIST, 'index.html'))) {
   console.error('dist/ not found — run `npm run build` first.');
   process.exit(2);
@@ -68,7 +68,11 @@ const server = createServer((req, res) => {
   const status = file ? 200 : 404;
   const f = file ?? join(DIST, '404.html');
   res.writeHead(status, { ...headers, 'Content-Type': TYPES[extname(f)] ?? 'application/octet-stream' });
-  res.end(req.method === 'HEAD' ? undefined : readFileSync(f));
+  try {
+    res.end(req.method === 'HEAD' ? undefined : readFileSync(f));
+  } catch {
+    res.end(); // file vanished mid-run (dist rebuilt concurrently); the page checks will report it
+  }
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const BASE = `http://127.0.0.1:${server.address().port}`;

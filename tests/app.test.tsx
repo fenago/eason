@@ -41,5 +41,19 @@ describe('routes', () => {
     const toggle = screen.getByRole('button', { name: /open menu/i });
     await userEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  });
+
+  it('closes the mobile menu after navigating', async () => {
+    at('/');
+    const toggle = screen.getByRole('button', { name: /open menu/i });
+    await userEvent.click(toggle);
+    expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    const nav = screen.getByRole('navigation', { name: 'Main' });
+    const link = nav.querySelector<HTMLAnchorElement>('.nav__links a[href="/services"]');
+    expect(link).not.toBeNull();
+    if (link) await userEvent.click(link);
+    expect(screen.getByRole('button', { name: /open menu/i })).toHaveAttribute('aria-expanded', 'false');
   });
 });
