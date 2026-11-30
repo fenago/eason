@@ -47,7 +47,8 @@ export const founderFamily = {
   photoPlaceholderLabel: 'Family photo (to be added)',
   photoPlaceholderText: ['Family', 'photo'],
   caption:
-    'Pictured with soon-to-be wife, Jennifer, and blended family including daughter, Alexis, and sons, Griffin and Javon.',
+    // TODO(verify): owner approval needed before publishing family members' names (original caption kept in design/).
+    'Pictured with his family.',
 };
 
 /** Areas of expertise named in the bio — used for schema.org `knowsAbout`. */

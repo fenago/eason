@@ -44,7 +44,7 @@ export const privacy: LegalDoc = {
         { term: 'Join the Village:', text: 'your name, contact details such as email and phone, location details you provide and the professional background you choose to share.' },
         { term: 'Contact and service inquiries:', text: 'your name, email, phone number if provided, the service you are interested in and your message.' },
         { term: 'Donation pledges:', text: 'your name, email, the amount and frequency you indicate and any message. We do not collect payment card or bank details through this website.' },
-        { term: 'Gemach applications of interest:', text: 'your name, contact details, city and state, the type of loan and amount range you are considering, business details, how you would use and repay the funds, and any references or community ties you choose to share.' },
+        { term: 'Gemach applications of interest:', text: 'your name, contact details, city and state, the type of loan and amount range you are considering, business details, how you would use and repay the funds, any references or community ties you choose to share, and how you heard about us.' },
         { term: 'Bank & Payments waitlist:', text: 'your name, email, ZIP code, whether you are a consumer or business owner, an optional business name and your interests.' },
         { term: 'Newsletter:', text: 'your email address.' },
         { term: 'Event RSVPs:', text: 'your name, email, the event you are interested in and any questions you send.' },

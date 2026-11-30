@@ -21,7 +21,7 @@ export const contactService: SelectDef = {
   required: true,
   wide: true,
   placeholder: 'Choose a service',
-  options: [...serviceTitles, 'Something else'],
+  options: [...serviceTitles, 'Privacy request', 'Something else'],
 };
 
 export const contactMessage: TextAreaDef = {

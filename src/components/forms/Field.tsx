@@ -37,6 +37,7 @@ export function TextField(props: TextFieldDef) {
         placeholder={placeholder}
         min={min}
         max={max}
+        maxLength={type === 'email' ? 254 : type === 'tel' ? 32 : type === 'text' ? 120 : undefined}
         aria-describedby={hint ? `${id}-hint` : undefined}
         className="field__control"
       />
