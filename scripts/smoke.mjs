@@ -342,6 +342,89 @@ try {
     record('QA-17', '/does-not-exist: no console errors / hydration warnings', problems.filter((p) => !/404/.test(p)).length === 0, problems.slice(0, 3).join(' | '));
     await context.close();
   }
+  // 6. Microinteractions never hide content (src/components/motion, src/styles/motion.css).
+  {
+    // 6a. Prerendered HTML: full hero headline + final stat numbers (what crawlers and no-JS visitors get).
+    const homeSrc = readFileSync('src/content/home.ts', 'utf8');
+    const heroTitle = homeSrc.match(/homeHero = \{[\s\S]*?title: '([^']+)'/)?.[1] ?? '';
+    const statBigs = [...(homeSrc.match(/homeStats[\s\S]*?\];/)?.[0] ?? '').matchAll(/big: '([^']+)'/g)].map((m) => m[1]);
+    const html = readFileSync(join(DIST, 'index.html'), 'utf8');
+    const h1Text = (html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? '').replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'");
+    record('QA-22', `dist/index.html: h1 text is the full hero headline ("${heroTitle}")`, heroTitle !== '' && h1Text === heroTitle, `h1="${h1Text}"`);
+    const prerenderedStats = [...html.matchAll(/<p class="stat__big">([\s\S]*?)<\/p>/g)].map((m) => m[1].replace(/<[^>]+>/g, ''));
+    record('QA-22', `dist/index.html: stats prerendered with final values (${statBigs.join(', ')})`, statBigs.length > 0 && JSON.stringify(prerenderedStats) === JSON.stringify(statBigs), `found ${JSON.stringify(prerenderedStats)}`);
+
+    /** Everything that motion could hide, measured right after load — no scrolling, no waiting for animations. */
+    // `animating: true` also flags any CSS animation attached (reduced motion / no-JS must have none);
+    // with motion on, finished animations (fill-mode backwards) stay attached, so only the resting values are judged.
+    const hiddenNow = (page, animating = true) =>
+      page.evaluate((strict) => {
+        const bad = [];
+        for (const el of document.querySelectorAll('[data-reveal], .split-word, .hero__lede, .hero .btn-row')) {
+          const cs = getComputedStyle(el);
+          const moved = cs.transform !== 'none' && cs.transform !== 'matrix(1, 0, 0, 1, 0, 0)';
+          if (cs.opacity !== '1' || (cs.translate !== 'none' && cs.translate !== '0px') || cs.filter !== 'none' || moved || (strict && cs.animationName !== 'none'))
+            bad.push(`${el.tagName.toLowerCase()}.${String(el.className).split(' ')[0]} (opacity ${cs.opacity}, anim ${cs.animationName})`);
+        }
+        return { bad: bad.slice(0, 4), count: bad.length, jsMotion: document.documentElement.classList.contains('js-motion') };
+      }, animating);
+    const motionRoutes = ['/', '/vision', '/services', '/companies', '/faq'];
+
+    // 6b. Reduced motion: every element final and visible immediately; no js-motion; stats show final numbers.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (r) => r.abort());
+      for (const route of motionRoutes) {
+        await page.goto(BASE + route);
+        await waitForHydration(page);
+        const r = await hiddenNow(page);
+        record('QA-22', `reduced motion ${route}: all content visible at once, no animation, no js-motion`, r.count === 0 && !r.jsMotion, `${r.count} hidden/animating: ${r.bad.join(', ')} jsMotion=${r.jsMotion}`);
+      }
+      await page.goto(BASE + '/');
+      await waitForHydration(page);
+      const stats = await page.locator('.stat__big').evaluateAll((els) => els.map((e) => e.textContent));
+      record('QA-22', 'reduced motion /: stat numbers are final immediately', JSON.stringify(stats) === JSON.stringify(statBigs), JSON.stringify(stats));
+      await context.close();
+    }
+
+    // 6c. JavaScript disabled: the CSS-only hero reveal is gated on `scripting: enabled`, so nothing animates.
+    {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: false });
+      const page = await context.newPage();
+      await page.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//, (r) => r.abort());
+      for (const route of ['/', '/services']) {
+        await page.goto(BASE + route, { waitUntil: 'load' });
+        const r = await hiddenNow(page);
+        record('QA-22', `no-JS ${route}: all content visible at first paint`, r.count === 0, `${r.count} hidden/animating: ${r.bad.join(', ')}`);
+      }
+      await context.close();
+    }
+
+    // 6d. Motion allowed: after scrolling through, nothing is left hidden, and the counters land on the final value.
+    {
+      const { context, page, problems } = await newPage(1280, 900);
+      for (const route of motionRoutes) {
+        await page.goto(BASE + route);
+        await waitForHydration(page);
+        const height = await page.evaluate(() => document.documentElement.scrollHeight);
+        for (let y = 0; y <= height; y += 400) {
+          await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+          await page.waitForTimeout(40);
+        }
+        await page.waitForTimeout(1200);
+        const r = await hiddenNow(page, false);
+        const extra = route === '/' ? await page.locator('.stat__big').evaluateAll((els) => els.map((e) => e.textContent)) : null;
+        const statsOk = extra === null || JSON.stringify(extra) === JSON.stringify(statBigs);
+        record('QA-22', `motion ${route}: after scrolling, every reveal finished${extra ? ' and stats read ' + extra.join('/') : ''}`, r.count === 0 && statsOk && problems.length === 0, `${r.count} hidden: ${r.bad.join(', ')} ${problems.slice(0, 2).join(' | ')}`);
+      }
+      // The hero reveal is actually wired when motion is allowed (and JS is on).
+      await page.goto(BASE + '/');
+      const anim = await page.locator('.split-word').first().evaluate((el) => getComputedStyle(el).animationName);
+      record('QA-22', 'motion /: hero headline uses the word reveal (lg-word-in)', anim === 'lg-word-in', `animation-name=${anim}`);
+      await context.close();
+    }
+  }
 } finally {
   await browser.close();
   server.close();

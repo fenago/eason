@@ -91,3 +91,42 @@ Headlines short (≤ 8 words). Use `text-wrap: balance` on headings, `pretty` on
 - [ ] Imagery has alt text, dimensions, lazy loading, and a rights record.
 - [ ] Video: poster, muted, pause control, reduced-motion fallback, ≤ 3 MB.
 - [ ] Screens at 1440/1024/768/375 reviewed.
+
+## 8. Microinteractions (approved set)
+Code: `src/components/motion/*`, CSS: `src/styles/motion.css`, credits: `docs/CREDITS.md`. Zero dependencies — do not
+add GSAP / three / ogl / `motion`; port ideas into these files instead.
+
+| Effect | Use | Where today |
+|---|---|---|
+| `Hero revealTitle` (BlurText concept) — words blur-in 600ms, 70ms stagger | The page's one showy effect; string titles ≤ 8 words | Home hero |
+| `CountUp` (CountUp / NumberTicker) — 600ms ease-out, once | Numeric stats only; zero values stay static | `Stats` (Home) |
+| `data-reveal` / `<Glass reveal>` (FadeContent) — opacity + 16px rise, 600ms, batch stagger 70ms | Section headings, card grid items, media bands, CTA bands | `SectionHeading`, `Stats`, `CtaBand`, Home/Vision/Services/Companies |
+| `.spotlight` / `<Glass spotlight>` (SpotlightCard) — white + faint blue glow under content, accent rim | Glass cards in grids; never on dark glass or forms | Home tiles, Vision qualities, Services, Companies, partners |
+| `.chevron` — 3px nudge on hover | Any "›" (ButtonLink turns a trailing " ›" into one, aria-hidden) | buttons, MoreLink, tiles, FAQ links |
+| Nav underline — scaleX 300ms; stays on the active page (non-colour cue) | Desktop nav ≥ 961px | `Nav` |
+| `.btn--sheen` — one light pass on hover, no loop | **One** button site-wide | nav Donate |
+| FAQ `+`→`×` rotate, answer fades down 350ms | `.faq details` | FAQ |
+| `SuccessCheck` — ring + tick draw | Form success states | `NetlifyForm` |
+
+**Rules (non-negotiable)**
+1. Prerendered HTML is final: full text, final numbers, no `style=""`. Hidden "before" states exist only after
+   hydration (`html.js-motion`, added by `useScrollReveal`, which first marks everything already on screen as
+   revealed) or behind `@media (scripting: enabled)` for first-paint CSS animations. Never hide something the
+   visitor has already seen.
+2. Keyframes declare only `from {}` and use `fill-mode: backwards`; the element's resting style IS the final
+   state, so reduced motion (global `animation: none`) and finished animations both leave clean styles.
+3. Every moving state is inside `prefers-reduced-motion: no-preference`; hover effects inside
+   `(hover: hover) and (pointer: fine)`; JS checks `motionAllowed()` / `finePointer()` from `motion/prefs.ts`.
+4. transform / translate / opacity / filter only (stroke-dashoffset for the tick). 200–600ms, `--ease` or
+   `--ease-out`, rises ≤ 16px, once. Per-element values arrive as CSS variables set from JS (CSP-safe).
+5. A11y: split headings keep the full string as text and `aria-label`; counters expose the final value
+   (aria-hidden digits + visually-hidden final while counting); decorative chevrons/ticks are aria-hidden;
+   focus rings untouched. Spotlight contrast measured on /services at 1440: worst bg under the glow
+   (237,237,239) → #0066cc 4.76:1, #424245 8.6:1, #1d1d1f 14.4:1.
+6. Max one showy effect per page (hero reveal, or nothing). No reveal on interactive elements themselves (put
+   `data-reveal` on the wrapping `li`) so hover transitions are not slowed by the reveal transition.
+7. Rejected — do not add: Magnet (moves the click target), ClickSpark / particles / cursor trails (noise),
+   3D tilt (fights glass depth, vestibular), looping shimmer / ShinyText on body copy (contrast dips, loops),
+   GradualBlur on scroll layers (blur cost), FAQ height animation (layout property).
+8. Guarded by `tests/motion.test.tsx` and smoke QA-22 (reduced motion, no-JS, prerendered text, nothing
+   left hidden after scrolling).

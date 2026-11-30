@@ -1,5 +1,6 @@
 import { useState, type FormEvent, type ReactNode } from 'react';
 import { HONEYPOT_FIELD, readForm, submitter, type FormName } from '../../lib/forms';
+import { SuccessCheck } from '../motion/SuccessCheck';
 
 type Status = 'idle' | 'sending' | 'sent' | 'error';
 
@@ -57,7 +58,10 @@ export function NetlifyForm({
   if (status === 'sent') {
     return (
       <div className={`form-success ${inline ? 'form-success--inline' : 'glass'}`} role="status" aria-live="polite">
-        <p className="form-success__title">{successTitle}</p>
+        <p className="form-success__title">
+          <SuccessCheck />
+          {successTitle}
+        </p>
         <p>{successMessage}</p>
       </div>
     );

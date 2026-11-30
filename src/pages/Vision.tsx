@@ -38,7 +38,7 @@ export default function VisionPage() {
         <SectionHeading center eyebrow={visionQualities.eyebrow} title={visionQualities.title} />
         <ul className="grid grid--4" role="list">
           {visionQualities.items.map((q) => (
-            <li key={q.id} className="glass card">
+            <li key={q.id} className="glass card spotlight" data-reveal="">
               <h3 className="card__title">{q.title}</h3>
               <p className="card__body">{q.body}</p>
             </li>
@@ -48,7 +48,7 @@ export default function VisionPage() {
 
       <Section className="section--loose-top section--end">
         <MediaVideo video={visionEarthVideo} label={visionEarthVideo.pauseLabel} className="media-lead vision-earth" />
-        <Glass className="glass--xl">
+        <Glass className="glass--xl" reveal>
           <p className="eyebrow">{visionProclamation.eyebrow}</p>
           <h2 className="h2 vision-proc__title">{visionProclamation.title}</h2>
           <p className="lede vision-proc__lede">{visionProclamation.lede}</p>

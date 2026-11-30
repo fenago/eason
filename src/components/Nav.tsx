@@ -56,7 +56,7 @@ export function Nav() {
               </li>
             ))}
           </ul>
-          <Link to="/donate" className="btn btn--primary btn--sm">
+          <Link to="/donate" className="btn btn--primary btn--sm btn--sheen">
             Donate
           </Link>
         </div>

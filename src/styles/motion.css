@@ -1,0 +1,279 @@
+/* Microinteractions — see .claude/skills/apple-glass-ui/SKILL.md §Microinteractions and docs/CREDITS.md.
+   Rules: transform / opacity / filter only; 200–600ms; once; every moving state lives inside
+   prefers-reduced-motion: no-preference (global.css also kills transitions/animations under reduce);
+   hover effects only for a fine pointer; resting state = final state, so no-JS / reduced motion see
+   everything. No inline styles (CSP): per-element values arrive as CSS custom properties set from JS. */
+:root {
+  /* Soft spring-like settle for entrances (decelerates hard, no overshoot). */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 200ms;
+  --dur-hover: 300ms;
+  --dur-reveal: 600ms;
+  --reveal-shift: 16px;
+  /* Spotlight (light theme): white core, faint --orb-blue falloff, accent rim. */
+  --spot-core: rgba(255, 255, 255, 0.95);
+  --spot-tint: rgba(138, 180, 255, 0.14);
+  --spot-tint-0: rgba(138, 180, 255, 0);
+  --spot-rim: rgba(0, 113, 227, 0.45);
+  --spot-rim-0: rgba(0, 113, 227, 0);
+  /* One-pass sheen on the Donate button. */
+  --sheen: rgba(255, 255, 255, 0.28);
+  --sheen-0: rgba(255, 255, 255, 0);
+}
+
+/* ---------- 1. Hero headline: word-by-word blur-in (React Bits BlurText concept) ----------
+   CSS-only and gated on `scripting: enabled`: with JS off the headline is static from the first paint;
+   with JS it plays from first paint, so there is no visible → hidden flash at hydration. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .hero--reveal .split-word {
+    display: inline-block;
+    animation: lg-word-in var(--dur-reveal) var(--ease-out) backwards;
+  }
+  .hero--reveal .split-word:nth-child(2) { animation-delay: 70ms; }
+  .hero--reveal .split-word:nth-child(3) { animation-delay: 140ms; }
+  .hero--reveal .split-word:nth-child(4) { animation-delay: 210ms; }
+  .hero--reveal .split-word:nth-child(5) { animation-delay: 280ms; }
+  .hero--reveal .split-word:nth-child(6) { animation-delay: 350ms; }
+  .hero--reveal .split-word:nth-child(7) { animation-delay: 420ms; }
+  .hero--reveal .split-word:nth-child(n + 8) { animation-delay: 490ms; }
+  .hero--reveal > .eyebrow {
+    animation: lg-fade-up var(--dur-reveal) var(--ease-out) backwards;
+  }
+  .hero--reveal > .hero__lede {
+    animation: lg-fade-up var(--dur-reveal) var(--ease-out) 300ms backwards;
+  }
+  .hero--reveal > .btn-row {
+    animation: lg-fade-up var(--dur-reveal) var(--ease-out) 400ms backwards;
+  }
+}
+@keyframes lg-word-in {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(12px);
+  }
+}
+@keyframes lg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* ---------- 2. Scroll reveal (React Bits FadeContent / AnimatedContent concept) ----------
+   html.js-motion is added after hydration by useScrollReveal, which first marks everything already on
+   screen as revealed. `translate` (not `transform`) so it never fights a card's hover transform. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .js-motion [data-reveal] {
+    transition:
+      opacity var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms),
+      translate var(--dur-reveal) var(--ease-out) var(--reveal-delay, 0ms);
+  }
+  .js-motion [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    translate: 0 var(--reveal-shift);
+  }
+}
+
+/* ---------- 3. Count-up stats (React Bits CountUp / Magic UI NumberTicker concept) ---------- */
+.count-up {
+  font-variant-numeric: tabular-nums;
+}
+.count-up--live {
+  position: relative;
+  display: inline-block;
+}
+/* Invisible final value reserves the exact width; the live digits sit on top of it. */
+.count-up__ghost {
+  visibility: hidden;
+}
+.count-up__digits {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* ---------- 4. Spotlight on glass cards (React Bits SpotlightCard concept, light theme) ----------
+   ::before — a soft specular glow under the content that follows the mouse: white core with a faint
+   orb-blue falloff (pure white is invisible on light glass). It only lightens / barely tints the backdrop:
+   #1d1d1f, #424245 and the #0066cc numerals stay well above 4.5:1 (measured, see SKILL.md).
+   ::after — the SpotlightCard "edge": the 1px border picks up a faint accent near the cursor.
+   Mouse only; nothing under reduced motion or touch. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+  .spotlight::before,
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-reveal) var(--ease);
+  }
+  .spotlight::before {
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      circle 300px at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spot-core),
+      var(--spot-tint) 45%,
+      var(--spot-tint-0) 72%
+    );
+  }
+  .spotlight::after {
+    inset: -1px;
+    z-index: 1;
+    padding: 1px;
+    background: radial-gradient(circle 180px at var(--spot-x, 50%) var(--spot-y, 50%), var(--spot-rim), var(--spot-rim-0) 70%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask:
+      linear-gradient(#000 0 0) content-box exclude,
+      linear-gradient(#000 0 0);
+  }
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+    transition-duration: var(--dur-hover);
+  }
+}
+
+/* ---------- 5. Hover affordances (21st.dev-style card lift + arrow slide) ---------- */
+.chevron {
+  display: inline-block;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .chevron {
+    transition: transform var(--dur-hover) var(--ease);
+  }
+  .btn:hover .chevron,
+  .more-link:hover .chevron,
+  a.card:hover .chevron,
+  .faq-page__link a:hover .chevron {
+    transform: translateX(3px);
+  }
+}
+
+/* ---------- 6. Nav: animated underline (21st.dev animated-underline pattern) ----------
+   Desktop bar only. The active page keeps the underline — a non-colour current-page cue (WCAG 1.4.1). */
+@media (min-width: 961px) {
+  .nav__link {
+    position: relative;
+  }
+  .nav__link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1px;
+    height: 1.5px;
+    border-radius: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left center;
+  }
+  .nav__link.is-active::after {
+    transform: scaleX(1);
+  }
+}
+@media (min-width: 961px) and (hover: hover) and (pointer: fine) {
+  .nav__link:hover::after {
+    transform: scaleX(1);
+  }
+}
+@media (min-width: 961px) and (prefers-reduced-motion: no-preference) {
+  .nav__link::after {
+    transition: transform var(--dur-hover) var(--ease);
+  }
+}
+
+/* ---------- 7. One sheen: the nav Donate button (21st.dev / Magic UI shimmer-button, hover-only) ----------
+   A single light pass on hover, not a loop. It moves only while the pointer enters, then resets unseen. */
+.btn--sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .btn--sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(105deg, var(--sheen-0) 30%, var(--sheen) 50%, var(--sheen-0) 70%);
+    transform: translateX(-110%);
+  }
+  .btn--sheen:hover::after {
+    transform: translateX(110%);
+    transition: transform var(--dur-reveal) var(--ease);
+  }
+}
+
+/* ---------- 8. FAQ disclosure: plus turns to close, answer settles in ---------- */
+.faq summary::after {
+  transition: transform var(--dur-hover) var(--ease);
+}
+.faq details[open] summary::after {
+  content: '+';
+  transform: rotate(45deg);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .faq details[open] .faq__answer {
+    animation: lg-fade-down 350ms var(--ease-out) backwards;
+  }
+}
+@keyframes lg-fade-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- 9. Form success: tick draws itself once ---------- */
+.form-success__title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.success-check {
+  flex: none;
+  fill: none;
+  stroke: var(--c-success);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.success-check__ring,
+.success-check__tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .form-success {
+    animation: lg-fade-up 400ms var(--ease-out) backwards;
+  }
+  .success-check__ring {
+    animation: lg-draw 500ms var(--ease-out) backwards;
+  }
+  .success-check__tick {
+    animation: lg-draw 350ms var(--ease-out) 350ms backwards;
+  }
+}
+@keyframes lg-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- Interactive cards: gate the existing lift to real hover ---------- */
+@media (hover: none), (pointer: coarse) {
+  a.card:hover {
+    transform: none;
+  }
+}

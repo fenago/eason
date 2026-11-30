@@ -31,7 +31,7 @@ export default function ServicesPage() {
       <Section className="pg-services__list section--flush-top">
         <ol role="list" className="grid pg-services__grid">
           {services.map((s) => (
-            <Glass key={s.id} as="li" className="card pg-services__card">
+            <Glass key={s.id} as="li" className="card pg-services__card" reveal spotlight>
               <span className="pg-services__num" aria-hidden="true">
                 {s.num}
               </span>
@@ -43,7 +43,7 @@ export default function ServicesPage() {
       </Section>
 
       <Section className="pg-services__band">
-        <ul className="media-trio" role="list">
+        <ul className="media-trio" role="list" data-reveal="">
           {servicesTrio.map((img, i) =>
             i === 0 ? (
               <li key={img.id} className="media-trio__item--large">
@@ -63,7 +63,7 @@ export default function ServicesPage() {
       </Section>
 
       <Section className="pg-services__cta">
-        <div className="gradient-panel pg-services__panel">
+        <div className="gradient-panel pg-services__panel" data-reveal="">
           <h2 className="pg-services__cta-title">{servicesCta.title}</h2>
           <ButtonLink to={servicesCta.to} variant="light">
             {servicesCta.label}

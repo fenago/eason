@@ -17,7 +17,7 @@ export const meta: PageMeta = {
 export default function HomePage() {
   return (
     <div className="page-home">
-      <Hero eyebrow={homeHero.eyebrow} title={homeHero.title} lede={homeHero.lede}>
+      <Hero eyebrow={homeHero.eyebrow} title={homeHero.title} lede={homeHero.lede} revealTitle>
         <ButtonRow center>
           <ButtonLink to={homeHero.primary.to}>{homeHero.primary.label}</ButtonLink>
           <ButtonLink to={homeHero.secondary.to} variant="secondary">
@@ -29,7 +29,7 @@ export default function HomePage() {
       </Hero>
 
       <Section className="home-vision">
-        <Glass className="glass--xl">
+        <Glass className="glass--xl" reveal>
           <p className="eyebrow">{homeVisionQuote.eyebrow}</p>
           <figure>
             <blockquote className="quote home-vision__quote">
@@ -45,13 +45,16 @@ export default function HomePage() {
         <SectionHeading center eyebrow={homeWhatWeDo.eyebrow} title={homeWhatWeDo.title} />
         <ul className="grid" role="list">
           {homeWhatWeDo.tiles.map((t) => (
-            <li key={t.id}>
-              <Link to={t.to} className="glass card home-tile">
+            <li key={t.id} data-reveal="">
+              <Link to={t.to} className="glass card spotlight home-tile">
                 <span className="kicker">{t.kicker}</span>
                 <h3 className="h3">{t.title}</h3>
                 <span className="card__body">{t.body}</span>
                 <span className="home-tile__more">
-                  {homeWhatWeDo.linkLabel} <span aria-hidden="true">›</span>
+                  {homeWhatWeDo.linkLabel}{' '}
+                  <span className="chevron" aria-hidden="true">
+                    ›
+                  </span>
                 </span>
               </Link>
             </li>
@@ -60,7 +63,7 @@ export default function HomePage() {
       </Section>
 
       <Section>
-        <div className="gradient-panel split">
+        <div className="gradient-panel split" data-reveal="">
           <div>
             <p className="eyebrow">{homeGemach.eyebrow}</p>
             <h2 className="h2 home-gemach__title">{homeGemach.title}</h2>

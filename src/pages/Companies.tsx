@@ -35,7 +35,7 @@ export default function CompaniesPage() {
       <Section className="pg-companies__list section--flush-top">
         <ol role="list" className="grid pg-companies__grid">
           {companies.map((c) => (
-            <Glass key={c.id} as="li" className="card pg-companies__card">
+            <Glass key={c.id} as="li" className="card pg-companies__card" reveal spotlight>
               <div className="pg-companies__meta">
                 <span className="kicker">{c.kind}</span>
                 <span className="pg-companies__num" aria-hidden="true">
@@ -51,7 +51,7 @@ export default function CompaniesPage() {
       </Section>
 
       <Section className="pg-companies__band">
-        <figure className="media-frame media-band">
+        <figure className="media-frame media-band" data-reveal="">
           <Picture image={companiesImage} sizes="(min-width: 1180px) 1132px, calc(100vw - 48px)" />
           <span className="media-scrim" aria-hidden="true" />
           <figcaption className="media-chip glass--dark media-band__caption">{mediaCaptions.companies}</figcaption>
@@ -69,7 +69,7 @@ export default function CompaniesPage() {
         </div>
         <ul role="list" className="grid grid--4">
           {partners.map((p) => (
-            <Glass key={p.id} as="li" className="pg-companies__partner">
+            <Glass key={p.id} as="li" className="pg-companies__partner" reveal spotlight>
               <h3 className="pg-companies__partner-title">{p.name}</h3>
               <p className="card__body">{p.body}</p>
             </Glass>

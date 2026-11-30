@@ -60,7 +60,10 @@ export default function FaqPage() {
                     {item.link ? (
                       <p className="faq-page__link">
                         <Link to={item.link.to}>
-                          {item.link.label} <span aria-hidden="true">›</span>
+                          {item.link.label}{' '}
+                          <span className="chevron" aria-hidden="true">
+                            ›
+                          </span>
                         </Link>
                       </p>
                     ) : null}
