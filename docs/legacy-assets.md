@@ -123,7 +123,7 @@ Not proposed: the satellite/robot/earth/skyline/robot-delivery loops (generic te
 
 ## Now on the site
 
-Processed by `python3 -I scripts/process-media.py <legacy-assets dir>` into `public/media/<page>/` (WebP + JPEG at 640/1280/1920, never upscaled, metadata stripped, sRGB). Manifest with alt text and source: `src/content/media.ts`. `node scripts/check-dist.mjs` prints a **LICENSE PENDING** warning listing every `wix-library-pending` asset. Total committed media ≈ 13.8 MB.
+Processed by `python3 -I scripts/process-media.py <legacy-assets dir>` into `public/media/<page>/` (WebP + JPEG at 640/1280/1920, never upscaled, metadata stripped, sRGB). Manifest with alt text and source: `src/content/media.ts`. `node scripts/check-dist.mjs` prints a **LICENSE PENDING** warning listing every `wix-library-pending` asset. Total committed media ≈ 23.4 MB (13.8 MB first pass + ≈ 10 MB "graphics" pass of 2026-11-30: 7.0 MB of loops, 2.9 MB of stills/posters/brand mark; the Companies colleagues photo was removed).
 
 | Asset (legacy file) | Wix media id | Page / placement | Files | License status |
 |---|---|---|---|---|
@@ -135,8 +135,27 @@ Processed by `python3 -I scripts/process-media.py <legacy-assets dir>` into `pub
 | `about-us-1_img_basket-weaving.jpg` | `11062b_e9f4f15da89a49d19bdb73e284070ee8` | `/about` — bento | `about/basket-weaving-*` | **Pending** |
 | `services-1-1-1-1_img_diverse-hands-unity.jpeg` | `11062b_91523c1f1c1e4f8ca3a40e66dd82ee65` | `/gemach` — split beside "A tradition of lovingkindness" | `gemach/hands-unity-*` | **Pending** |
 | `services-1-1_bg-video_team-collaboration_poster.jpg` (still only) | `11062b_843555c5252143efb297cf066550ec71` | `/join` — photo under the hero copy, beside the form | `join/team-collaboration-*` | **Pending** |
-| `services-1-1-1-3_img_office-collaboration.jpg` | `11062b_ca2a94e6c4e9401faf66c5645cf292db` | `/services` — photo band before the CTA | `services/office-collaboration-*` | **Pending** |
-| `services_img_colleagues-working.jpeg` | `11062b_0fec5882a7a34b26b489badf2f8a159f` | `/companies` — photo band before the partners | `companies/colleagues-working-*` | **Pending** |
+| `services-1-1-1-3_img_office-collaboration.jpg` | `11062b_ca2a94e6c4e9401faf66c5645cf292db` | `/services` — large tile of the photo trio before the CTA (with caption chip) | `services/office-collaboration-*` | **Pending** |
 | `portfolio_video_my-movie-owner.mp4` (0:00.0–1:04.9 of "Introduction") | `98cfa5_fa96e6631c6c48d88c51a4c7ef23e575` | `/vision` — click-to-play facade in the letter | `vision/founder-message-720.mp4` (864×720 H.264 + AAC 96k, 6.6 MB), `vision/founder-message-poster-*` | Owner upload — confirm speaker/approval; **captions + transcript required (WCAG 1.2.2)** |
 
-Not used: the family/group selfie (no consent), the Statue of Liberty mark, all other background loops and stock photos.
+### Graphics pass (2026-11-30) — the old site's loops and stills, after Lloyd: "we lost the graphics"
+
+Loops: `python3 -I scripts/process-media.py <dir> --only loops` — contained rounded frames (never full-bleed), seamless crossfade cut (tail blended into the head), 30 fps H.264, **no audio track**, faststart, CRF tuned to ≤ 2.45 MB; poster = frame 0 of the loop (WebP + JPEG). Component: `MediaVideo` in `src/components/Media.tsx` — prerendered without autoplay, plays after hydration only while ≥ 50 % in view and motion is allowed, pauses out of view, only one loop plays at a time, 44 px pause/play toggle.
+
+| Asset (legacy file) | Wix media id | Page / placement | Files | License status |
+|---|---|---|---|---|
+| `about-us-3_bg-video_earth-from-space.mp4` (0–13 s) | `11062b_238bebb8e57c4414ba2743d96a371b70` | `/vision` — 16:9 loop (max 960 px) above "The 2040 Proclamation" | `vision/earth-from-space-720.mp4` (1280×720, 12 s, 0.69 MB) + poster | **Pending** |
+| `about-us_bg-video_downtown-skyline-vertical.mp4` (0–13 s, 9:16 → 4:5 crop) | `11062b_464c1aa7d02a4eeaa8f35c5758dd6568` | `/about` — tall 4:5 loop beside the hero headline (16:10 crop under the headline below 860 px) | `about/downtown-skyline-864.mp4` (864×1080, 12 s, 2.43 MB) + poster 432/864 | **Pending** |
+| `blank_bg-video_business-presentation-meeting.mp4` (0–8.4 s; hard cut at 8.63 s dropped) | `11062b_49243d58ecd5477484a5077e39d3d2a6` | `/approach` — loop beside the "Areas of Expertise" list | `approach/business-presentation-720.mp4` (7.6 s, 0.53 MB) + poster | **Pending** |
+| `services-1-1-1-2_bg-video_greenhouse-worker.mp4` (first shot, 0–8.0 s) | `11062b_c20d5f9d292c4007b52f4b71a44d3c6d` | `/approach` — 21:9 band between "Where we focus." and the sector chips | `approach/greenhouse-worker-720.mp4` (7.2 s, 2.11 MB) + poster | **Pending** |
+| `services-1-1_bg-video_team-collaboration.mp4` | `11062b_843555c5252143efb297cf066550ec71` | `/companies` — loop beside the "Stronger together." heading | `companies/team-collaboration-720.mp4` (10.4 s, 1.26 MB) + poster | **Pending** (same footage as the `/join` still) |
+| `services_img_classical-columns.jpg` | `11062b_e7292fc1dff540878648aeeacbf8e98d` | `/companies` — 21:9 band after the companies list (replaces the colleagues photo), chip "A family of companies built to work together." | `companies/classical-columns-*` | **Pending** |
+| `home-1-1_img_city-skyline-night.jpeg` | `11062b_d3d36b5def9847f88b61aab6b0e895c5` | `/leadership` — 3:1 band leading into the advisory board | `leadership/city-skyline-night-*` | **Pending** |
+| `services-1-1-1-3_img_financial-data-chart.jpg` | `11062b_9b8a1888d9ab40e3aad9390af2ea539e` | `/services` — small tile of the photo trio | `services/financial-data-chart-{640,1280}` | **Pending** |
+| `services-1-1-1-3_img_business-handshake.jpg` | `11062b_0031705ef65940a4b0a2eb10832435d5` | `/services` — small tile of the photo trio | `services/business-handshake-{640,1280}` | **Pending** |
+| `sitewide_logo_header-logo-image.jpg` (hands holding up a globe) | `11062b_03ad2bb2f5ae4a43a581798782d9f3d6` | `/donate` — 3:2 visual under the hero copy, chip "Local dreams, global realities." | `donate/globe-hands-*` | **Pending** |
+| `sitewide_logo_lg-mark-owner.jpg` (square crop: torch, crown, face) | `98cfa5_90bff79428684960907a0706c4b5959a` | Every page — 32 px mark beside "Liberté Globale" in the nav, 48 px in the footer (decorative, `alt=""`; the wordmark stays) | `brand/lg-mark-{64,96,144}` | Owner upload — **confirm rights / AI origin** (generator terms) before launch |
+
+Considered and left out to keep pages calm: `home-1_bg-video_3d-satellite.mp4` and `home-1-1-1_bg-video_humanoid-robot.mp4` (Vision already has the founder message and the Earth loop; the robot is off-brand and only 6 s), `services-1-1-1-2_bg-video_delivery-robot.mp4` (2 s), `portfolio_img_speaker-on-stage.jpg` (tried under the Approach pillars — three media moments in a row read as busy, removed), `services-1-1-1-3_img_professional-woman.jpg` and `_corporate-office-portrait.jpg` (Services trio kept to three), `services_img_colleagues-working.jpeg` (replaced by the columns on Companies; files deleted).
+
+Not used: the family/group selfie (no consent), the share icons.
